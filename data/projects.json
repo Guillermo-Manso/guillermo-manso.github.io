@@ -1,0 +1,44 @@
+{
+  "dev": [
+    {
+      "key": "multijugador",
+      "name": "Proyecto Multijugador Online",
+      "desc": "Sistema multijugador en tiempo real con Unity Services y Netcode for GameObjects.",
+      "bubble": "Implementa lobbies, matchmaking y sincronización en tiempo real con Netcode for GameObjects. Sistema de combate validado en servidor para evitar trampas. Modelado en Maya y Substance Painter.",
+      "bubble_title": "Multijugador Online",
+      "image": "assets/images/projects/multijugador.jpg",
+      "emoji": "🌐",
+      "color": "c1"
+    },
+    {
+      "key": "tesoro",
+      "name": "Búsqueda del Tesoro AR",
+      "desc": "App móvil Android con realidad aumentada usando Vuforia en Unity.",
+      "bubble": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android.",
+      "bubble_title": "Búsqueda del Tesoro",
+      "image": "assets/images/projects/tesoro.jpg",
+      "emoji": "📱",
+      "color": "c3"
+    },
+    {
+      "key": "darkfiles",
+      "name": "Dark Files",
+      "desc": "Exploración 3D con IA enemiga, inventario, interacción con el entorno y guardado de datos.",
+      "bubble": "IA enemiga con máquinas de estados: patrulla, persecución y ataque. Sistema de inventario, interacción con el entorno y guardado persistente entre sesiones.",
+      "bubble_title": "Dark Files",
+      "image": "assets/images/projects/darkfiles.jpg",
+      "emoji": "👾",
+      "color": "c5"
+    },
+    {
+      "key": "tripp",
+      "name": "Tripp",
+      "desc": "Diseño de niveles y progresión 3D con sistema de combate, recompensas y guardado.",
+      "bubble": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya.",
+      "bubble_title": "Tripp",
+      "image": "assets/images/projects/tripp.jpg",
+      "emoji": "🏔️",
+      "color": "c4"
+    }
+  ]
+}
