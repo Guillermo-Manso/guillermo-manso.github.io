@@ -25,6 +25,9 @@
         slot.innerHTML = html;
         const pageLabel = slot.querySelector('[data-current-page]');
         if (pageLabel) pageLabel.textContent = slot.dataset.page || 'Sección';
+        slot.querySelectorAll('[data-page-link]').forEach((link) => {
+          if (link.dataset.pageLink === slot.dataset.page) link.setAttribute('aria-current', 'page');
+        });
       })
       .catch((error) => console.error('Error al cargar la cabecera común:', error));
   };

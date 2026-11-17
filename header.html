@@ -34,7 +34,32 @@
     text-decoration: none;
     border-radius: 5px;
   }
-  .site-header__home:focus-visible { outline: 2px solid #2182bf; outline-offset: 5px; }
+  .site-header__home:focus-visible { outline: 2px solid #2182bf; outline-offset: 5px; }  .site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-left: auto;
+  }
+  .site-header__nav a {
+    padding: .55rem .7rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #b7c8d5;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .16s, background .16s, border-color .16s;
+  }
+  .site-header__nav a:hover,
+  .site-header__nav a:focus-visible,
+  .site-header__nav a[aria-current="page"] {
+    color: #f2f2f2;
+    background: rgba(33,130,191,.14);
+    border-color: rgba(33,130,191,.3);
+    outline: none;
+  }
   .site-header__identity { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .site-header__name {
     color: #f2f2f2;
@@ -56,6 +81,9 @@
     .site-header__logo { flex-basis: 31px; width: 31px; height: 31px; }
     .site-header__name { font-size: .88rem; }
     .site-header__page { font-size: .62rem; letter-spacing: .14em; }
+    .site-header__nav { gap: 0; max-width: calc(100vw - 200px); overflow-x: auto; scrollbar-width: none; }
+    .site-header__nav::-webkit-scrollbar { display: none; }
+    .site-header__nav a { padding: .48rem .42rem; font-size: .58rem; letter-spacing: .06em; white-space: nowrap; }
   }
 </style>
 <header class="site-header" aria-label="Cabecera del sitio">
@@ -66,4 +94,10 @@
       <span class="site-header__page" data-current-page>Sección</span>
     </span>
   </a>
+  <nav class="site-header__nav" aria-label="Páginas del sitio">
+    <a href="/" data-page-link="Inicio">Inicio</a>
+    <a href="/desarrollo.html" data-page-link="Desarrollo">Desarrollo</a>
+    <a href="/3d.html" data-page-link="3D">3D</a>
+    <a href="/contacto.html" data-page-link="Contacto">Contacto</a>
+  </nav>
 </header>
