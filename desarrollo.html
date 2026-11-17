@@ -274,15 +274,24 @@
 <div class="corner corner--bl"></div>
 <div class="corner corner--br"></div>
 
-<!-- TOPBAR -->
-<nav class="topbar">
-  <img class="topbar-logo" src="assets/images/logo-white.png" alt="Logo">
-  <div>
-    <div class="topbar-title">Guillermo Manso</div>
-    <div class="topbar-sub">Desarrollo</div>
-  </div>
-  <a class="topbar-back" href="guillermo-portfolio.html">← Volver</a>
-</nav>
+<!-- Cabecera compartida -->
+<div id="site-header-slot" data-page="Desarrollo"></div>
+<script>
+  (() => {
+    const slot = document.getElementById('site-header-slot');
+    fetch('/header.html')
+      .then(response => {
+        if (!response.ok) throw new Error(`No se pudo cargar la cabecera: ${response.status}`);
+        return response.text();
+      })
+      .then(html => {
+        slot.innerHTML = html;
+        const pageLabel = slot.querySelector('[data-current-page]');
+        if (pageLabel) pageLabel.textContent = slot.dataset.page;
+      })
+      .catch(error => console.error('Error al cargar la cabecera compartida:', error));
+  })();
+</script>
 
 <!-- PAGE -->
 <div class="page">
