@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TC8T4P2D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/site.js" defer></script>
 <title>Desarrollo — Guillermo Manso</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -277,22 +273,6 @@
 
 <!-- Cabecera compartida -->
 <div id="site-header-slot" data-page="Desarrollo"></div>
-<script>
-  (() => {
-    const slot = document.getElementById('site-header-slot');
-    fetch('/header.html')
-      .then(response => {
-        if (!response.ok) throw new Error(`No se pudo cargar la cabecera: ${response.status}`);
-        return response.text();
-      })
-      .then(html => {
-        slot.innerHTML = html;
-        const pageLabel = slot.querySelector('[data-current-page]');
-        if (pageLabel) pageLabel.textContent = slot.dataset.page;
-      })
-      .catch(error => console.error('Error al cargar la cabecera compartida:', error));
-  })();
-</script>
 
 <!-- PAGE -->
 <div class="page">

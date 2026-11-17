@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#091F36">
+  <script src="/site.js" defer></script>
   <title>Contacto — Guillermo Manso</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -11,9 +12,6 @@
 <body>
   <div id="grid-layer" aria-hidden="true"></div>
   <div id="site-header-slot" data-page="Contacto"></div>
-  <script>
-    (() => { const slot=document.getElementById('site-header-slot'); fetch('/header.html').then(r=>{if(!r.ok)throw new Error('No se pudo cargar la cabecera.');return r.text()}).then(html=>{slot.innerHTML=html;const label=slot.querySelector('[data-current-page]');if(label)label.textContent=slot.dataset.page}).catch(error=>console.error(error)); })();
-  </script>
   <main class="page">
     <header>
       <div class="eyebrow">Contacto</div>
