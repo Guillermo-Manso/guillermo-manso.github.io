@@ -237,18 +237,18 @@
   }
   .trap-btn:hover { transform: translateY(-9px) scale(1.04) !important; transition: transform .15s cubic-bezier(.22,1,.36,1) !important; }
   .trap-btn:active { transform: translateY(-2px) scale(.98) !important; }
-  .trap-btn:hover .trap-face-main  { filter: brightness(1.45) drop-shadow(0 8px 32px rgba(33,130,191,.55)); }
+  .trap-btn:hover .trap-face-main  { filter: drop-shadow(0 8px 32px rgba(242,242,242,.4)); }
   .trap-btn:hover .trap-face-gloss { opacity: 1; }
-  .trap-btn:hover .trap-title { letter-spacing: .15em; color: #fff; transform: translateY(-3px); }
-  .trap-btn:hover .trap-sub   { opacity: 1; color: #5ab4e8; transform: translateY(-2px); }
+  .trap-btn:hover .trap-title { letter-spacing: .15em; color: var(--navy); transform: translateY(-3px); }
+  .trap-btn:hover .trap-sub   { opacity: 1; color: var(--deep); transform: translateY(-2px); }
 
-  /* Orange proximity effect — applied via JS */
-  .trap-btn .trap-face-orange {
-    position: absolute; inset: 0;
+  /* White proximity highlight — applied via JS */
+  .trap-btn .trap-face-highlight {
     pointer-events: none;
     opacity: 0;
     transition: opacity .15s ease;
   }
+  .trap-btn:hover .trap-face-highlight { opacity: 1 !important; }
 
   /* ── CORNERS ── */
   .corner {
@@ -365,14 +365,14 @@
             <stop offset="60%" stop-color="white" stop-opacity=".01"/>
             <stop offset="100%" stop-color="white" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="gO1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#E8650A"/>
-            <stop offset="100%" stop-color="#8B3500"/>
+          <linearGradient id="gW1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F2F2F2"/>
+            <stop offset="100%" stop-color="#CCCCCC"/>
           </linearGradient>
         </defs>
         <polygon class="trap-face-main"  points="0,0 240,0 205,200 35,200" fill="url(#g1a)"/>
         <polygon class="trap-face-gloss" points="0,0 240,0 205,200 35,200" fill="url(#g1b)"/>
-        <polygon class="trap-face-orange" points="0,0 240,0 205,200 35,200" fill="url(#gO1)"/>
+        <polygon class="trap-face-highlight" points="0,0 240,0 205,200 35,200" fill="url(#gW1)"/>
       </svg>
       <div class="trap-label">
         <span class="trap-title">Desarrollo</span>
@@ -391,14 +391,14 @@
             <stop offset="50%" stop-color="white" stop-opacity=".08"/>
             <stop offset="100%" stop-color="white" stop-opacity=".01"/>
           </linearGradient>
-          <linearGradient id="gO2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8B3500"/>
-            <stop offset="100%" stop-color="#E8650A"/>
+          <linearGradient id="gW2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F2F2F2"/>
+            <stop offset="100%" stop-color="#CCCCCC"/>
           </linearGradient>
         </defs>
         <polygon class="trap-face-main"  points="35,0 205,0 240,225 0,225" fill="url(#g2a)"/>
         <polygon class="trap-face-gloss" points="35,0 205,0 240,225 0,225" fill="url(#g2b)"/>
-        <polygon class="trap-face-orange" points="35,0 205,0 240,225 0,225" fill="url(#gO2)"/>
+        <polygon class="trap-face-highlight" points="35,0 205,0 240,225 0,225" fill="url(#gW2)"/>
       </svg>
       <div class="trap-label">
         <span class="trap-title">3D</span>
@@ -417,14 +417,14 @@
             <stop offset="60%" stop-color="white" stop-opacity=".01"/>
             <stop offset="100%" stop-color="white" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="gO3" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#E8650A"/>
-            <stop offset="100%" stop-color="#8B3500"/>
+          <linearGradient id="gW3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F2F2F2"/>
+            <stop offset="100%" stop-color="#CCCCCC"/>
           </linearGradient>
         </defs>
         <polygon class="trap-face-main"  points="0,0 240,0 205,200 35,200" fill="url(#g3a)"/>
         <polygon class="trap-face-gloss" points="0,0 240,0 205,200 35,200" fill="url(#g3b)"/>
-        <polygon class="trap-face-orange" points="0,0 240,0 205,200 35,200" fill="url(#gO3)"/>
+        <polygon class="trap-face-highlight" points="0,0 240,0 205,200 35,200" fill="url(#gW3)"/>
       </svg>
       <div class="trap-label">
         <span class="trap-title">Contacto</span>
@@ -472,35 +472,33 @@ resizeRev(); addEventListener('resize', resizeRev);
 const OVERLAY_COLOR = 'rgba(9,31,54,0.70)';
 const REVEAL_RADIUS = 160;
 
-let mouseX = -500, mouseY = -500;
-let targetX = -500, targetY = -500;
-let rafId = null;
+let mouseX = 0, mouseY = 0;
+let targetX = 0, targetY = 0;
+let pointerInside = false;
+let pointerOnButton = false;
 
 function drawReveal(){
   revCtx.clearRect(0, 0, RW, RH);
-
-  // Smooth follow
-  targetX += (mouseX - targetX) * 0.12;
-  targetY += (mouseY - targetY) * 0.12;
-
-  // Fill entire canvas with navy overlay
   revCtx.fillStyle = OVERLAY_COLOR;
   revCtx.fillRect(0, 0, RW, RH);
 
-  // Cut a radial hole: destination-out erases the overlay where the gradient is opaque
-  const grad = revCtx.createRadialGradient(targetX, targetY, 0, targetX, targetY, REVEAL_RADIUS);
-  grad.addColorStop(0,   'rgba(0,0,0,1)');   // fully erase overlay at centre
-  grad.addColorStop(0.6, 'rgba(0,0,0,0.85)');
-  grad.addColorStop(1,   'rgba(0,0,0,0)');   // overlay intact at edge
+  // Keep the page covered while the pointer is outside or over a section button.
+  if (pointerInside && !pointerOnButton) {
+    targetX += (mouseX - targetX) * 0.12;
+    targetY += (mouseY - targetY) * 0.12;
+    const grad = revCtx.createRadialGradient(targetX, targetY, 0, targetX, targetY, REVEAL_RADIUS);
+    grad.addColorStop(0, 'rgba(0,0,0,1)');
+    grad.addColorStop(0.6, 'rgba(0,0,0,0.85)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    revCtx.globalCompositeOperation = 'destination-out';
+    revCtx.fillStyle = grad;
+    revCtx.beginPath();
+    revCtx.arc(targetX, targetY, REVEAL_RADIUS, 0, Math.PI * 2);
+    revCtx.fill();
+    revCtx.globalCompositeOperation = 'source-over';
+  }
 
-  revCtx.globalCompositeOperation = 'destination-out';
-  revCtx.fillStyle = grad;
-  revCtx.beginPath();
-  revCtx.arc(targetX, targetY, REVEAL_RADIUS, 0, Math.PI * 2);
-  revCtx.fill();
-  revCtx.globalCompositeOperation = 'source-over';
-
-  rafId = requestAnimationFrame(drawReveal);
+  requestAnimationFrame(drawReveal);
 }
 drawReveal();
 
@@ -513,9 +511,17 @@ document.addEventListener('mousemove', e => {
   dot.style.left = x + 'px';
   dot.style.top  = y + 'px';
   mouseX = x; mouseY = y;
+  if (!pointerInside) { targetX = x; targetY = y; }
+  pointerInside = true;
+  pointerOnButton = Boolean(e.target.closest('.trap-btn'));
   if (!dotVisible) { dot.classList.add('visible'); dotVisible = true; }
 });
-document.addEventListener('mouseleave', () => { dot.classList.remove('visible'); dotVisible = false; mouseX = -500; mouseY = -500; });
+document.addEventListener('mouseleave', () => {
+  pointerInside = false;
+  pointerOnButton = false;
+  dot.classList.remove('visible');
+  dotVisible = false;
+});
 document.addEventListener('mouseenter', () => { if(dotVisible) dot.classList.add('visible'); });
 document.addEventListener('mousedown', () => dot.classList.add('clicking'));
 document.addEventListener('mouseup',   () => dot.classList.remove('clicking'));
@@ -524,34 +530,34 @@ document.querySelectorAll('button, a').forEach(el => {
   el.addEventListener('mouseleave', () => dot.classList.remove('hovering'));
 });
 
-/* ══ ORANGE PROXIMITY EFFECT ON BUTTONS ══ */
+/* ══ WHITE HIGHLIGHT EFFECT ON BUTTONS ══ */
 const trapBtns = document.querySelectorAll('.trap-btn');
 
-function updateOrangeEffect(mx, my) {
+function updateButtonHighlight(mx, my) {
   trapBtns.forEach(btn => {
     const rect = btn.getBoundingClientRect();
     const cx = rect.left + rect.width  / 2;
     const cy = rect.top  + rect.height / 2;
     const dist = Math.hypot(mx - cx, my - cy);
     const maxDist = 220;
-    const orangeEl = btn.querySelector('.trap-face-orange');
-    if (!orangeEl) return;
+    const highlightEl = btn.querySelector('.trap-face-highlight');
+    if (!highlightEl) return;
     if (dist < maxDist) {
       const t = 1 - dist / maxDist;
       // Ease in: t^2 for a sharper falloff
-      orangeEl.style.opacity = (t * t * 0.85).toFixed(3);
+      highlightEl.style.opacity = (t * t * 0.85).toFixed(3);
     } else {
-      orangeEl.style.opacity = '0';
+      highlightEl.style.opacity = '0';
     }
   });
 }
 
 document.addEventListener('mousemove', e => {
-  updateOrangeEffect(e.clientX, e.clientY);
+  updateButtonHighlight(e.clientX, e.clientY);
 });
 document.addEventListener('mouseleave', () => {
   trapBtns.forEach(btn => {
-    const o = btn.querySelector('.trap-face-orange');
+    const o = btn.querySelector('.trap-face-highlight');
     if (o) o.style.opacity = '0';
   });
 });

@@ -11,14 +11,14 @@
       "color": "c1"
     },
     {
-      "key": "tesoro",
-      "name": "Búsqueda del Tesoro AR",
-      "desc": "App móvil Android con realidad aumentada usando Vuforia en Unity.",
-      "bubble": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android.",
-      "bubble_title": "Búsqueda del Tesoro",
-      "image": "assets/images/projects/tesoro.png",
-      "emoji": "📱",
-      "color": "c3"
+      "key": "tripp",
+      "name": "Tripp",
+      "desc": "Diseño de niveles y progresión 3D con sistema de combate, recompensas y guardado.",
+      "bubble": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya.",
+      "bubble_title": "Tripp",
+      "image": "assets/images/projects/tripp.jpg",
+      "emoji": "🏔️",
+      "color": "c4"
     },
     {
       "key": "darkfiles",
@@ -31,14 +31,14 @@
       "color": "c5"
     },
     {
-      "key": "tripp",
-      "name": "Tripp",
-      "desc": "Diseño de niveles y progresión 3D con sistema de combate, recompensas y guardado.",
-      "bubble": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya.",
-      "bubble_title": "Tripp",
-      "image": "assets/images/projects/tripp.jpg",
-      "emoji": "🏔️",
-      "color": "c4"
+      "key": "tesoro",
+      "name": "Búsqueda del Tesoro AR",
+      "desc": "App móvil Android con realidad aumentada usando Vuforia en Unity.",
+      "bubble": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android.",
+      "bubble_title": "Búsqueda del Tesoro",
+      "image": "assets/images/projects/tesoro.png",
+      "emoji": "📱",
+      "color": "c3"
     }
   ]
 }
