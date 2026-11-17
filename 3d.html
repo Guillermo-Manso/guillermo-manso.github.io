@@ -21,6 +21,7 @@
     .project:hover{transform:translateY(-4px);border-color:rgba(33,130,191,.6);box-shadow:0 22px 48px rgba(0,0,0,.28)}
     .art{position:relative;min-height:220px;display:grid;place-items:center;overflow:hidden;background:#102c46}
     .art:before,.art:after{content:"";position:absolute;pointer-events:none}
+    .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
     .art:before{inset:0;opacity:.4;background-image:linear-gradient(rgba(125,195,232,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(125,195,232,.16) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to bottom,black,transparent)}
     .art:after{width:180px;height:180px;border:1px solid rgba(163,218,247,.28);border-radius:50%;box-shadow:0 0 65px rgba(33,130,191,.22),inset 0 0 50px rgba(33,130,191,.12)}
     .art--robot{background:radial-gradient(ellipse at 50% 55%,#1e6387 0,#10334e 42%,#091f36 100%)}
@@ -28,6 +29,7 @@
     .art--props{background:radial-gradient(ellipse at 60% 45%,#34745f 0,#194a4b 40%,#091f36 100%)}
     .art--materials{background:radial-gradient(ellipse at 50% 50%,#8b593d 0,#49394a 42%,#091f36 100%)}
     .art-glyph{position:relative;z-index:1;color:rgba(242,242,242,.9);font:800 clamp(2.7rem,7vw,4.2rem)/1 Poppins,sans-serif;letter-spacing:.04em;text-shadow:0 0 30px rgba(108,203,255,.45)}
+    .project-link{display:inline-block;margin-top:15px;color:#9bd8ff;font-size:.75rem;font-weight:600;text-decoration:none}.project-link:hover{text-decoration:underline}
     .art-caption{position:absolute;z-index:2;right:15px;bottom:13px;color:rgba(232,245,255,.66);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase}
     .project-body{padding:19px 20px 21px}
     .project-type{color:var(--blue);font-size:.67rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
@@ -45,26 +47,27 @@
   <main class="page">
     <div class="eyebrow">Modelado · Materiales · Escenarios</div>
     <h1>Proyectos 3D</h1>
-    <p class="intro">Una muestra inicial para organizar trabajos de modelado, creación de materiales y composición de escenas. Estas tarjetas son contenido de prueba; se podrán sustituir por proyectos y renders definitivos.</p>
-    <section class="project-grid" aria-label="Proyectos 3D de prueba">
+    <p class="intro">Selección de proyectos de videojuegos, modelado y experiencias 3D desarrollados por mí. Las imágenes proceden de los recursos que ya acompañan a estos proyectos en la web.</p>
+        <section class="project-grid" aria-label="Proyectos 3D y videojuegos">
       <article class="project">
-        <div class="art art--robot"><span class="art-glyph">01</span><span class="art-caption">Hard surface · Prueba</span></div>
-        <div class="project-body"><span class="project-type">Modelado y texturizado</span><h2>Explorador mecánico</h2><p>Ejercicio de prueba para definir la silueta de un pequeño robot, separar sus componentes y explorar una combinación de metal, pintura y superficies gastadas.</p><div class="tags"><span class="tag">Maya</span><span class="tag">Substance Painter</span><span class="tag">Hard surface</span></div></div>
+        <div class="art"><img src="/assets/images/projects/tripp.jpg" alt="Imagen del proyecto Tripp"><span class="art-caption">Videojuego · 3D</span></div>
+        <div class="project-body"><span class="project-type">Modelado para videojuegos</span><h2>Tripp</h2><p>Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.</p><div class="tags"><span class="tag">Maya</span><span class="tag">Modelado 3D</span><span class="tag">Diseño de niveles</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
       </article>
       <article class="project">
-        <div class="art art--station"><span class="art-glyph">02</span><span class="art-caption">Entorno · Prueba</span></div>
-        <div class="project-body"><span class="project-type">Escena y composición</span><h2>Estación orbital</h2><p>Maqueta de una localización de ciencia ficción construida con módulos repetibles. La prueba se centra en la lectura de formas, la escala y una iluminación fría de alto contraste.</p><div class="tags"><span class="tag">Blender</span><span class="tag">Modular</span><span class="tag">Iluminación</span></div></div>
+        <div class="art"><img src="/assets/images/projects/darkfiles.jpg" alt="Imagen del proyecto Dark Files"><span class="art-caption">Experiencia 3D</span></div>
+        <div class="project-body"><span class="project-type">Exploración y juego</span><h2>Dark Files</h2><p>Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Entorno 3D</span><span class="tag">Gameplay</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
       </article>
       <article class="project">
-        <div class="art art--props"><span class="art-glyph">03</span><span class="art-caption">Props · Prueba</span></div>
-        <div class="project-body"><span class="project-type">Objetos para videojuegos</span><h2>Kit de exploración</h2><p>Propuesta de prueba para un conjunto de herramientas y accesorios de campo. El objetivo es que cada objeto se reconozca rápido y funcione como parte de un mismo universo visual.</p><div class="tags"><span class="tag">Props</span><span class="tag">Low poly</span><span class="tag">Maya</span></div></div>
+        <div class="art"><img src="/assets/images/projects/multijugador.png" alt="Imagen del proyecto Bugged!"><span class="art-caption">Modelado · Materiales</span></div>
+        <div class="project-body"><span class="project-type">Modelado y texturizado</span><h2>Bugged!</h2><p>Proyecto multijugador en tiempo real. Además del sistema online y el combate, incluye trabajo de modelado en Maya y texturizado con Substance Painter.</p><div class="tags"><span class="tag">Maya</span><span class="tag">Substance Painter</span><span class="tag">Multijugador</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
       </article>
       <article class="project">
-        <div class="art art--materials"><span class="art-glyph">04</span><span class="art-caption">Materiales · Prueba</span></div>
-        <div class="project-body"><span class="project-type">Materiales y superficies</span><h2>Superficies estilizadas</h2><p>Estudio de prueba para comparar color, rugosidad y desgaste en varios materiales. La composición sirve como punto de partida para añadir muestras finales y capturas del proceso.</p><div class="tags"><span class="tag">Texturas</span><span class="tag">Materiales</span><span class="tag">Render</span></div></div>
+        <div class="art"><img src="/assets/images/projects/tesoro.png" alt="Imagen de Búsqueda del Tesoro AR"><span class="art-caption">Realidad aumentada</span></div>
+        <div class="project-body"><span class="project-type">Experiencia móvil con 3D</span><h2>Búsqueda del Tesoro AR</h2><p>Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Vuforia</span><span class="tag">Realidad aumentada</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
       </article>
     </section>
-    <p class="sample-note">Los cuatro ejemplos son marcadores temporales, no trabajos presentados como terminados.</p>
+    <p class="sample-note">Consulta mi portfolio de ArtStation para ver más trabajos.</p>
   </main>
 </body>
 </html>
+
