@@ -406,7 +406,7 @@
       </div>
     </button>
 
-    <button class="trap-btn trap-btn--side" onclick="openModal('contact')">
+    <button class="trap-btn trap-btn--side" onclick="window.location.href='contacto.html'">
       <svg viewBox="0 0 240 200" preserveAspectRatio="none">
         <defs>
           <linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1">
@@ -476,6 +476,7 @@ let mouseX = 0, mouseY = 0;
 let targetX = 0, targetY = 0;
 let pointerInside = false;
 let pointerOnButton = false;
+let hasReveal = false;
 
 function drawReveal(){
   revCtx.clearRect(0, 0, RW, RH);
@@ -483,9 +484,11 @@ function drawReveal(){
   revCtx.fillRect(0, 0, RW, RH);
 
   // Keep the page covered while the pointer is outside or over a section button.
-  if (pointerInside && !pointerOnButton) {
-    targetX += (mouseX - targetX) * 0.12;
-    targetY += (mouseY - targetY) * 0.12;
+  if (hasReveal && !pointerOnButton) {
+    if (pointerInside) {
+      targetX += (mouseX - targetX) * 0.12;
+      targetY += (mouseY - targetY) * 0.12;
+    }
     const grad = revCtx.createRadialGradient(targetX, targetY, 0, targetX, targetY, REVEAL_RADIUS);
     grad.addColorStop(0, 'rgba(0,0,0,1)');
     grad.addColorStop(0.6, 'rgba(0,0,0,0.85)');
@@ -511,9 +514,14 @@ document.addEventListener('mousemove', e => {
   dot.style.left = x + 'px';
   dot.style.top  = y + 'px';
   mouseX = x; mouseY = y;
-  if (!pointerInside) { targetX = x; targetY = y; }
   pointerInside = true;
   pointerOnButton = Boolean(e.target.closest('.trap-btn'));
+  if (pointerOnButton) {
+    hasReveal = false;
+  } else {
+    if (!hasReveal) { targetX = x; targetY = y; }
+    hasReveal = true;
+  }
   if (!dotVisible) { dot.classList.add('visible'); dotVisible = true; }
 });
 document.addEventListener('mouseleave', () => {
