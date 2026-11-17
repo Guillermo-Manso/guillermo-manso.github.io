@@ -6,7 +6,7 @@
       "desc": "Sistema multijugador en tiempo real con Unity Services y Netcode for GameObjects.",
       "bubble": "Implementa lobbies, matchmaking y sincronización en tiempo real con Netcode for GameObjects. Sistema de combate validado en servidor para evitar trampas. Modelado en Maya y Substance Painter.",
       "bubble_title": "Multijugador Online",
-      "image": "assets/images/projects/multijugador.jpg",
+      "image": "assets/images/projects/multijugador.png",
       "emoji": "🌐",
       "color": "c1"
     },
