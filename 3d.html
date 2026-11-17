@@ -48,26 +48,12 @@
     <div class="eyebrow">Modelado · Materiales · Escenarios</div>
     <h1>Proyectos 3D</h1>
     <p class="intro">Selección de proyectos de videojuegos, modelado y experiencias 3D desarrollados por mí. Las imágenes proceden de los recursos que ya acompañan a estos proyectos en la web.</p>
-        <section class="project-grid" aria-label="Proyectos 3D y videojuegos">
-      <article class="project">
-        <div class="art"><img src="/assets/images/projects/tripp.jpg" alt="Imagen del proyecto Tripp"><span class="art-caption">Videojuego · 3D</span></div>
-        <div class="project-body"><span class="project-type">Modelado para videojuegos</span><h2>Tripp</h2><p>Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.</p><div class="tags"><span class="tag">Maya</span><span class="tag">Modelado 3D</span><span class="tag">Diseño de niveles</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
-      </article>
-      <article class="project">
-        <div class="art"><img src="/assets/images/projects/darkfiles.jpg" alt="Imagen del proyecto Dark Files"><span class="art-caption">Experiencia 3D</span></div>
-        <div class="project-body"><span class="project-type">Exploración y juego</span><h2>Dark Files</h2><p>Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Entorno 3D</span><span class="tag">Gameplay</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
-      </article>
-      <article class="project">
-        <div class="art"><img src="/assets/images/projects/multijugador.png" alt="Imagen del proyecto Bugged!"><span class="art-caption">Modelado · Materiales</span></div>
-        <div class="project-body"><span class="project-type">Modelado y texturizado</span><h2>Bugged!</h2><p>Proyecto multijugador en tiempo real. Además del sistema online y el combate, incluye trabajo de modelado en Maya y texturizado con Substance Painter.</p><div class="tags"><span class="tag">Maya</span><span class="tag">Substance Painter</span><span class="tag">Multijugador</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
-      </article>
-      <article class="project">
-        <div class="art"><img src="/assets/images/projects/tesoro.png" alt="Imagen de Búsqueda del Tesoro AR"><span class="art-caption">Realidad aumentada</span></div>
-        <div class="project-body"><span class="project-type">Experiencia móvil con 3D</span><h2>Búsqueda del Tesoro AR</h2><p>Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Vuforia</span><span class="tag">Realidad aumentada</span></div><a class="project-link" href="https://www.artstation.com/guillermomanso5" target="_blank" rel="noopener noreferrer">Ver portfolio en ArtStation ↗</a></div>
-      </article>
-    </section>
+        <section id="project-grid" class="project-grid" aria-label="Proyectos 3D"></section>
     <p class="sample-note">Consulta mi portfolio de ArtStation para ver más trabajos.</p>
   </main>
-</body>
+<script>
+(async()=>{const grid=document.getElementById('project-grid');try{const response=await fetch('/data/projects-3d.json');if(!response.ok)throw new Error('No se pudo cargar el catálogo 3D.');const data=await response.json();const items=data['3d'];if(!Array.isArray(items))throw new Error('El archivo de proyectos 3D no tiene el formato esperado.');for(const item of items){const card=document.createElement('article');card.className='project';const art=document.createElement('div');art.className='art';if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Proyecto 3D';art.append(img)}if(item.caption){const caption=document.createElement('span');caption.className='art-caption';caption.textContent=item.caption;art.append(caption)}const body=document.createElement('div');body.className='project-body';const category=document.createElement('span');category.className='project-type';category.textContent=item.category||'';const title=document.createElement('h2');title.textContent=item.name||'';const desc=document.createElement('p');desc.textContent=item.desc||'';body.append(category,title,desc);if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('div');tags.className='tags';for(const label of item.tags){const tag=document.createElement('span');tag.className='tag';tag.textContent=label;tags.append(tag)}body.append(tags)}if(item.link){const link=document.createElement('a');link.className='project-link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';body.append(link)}card.append(art,body);grid.append(card)}}catch(error){grid.innerHTML='<p class="sample-note">No se pudieron cargar los proyectos 3D. Comprueba data/projects-3d.json.</p>';console.error(error)}})();
+</script></body>
 </html>
+
 

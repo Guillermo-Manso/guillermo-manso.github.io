@@ -1,0 +1,8 @@
+{
+  "3d": [
+    {"key":"tripp","name":"Tripp","category":"Modelado para videojuegos","desc":"Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.","caption":"Videojuego · 3D","image":"assets/images/projects/tripp.jpg","tags":["Maya","Modelado 3D","Diseño de niveles"],"link":"https://www.artstation.com/guillermomanso5"},
+    {"key":"darkfiles","name":"Dark Files","category":"Exploración y juego","desc":"Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.","caption":"Experiencia 3D","image":"assets/images/projects/darkfiles.jpg","tags":["Unity","Entorno 3D","Gameplay"],"link":"https://www.artstation.com/guillermomanso5"},
+    {"key":"bugged","name":"Bugged!","category":"Modelado y texturizado","desc":"Proyecto multijugador en tiempo real. Además del sistema online y el combate, incluye trabajo de modelado en Maya y texturizado con Substance Painter.","caption":"Modelado · Materiales","image":"assets/images/projects/multijugador.png","tags":["Maya","Substance Painter","Multijugador"],"link":"https://www.artstation.com/guillermomanso5"},
+    {"key":"tesoro","name":"Búsqueda del Tesoro AR","category":"Experiencia móvil con 3D","desc":"Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.","caption":"Realidad aumentada","image":"assets/images/projects/tesoro.png","tags":["Unity","Vuforia","Realidad aumentada"],"link":"https://www.artstation.com/guillermomanso5"}
+  ]
+}
