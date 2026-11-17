@@ -413,8 +413,34 @@ fetch('data/projects.json')
 
 /* ── TYPEWRITER ── */
 let typeTimer = null;
+let mouthTimer = null;
 let charIdx = 0;
 const SPEED = 6;
+
+// Animación visual de la boca mientras el robot escribe; no reproduce voz.
+function startMouth() {
+  stopMouth();
+  const smile = document.getElementById('mouth-smile');
+  const open = document.getElementById('mouth-open');
+  if (!smile || !open) return;
+  smile.setAttribute('opacity', '0');
+  let talking = false;
+  mouthTimer = setInterval(() => {
+    talking = !talking;
+    open.setAttribute('opacity', talking ? '1' : '0');
+  }, 140);
+}
+
+function stopMouth() {
+  if (mouthTimer !== null) {
+    clearInterval(mouthTimer);
+    mouthTimer = null;
+  }
+  const smile = document.getElementById('mouth-smile');
+  const open = document.getElementById('mouth-open');
+  if (smile) smile.setAttribute('opacity', '1');
+  if (open) open.setAttribute('opacity', '0');
+}
 
 
 
@@ -439,10 +465,10 @@ function typeWrite(text) {
 function showProject(key) {
   const p = projects[key];
   if (!p) return;
-  document.getElementById('bubble-label').textContent = p.label;
+  document.getElementById('bubble-label').textContent = p.label || 'Analizando...';
   document.getElementById('bubble-title').textContent = p.title;
   document.getElementById('bubble').classList.add('visible');
-  typeWrite(p.text);
+  typeWrite(p.text || '');
 }
 function hideProject() {
   clearTimeout(typeTimer);
