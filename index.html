@@ -298,8 +298,8 @@
     .header-name{font-size:clamp(1.05rem,5.4vw,1.45rem);line-height:1.2;max-width:94vw}
     .header-role{font-size:.62rem;letter-spacing:.14em}
     body.ui-visible .divider{width:min(220px,64vw)}
-    .btn-tray{display:grid;width:100%;max-width:420px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:4px;perspective:none}
-    .trap-btn--side,.trap-btn--center{width:100%;min-width:0;height:clamp(88px,27vw,112px)}
+    .btn-tray{display:flex;flex-flow:row nowrap;width:100%;max-width:420px;align-items:stretch;gap:4px;perspective:none}
+    .trap-btn--side,.trap-btn--center{flex:1 1 0;width:calc((100% - 8px)/3);min-width:0;height:clamp(88px,27vw,112px)}
     .trap-label{gap:.18rem;padding:0 3px 7%}
     .trap-title{font-size:clamp(.58rem,2.8vw,.82rem);letter-spacing:.02em}
     .trap-sub{font-size:clamp(.36rem,1.7vw,.52rem);letter-spacing:.025em;line-height:1.2;max-width:100%;opacity:.75}
@@ -618,6 +618,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 </script>
 </body>
 </html>
+
 
 
 
