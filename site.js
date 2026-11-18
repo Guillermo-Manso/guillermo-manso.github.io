@@ -14,8 +14,9 @@ function initContact(){
   if(!form)return;
   const status=document.getElementById('contact-status');
   const button=form.querySelector('[type="submit"]');
+  const buttonLabel=button.querySelector('span')||button;
   button.disabled=false;
-  button.textContent='Enviar mensaje';
+  buttonLabel.textContent='Enviar mensaje';
   status.textContent='';
   form.addEventListener('submit',async event=>{
     event.preventDefault();
@@ -23,7 +24,7 @@ function initContact(){
     status.textContent='Enviando tu mensaje…';
     status.classList.remove('is-error','is-success');
     button.disabled=true;
-    button.textContent='Enviando…';
+    buttonLabel.textContent='Enviando…';
     try{
       const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
       const result=await response.json().catch(()=>({}));
@@ -36,7 +37,7 @@ function initContact(){
       status.classList.add('is-error');
     }finally{
       button.disabled=false;
-      button.textContent='Enviar mensaje';
+      buttonLabel.textContent='Enviar mensaje';
     }
   });
 }
