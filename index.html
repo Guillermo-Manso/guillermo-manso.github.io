@@ -298,15 +298,15 @@
     .header-name{font-size:clamp(1.05rem,5.4vw,1.45rem);line-height:1.2;max-width:94vw}
     .header-role{font-size:.62rem;letter-spacing:.14em}
     body.ui-visible .divider{width:min(220px,64vw)}
-    .btn-tray{display:flex;flex-flow:row nowrap;width:100%;max-width:420px;align-items:stretch;gap:4px;perspective:none}
-    .trap-btn--side,.trap-btn--center{flex:1 1 0;width:calc((100% - 8px)/3);min-width:0;height:clamp(88px,27vw,112px)}
+    .btn-tray{display:flex;flex-flow:column nowrap;width:min(76vw,290px);max-width:100%;align-items:center;gap:5px;perspective:none}
+    .trap-btn--side,.trap-btn--center{flex:0 0 auto;width:100%;max-width:290px;min-width:0;height:clamp(82px,21vw,100px)}
     .trap-label{gap:.18rem;padding:0 3px 7%}
     .trap-title{font-size:clamp(.58rem,2.8vw,.82rem);letter-spacing:.02em}
     .trap-sub{font-size:clamp(.36rem,1.7vw,.52rem);letter-spacing:.025em;line-height:1.2;max-width:100%;opacity:.75}
     .trap-btn:hover{transform:translateY(-3px) scale(1.015)!important}
     .intro-img{width:220px;height:220px}
   }
-  @media(max-width:380px){.wrapper{padding-top:58px;gap:1rem}.logo-mark{width:50px;height:50px}.header-name{font-size:1.02rem}.trap-btn--side,.trap-btn--center{height:88px}.trap-sub{font-size:.36rem}}
+  @media(max-width:380px){.wrapper{padding-top:58px;gap:.8rem}.logo-mark{width:48px;height:48px}.header-name{font-size:1.02rem}.btn-tray{width:min(78vw,270px);gap:3px}.trap-btn--side,.trap-btn--center{height:76px}.trap-sub{font-size:.36rem}}
   @media(prefers-reduced-motion:reduce){
     *{ animation-duration:.01ms!important; transition-duration:.01ms!important; }
   }
@@ -618,6 +618,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 </script>
 </body>
 </html>
+
 
 
 
