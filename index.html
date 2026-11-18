@@ -20,10 +20,11 @@
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 100%; height: 100%;
+    width: 100%; min-height: 100%; height: auto;
     color: var(--offwhite);
     font-family: 'Inter', sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background: var(--navy);
   }
 
@@ -251,15 +252,7 @@
   .corner--tr { top:20px;    right:20px; border-top:1px solid var(--blue); border-right:1px solid var(--blue); }
   .corner--bl { bottom:20px; left:20px;  border-bottom:1px solid var(--blue); border-left:1px solid var(--blue); }
   .corner--br { bottom:20px; right:20px; border-bottom:1px solid var(--blue); border-right:1px solid var(--blue); }
-
-  .version {
-    position: fixed; bottom:24px; right:24px;
-    font-size:.6rem; color:var(--offwhite); letter-spacing:.15em;
-    opacity:0; z-index:10; transition: opacity .8s ease 2.2s;
-  }
-  body.ui-visible .version { opacity: .35; }
-
-  /* ── PARTICLES ── */
+/* ── PARTICLES ── */
   #particles { position:fixed; inset:0; pointer-events:none; z-index:4; opacity:0; transition: opacity 1s ease 1.9s; }
   body.ui-visible #particles { opacity: 1; }
 
@@ -305,7 +298,18 @@
   @media(prefers-reduced-motion:reduce){
     *{ animation-duration:.01ms!important; transition-duration:.01ms!important; }
   }
-</style>
+  .featured-section{position:relative;z-index:10;padding:clamp(64px,9vw,112px) max(24px,calc((100vw - 1180px)/2)) clamp(70px,9vw,112px);background:linear-gradient(180deg,rgba(9,31,54,.96),rgba(5,23,41,.98));border-top:1px solid rgba(33,130,191,.22)}
+  .featured-section:nth-of-type(even){background:linear-gradient(180deg,rgba(7,27,46,.98),rgba(9,31,54,.97))}
+  .featured-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+  .featured-kicker{color:var(--blue);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+  .featured-title{margin-top:8px;color:var(--offwhite);font:800 clamp(1.7rem,4vw,2.7rem)/1.15 Poppins,sans-serif;letter-spacing:-.03em}
+  .featured-description{max-width:560px;margin-top:11px;color:var(--mid);font-size:.94rem;line-height:1.75}
+  .featured-all{flex:0 0 auto;color:var(--offwhite);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid var(--blue);padding:0 0 6px;text-transform:uppercase;transition:color .2s,border-color .2s}.featured-all:hover{color:#8ed3ff;border-color:#8ed3ff}
+  .carousel{display:grid;grid-auto-columns:minmax(260px,calc((100% - 36px)/3));grid-auto-flow:column;gap:18px;overflow-x:auto;padding:2px 2px 22px;scroll-snap-type:x mandatory;scrollbar-color:rgba(33,130,191,.65) rgba(255,255,255,.06);scrollbar-width:thin}
+  .featured-card{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(33,130,191,.25);border-radius:12px;background:rgba(12,37,60,.9);scroll-snap-align:start;transition:transform .25s,border-color .25s,box-shadow .25s}.featured-card:hover{transform:translateY(-5px);border-color:rgba(77,177,235,.7);box-shadow:0 18px 46px rgba(0,0,0,.28)}
+  .featured-image{position:relative;height:clamp(170px,19vw,240px);overflow:hidden;background:linear-gradient(140deg,#123d5e,#091f36)}.featured-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,20,34,.7));pointer-events:none}.featured-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}.featured-card:hover .featured-image img{transform:scale(1.045)}.featured-image-fallback{display:grid;place-items:center;width:100%;height:100%;color:rgba(242,242,242,.85);font:800 3rem Poppins,sans-serif;text-shadow:0 0 25px rgba(33,130,191,.55)}
+  .featured-body{padding:18px 19px 20px}.featured-category{color:#75bfee;font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.featured-name{margin:7px 0 8px;color:var(--offwhite);font:700 1.1rem Poppins,sans-serif}.featured-copy{color:#c5d1db;font-size:.83rem;line-height:1.65}.featured-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.featured-tag{padding:4px 7px;border:1px solid rgba(33,130,191,.24);border-radius:99px;color:#b7cedd;font-size:.62rem}.featured-footer{position:relative;z-index:10;padding:22px;text-align:center;color:#91a9bb;font-size:.72rem;letter-spacing:.1em;background:#061a2c}
+  @media(max-width:850px){.carousel{grid-auto-columns:minmax(245px,calc((100% - 18px)/2))}.featured-heading{align-items:flex-start;flex-direction:column;gap:16px}}@media(max-width:560px){.featured-section{padding:58px 18px 70px}.carousel{grid-auto-columns:78vw;gap:13px}.featured-image{height:190px}}</style>
 </head>
 <body>
 
@@ -329,7 +333,6 @@
 <div class="corner corner--tr"></div>
 <div class="corner corner--bl"></div>
 <div class="corner corner--br"></div>
-<div class="version">GMC · 2026</div>
 
 <!-- ══ MAIN UI ══ -->
 <div class="wrapper">
@@ -424,12 +427,12 @@
   </nav>
 </div>
 
-
-
-
+<section class="featured-section" aria-labelledby="dev-featured-title"><div class="featured-heading"><div><span class="featured-kicker">Selección destacada · Desarrollo</span><h2 class="featured-title" id="dev-featured-title">Proyectos de desarrollo</h2><p class="featured-description">Videojuegos y experiencias interactivas donde combino programación, diseño de sistemas y atención al detalle para crear mundos que invitan a jugar.</p></div><a class="featured-all" href="/desarrollo.html">Ver desarrollo completo ↗</a></div><div class="carousel" id="dev-featured" aria-label="Carrusel de proyectos de desarrollo"></div></section>
+<section class="featured-section" aria-labelledby="three-featured-title"><div class="featured-heading"><div><span class="featured-kicker">Selección destacada · Arte 3D</span><h2 class="featured-title" id="three-featured-title">Modelado y mundos 3D</h2><p class="featured-description">Una selección de modelado, materiales y escenas creadas para dar personalidad y profundidad visual a proyectos interactivos.</p></div><a class="featured-all" href="/3d.html">Ver galería 3D ↗</a></div><div class="carousel" id="3d-featured" aria-label="Carrusel de proyectos 3D"></div></section>
+<footer class="featured-footer">GUILLERMO MANSO CANTALAPIEDRA · PORTFOLIO</footer>
 
 <script>
-/* ══ PARTICLES ══ */
+(async()=>{const card=(item,kind)=>{const c=document.createElement('article');c.className='featured-card';const f=document.createElement('div');f.className='featured-image';if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Proyecto';img.loading='lazy';img.onerror=()=>{img.remove();const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)};f.append(img)}else{const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)}const b=document.createElement('div');b.className='featured-body';const cat=document.createElement('span');cat.className='featured-category';cat.textContent=kind==='dev'?'Desarrollo · Unity / C#':(item.category||'Arte 3D');const title=document.createElement('h3');title.className='featured-name';title.textContent=item.name||'Proyecto';const desc=document.createElement('p');desc.className='featured-copy';desc.textContent=item.desc||'';b.append(cat,title,desc);const ts=Array.isArray(item.tags)?item.tags:(kind==='dev'?['Unity','C#','Videojuegos']:[]);if(ts.length){const tags=document.createElement('div');tags.className='featured-tags';ts.slice(0,4).forEach(t=>{const tag=document.createElement('span');tag.className='featured-tag';tag.textContent=t;tags.append(tag)});b.append(tags)}c.append(f,b);return c};try{const [a,b]=await Promise.all([fetch('/data/projects.json'),fetch('/data/projects-3d.json')]);if(!a.ok||!b.ok)throw Error('No se pudieron cargar los proyectos destacados.');const [dev,three]=await Promise.all([a.json(),b.json()]);(dev.dev||[]).slice(0,4).forEach(p=>document.getElementById('dev-featured').append(card(p,'dev')));(three['3d']||[]).slice(0,4).forEach(p=>document.getElementById('3d-featured').append(card(p,'3d')))}catch(e){console.error('Error al mostrar proyectos destacados:',e)}})();
 const pCanvas = document.getElementById('particles');
 const pCtx = pCanvas.getContext('2d');
 let PW, PH, pts = [];
@@ -601,3 +604,6 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 </script>
 </body>
 </html>
+
+
+
