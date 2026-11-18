@@ -4,10 +4,42 @@
   window.gtag('js',new Date());
   ['GTM-MJTC49D4','GTM-TC8T4P2D'].forEach(containerId=>{const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id='+containerId;script.dataset.gtmContainer=containerId;document.head.appendChild(script)});
   function loadHeader(){const slot=document.getElementById('site-header-slot');if(!slot)return;fetch('/header.html').then(response=>{if(!response.ok)throw new Error('No se pudo cargar la cabecera: '+response.status);return response.text()}).then(html=>{slot.innerHTML=html;const label=slot.querySelector('[data-current-page]');if(label)label.textContent=slot.dataset.page||'Sección';slot.querySelectorAll('[data-page-link]').forEach(link=>{if(link.dataset.pageLink===slot.dataset.page)link.setAttribute('aria-current','page')})}).catch(error=>console.error('Error al cargar la cabecera común:',error))}
-  const initializers={home:initHome,development:initDevelopment,three:initThree};
+  const initializers={home:initHome,development:initDevelopment,three:initThree,contact:initContact};
   const start=()=>{loadHeader();const init=initializers[document.body.dataset.page];if(init)init()};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+function initContact(){
+  const form=document.getElementById('contact-form');
+  if(!form)return;
+  const status=document.getElementById('contact-status');
+  const button=form.querySelector('[type="submit"]');
+  button.disabled=false;
+  button.textContent='Enviar mensaje';
+  status.textContent='';
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    status.textContent='Enviando tu mensaje…';
+    status.classList.remove('is-error','is-success');
+    button.disabled=true;
+    button.textContent='Enviando…';
+    try{
+      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'No se pudo enviar el mensaje. Inténtalo más tarde.');
+      form.reset();
+      status.textContent='Mensaje enviado. Gracias por escribirme.';
+      status.classList.add('is-success');
+    }catch(error){
+      status.textContent=error.message||'No se pudo enviar el mensaje. Inténtalo más tarde.';
+      status.classList.add('is-error');
+    }finally{
+      button.disabled=false;
+      button.textContent='Enviar mensaje';
+    }
+  });
+}
 
 function initHome(){
 const hero=document.querySelector('.wrapper');let headerTick=false;function updateScrollHeader(){if(!hero)return;document.body.classList.toggle('has-left-hero',hero.getBoundingClientRect().bottom<=0);headerTick=false}window.addEventListener('scroll',()=>{if(!headerTick){headerTick=true;requestAnimationFrame(updateScrollHeader)}},{passive:true});window.addEventListener('resize',updateScrollHeader);updateScrollHeader();(async()=>{const card=(item,kind)=>{const c=document.createElement('article');c.className='featured-card';const f=document.createElement('div');f.className='featured-image';if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Proyecto';img.loading='lazy';img.onerror=()=>{img.remove();const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)};f.append(img)}else{const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)}const b=document.createElement('div');b.className='featured-body';const title=document.createElement('h3');title.className='featured-name';title.textContent=item.name||'Proyecto';const desc=document.createElement('p');desc.className='featured-copy';desc.textContent=item.desc||'';b.append(title,desc);c.append(f,b);return c};try{const [a,b]=await Promise.all([fetch('/data/projects.json'),fetch('/data/projects-3d.json')]);if(!a.ok||!b.ok)throw Error('No se pudieron cargar los proyectos destacados.');const [dev,three]=await Promise.all([a.json(),b.json()]);(dev.dev||[]).slice(0,4).forEach(p=>document.getElementById('dev-featured').append(card(p,'dev')));(three['3d']||[]).slice(0,4).forEach(p=>document.getElementById('3d-featured').append(card(p,'3d')))}catch(e){console.error('Error al mostrar proyectos destacados:',e)}})();
