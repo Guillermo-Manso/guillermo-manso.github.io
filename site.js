@@ -222,7 +222,9 @@ async function renderThreeHero(){
   const collage=document.getElementById('three-collage');if(!collage)return;
   try{
     const response=await fetch('/data/projects-3d.json');if(!response.ok)throw Error('No se pudieron cargar las imágenes del hero.');
-    const data=await response.json(),items=Array.isArray(data['3d'])?data['3d'].slice(0,3):[];
+    const data=await response.json(),allItems=Array.isArray(data['3d'])?data['3d']:[],preferred=['tripp','darkfiles','tesoro'];
+    const heroItems=preferred.map(key=>allItems.find(item=>item.key===key)).filter(Boolean);
+    const items=(heroItems.length===3?heroItems:allItems).slice(0,3);
     collage.replaceChildren();
     items.forEach((item,index)=>{
       const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
