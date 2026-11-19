@@ -217,7 +217,33 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 
 
 function initDevelopment(){ renderProjectPage('/data/projects.json','dev','projects-grid'); }
-function initThree(){ renderProjectPage('/data/projects-3d.json','3d','project-grid'); }
+function initThree(){ renderProjectPage('/data/projects-3d.json','3d','project-grid'); renderThreeHero(); }
+async function renderThreeHero(){
+  const collage=document.getElementById('three-collage');if(!collage)return;
+  try{
+    const response=await fetch('/data/projects-3d.json');if(!response.ok)throw Error('No se pudieron cargar las imágenes del hero.');
+    const data=await response.json(),items=Array.isArray(data['3d'])?data['3d'].slice(0,3):[];
+    collage.replaceChildren();
+    items.forEach((item,index)=>{
+      const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
+      panel.style.setProperty('--panel-index',index);
+      const back=document.createElement('div');back.className='three-collage__back';
+      if(item.heroRevealImage){back.style.backgroundImage=`url("/${String(item.heroRevealImage).replace(/^\/+/, '')}")`}
+      else{back.classList.add('is-placeholder');back.setAttribute('aria-label','Imagen de detrás pendiente de elegir')}
+      const front=document.createElement('img');front.className='three-collage__front';front.src=item.image?'/'+String(item.image).replace(/^\/+/, ''):'';front.alt=item.name||'Proyecto 3D';front.loading=index===0?'eager':'lazy';if(index===0)front.fetchPriority='high';
+      panel.append(back,front);collage.append(panel);
+    });
+    for(let i=1;i<3;i++){const seam=document.createElement('span');seam.className=`three-collage__seam three-collage__seam--${i}`;seam.setAttribute('aria-hidden','true');collage.append(seam)}
+    const hero=collage.closest('.three-hero');let active=null;
+    hero?.addEventListener('pointermove',event=>{
+      const rect=collage.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+      const normalizedY=y/rect.height,first=rect.width/3-rect.height*.12*(normalizedY-.5),second=rect.width*2/3-rect.height*.12*(normalizedY-.5);
+      const next=x<first?0:x<second?1:2;active=next;
+      collage.querySelectorAll('.three-collage__item').forEach((panel,index)=>{panel.classList.toggle('is-revealing',index===next);panel.style.setProperty('--pointer-x',`${x/rect.width*100}%`);panel.style.setProperty('--pointer-y',`${y/rect.height*100}%`)});
+    });
+    hero?.addEventListener('pointerleave',()=>{active=null;collage.querySelectorAll('.is-revealing').forEach(panel=>panel.classList.remove('is-revealing'))});
+  }catch(error){console.error(error)}
+}
 async function renderProjectPage(url,key,containerId){
   const grid=document.getElementById(containerId); if(!grid)return;
   try{

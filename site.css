@@ -883,6 +883,29 @@ body.page-three .three-projects__heading{margin:0 0 28px;color:#091F36;font:800 
 @media(max-width:900px){body.page-three .three-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding-top:100px}body.page-three .three-collage{height:clamp(350px,58vh,560px);transform:none}body.page-three .three-hero__copy h1{font-size:clamp(2.65rem,6vw,4rem)}}
 @media(max-width:700px){body.page-three .three-hero{grid-template-columns:1fr;align-content:center;gap:27px;min-height:100svh;padding:100px 18px 80px}body.page-three .three-hero__copy{max-width:620px}body.page-three .three-hero__eyebrow{margin-bottom:13px;font-size:.64rem}body.page-three .three-hero__copy h1{max-width:520px;font-size:clamp(2.8rem,12vw,4.2rem)}body.page-three .three-hero__intro{margin:16px 0 20px;font-size:.91rem}body.page-three .three-hero__button{min-height:48px;font-size:.7rem}body.page-three .three-collage{grid-template-columns:1.1fr .9fr;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(260px,38vh,350px);gap:8px}body.page-three .three-collage__item figcaption{right:9px;bottom:10px;left:9px;font-size:.78rem}body.page-three .three-collage__item figcaption span{font-size:.57rem}body.page-three .three-hero__scroll{left:18px;bottom:18px;font-size:.58rem}body.page-three .three-projects{padding-top:50px;padding-bottom:58px}}
 @media(prefers-reduced-motion:reduce){body.page-three .three-collage{transform:none}body.page-three .three-collage__item img,body.page-three .three-hero__button,body.page-three .three-hero__button span{transition:none}}
+
+/* 3D hero: tres paneles diagonales iguales y revelado individual bajo el puntero. */
+body.page-three .three-hero{display:grid;grid-template-columns:1fr;place-items:center;min-height:100vh;min-height:100svh;padding:110px 24px 90px;text-align:center;background:#091F36}
+body.page-three .three-hero::before,body.page-three .three-hero::after{content:none}
+body.page-three .three-collage{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;overflow:hidden;transform:none;pointer-events:none}
+body.page-three .three-collage__item{position:absolute;inset:0;margin:0;overflow:hidden;border:0;background:transparent;box-shadow:none}
+body.page-three .three-collage__item--1{clip-path:polygon(0 0,33.3% 0,30% 100%,0 100%)}
+body.page-three .three-collage__item--2{clip-path:polygon(33.6% 0,66.3% 0,63% 100%,30.3% 100%)}
+body.page-three .three-collage__item--3{clip-path:polygon(66.6% 0,100% 0,100% 100%,63.3% 100%)}
+body.page-three .three-collage__back,body.page-three .three-collage__front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+body.page-three .three-collage__back{background-position:center;background-size:cover;background-color:transparent}
+body.page-three .three-collage__back.is-placeholder{background:transparent}
+body.page-three .three-collage__back.is-placeholder::before{content:"";position:absolute;top:50%;left:50%;width:min(28vw,240px);aspect-ratio:1;background:#ed2525;transform:translate(-50%,-50%)}
+body.page-three .three-collage__front{transition:clip-path .08s linear;clip-path:circle(0 at var(--pointer-x,50%) var(--pointer-y,50%));}
+body.page-three .three-collage__item.is-revealing .three-collage__front{clip-path:circle(155px at var(--pointer-x,50%) var(--pointer-y,50%))}
+body.page-three .three-collage__seam{position:absolute;z-index:2;top:-6%;height:112%;width:2px;background:rgba(242,242,242,.84);transform:rotate(-1.7deg);transform-origin:top center;box-shadow:0 0 4px rgba(112,184,227,.85),0 0 8px rgba(112,184,227,.5);}
+body.page-three .three-collage__seam--1{left:31.65%}body.page-three .three-collage__seam--2{left:64.95%}
+body.page-three .three-hero__copy{z-index:3;width:min(100%,760px);max-width:760px;margin:auto;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+body.page-three .three-hero__copy h1{max-width:760px;margin-inline:auto;font-size:clamp(3.1rem,7vw,6.4rem);text-shadow:0 3px 24px rgba(0,0,0,.72)}
+body.page-three .three-hero__intro{max-width:620px;margin:24px auto 30px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+body.page-three .three-hero__eyebrow,body.page-three .three-hero__button,body.page-three .three-hero__scroll{position:relative;z-index:3}
+body.page-three .three-hero__scroll{left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 8px #000}
+@media(max-width:700px){body.page-three .three-hero{padding:100px 18px 80px}body.page-three .three-hero__copy h1{font-size:clamp(2.8rem,12vw,4.2rem)}body.page-three .three-collage__back.is-placeholder::before{width:min(34vw,160px)}body.page-three .three-collage__item.is-revealing .three-collage__front{clip-path:circle(115px at var(--pointer-x,50%) var(--pointer-y,50%))}body.page-three .three-collage__seam{width:1.5px}}
 /* Full-bleed project collage behind the 3D hero content. */
 body.page-three .three-hero{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;text-align:center;padding:110px max(var(--site-gutter),calc((100vw - var(--site-content-width))/2)) 92px}
 body.page-three .three-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,31,54,.66),rgba(9,31,54,.52) 50%,rgba(9,31,54,.66))}
@@ -901,3 +924,27 @@ body.page-three .three-hero__intro{max-width:620px;margin:24px auto 30px;color:r
 body.page-three .three-hero__scroll{z-index:2;left:50%;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:900px){body.page-three .three-hero{grid-template-columns:1fr;gap:0;padding-top:100px}body.page-three .three-hero__copy h1{font-size:clamp(3rem,8vw,5rem)}}
 @media(max-width:700px){body.page-three .three-hero{min-height:100svh;padding:100px 18px 80px}body.page-three .three-collage{grid-template-columns:1.08fr .92fr;grid-template-rows:repeat(2,minmax(0,1fr));height:100%}body.page-three .three-hero__copy{max-width:620px}body.page-three .three-hero__copy h1{font-size:clamp(2.8rem,12vw,4.2rem)}body.page-three .three-hero__intro{margin:18px auto 22px}body.page-three .three-hero__scroll{left:50%;bottom:18px}}
+
+/* Overrides finales del hero 3D: collage a pantalla completa sin velo global. */
+body.page-three .three-hero{display:grid;grid-template-columns:1fr;place-items:center;min-height:100vh;min-height:100svh;padding:110px 24px 90px;text-align:center;background:#091F36}
+body.page-three .three-hero::before,body.page-three .three-hero::after{content:none}
+body.page-three .three-collage{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;overflow:hidden;transform:none;pointer-events:none}
+body.page-three .three-collage__item{position:absolute;inset:0;margin:0;overflow:hidden;border:0;background:transparent;box-shadow:none}
+body.page-three .three-collage__item--1{clip-path:polygon(0 0,33.3% 0,30% 100%,0 100%)}
+body.page-three .three-collage__item--2{clip-path:polygon(33.6% 0,66.3% 0,63% 100%,30.3% 100%)}
+body.page-three .three-collage__item--3{clip-path:polygon(66.6% 0,100% 0,100% 100%,63.3% 100%)}
+body.page-three .three-collage__back,body.page-three .three-collage__front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+body.page-three .three-collage__back{background-position:center;background-size:cover;background-color:transparent}
+body.page-three .three-collage__back.is-placeholder{background:transparent}
+body.page-three .three-collage__back.is-placeholder::before{content:"";position:absolute;top:50%;left:50%;width:min(28vw,240px);aspect-ratio:1;background:#ed2525;transform:translate(-50%,-50%)}
+body.page-three .three-collage__front{transition:clip-path .08s linear;clip-path:circle(0 at var(--pointer-x,50%) var(--pointer-y,50%))}
+body.page-three .three-collage__item.is-revealing .three-collage__front{clip-path:circle(155px at var(--pointer-x,50%) var(--pointer-y,50%))}
+body.page-three .three-collage__item::after{content:none}
+body.page-three .three-collage__seam{position:absolute;z-index:2;top:-6%;height:112%;width:2px;background:rgba(242,242,242,.84);transform:rotate(-1.7deg);transform-origin:top center;box-shadow:0 0 4px rgba(112,184,227,.85),0 0 8px rgba(112,184,227,.5)}
+body.page-three .three-collage__seam--1{left:31.65%}body.page-three .three-collage__seam--2{left:64.95%}
+body.page-three .three-hero__copy{z-index:3;width:min(100%,760px);max-width:760px;margin:auto;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+body.page-three .three-hero__copy h1{max-width:760px;margin-inline:auto;font-size:clamp(3.1rem,7vw,6.4rem);text-shadow:0 3px 24px rgba(0,0,0,.72)}
+body.page-three .three-hero__intro{max-width:620px;margin:24px auto 30px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+body.page-three .three-hero__eyebrow,body.page-three .three-hero__button,body.page-three .three-hero__scroll{position:relative;z-index:3}
+body.page-three .three-hero__scroll{left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 8px #000}
+@media(max-width:700px){body.page-three .three-hero{padding:100px 18px 80px}body.page-three .three-hero__copy h1{font-size:clamp(2.8rem,12vw,4.2rem)}body.page-three .three-collage__back.is-placeholder::before{width:min(34vw,160px)}body.page-three .three-collage__item.is-revealing .three-collage__front{clip-path:circle(115px at var(--pointer-x,50%) var(--pointer-y,50%))}body.page-three .three-collage__seam{width:1.5px}}
