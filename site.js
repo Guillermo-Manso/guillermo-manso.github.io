@@ -223,17 +223,22 @@ async function renderThreeHero(){
   try{
     const response=await fetch('/data/projects-3d.json');if(!response.ok)throw Error('No se pudieron cargar las imágenes del hero.');
     const data=await response.json(),allItems=Array.isArray(data['3d'])?data['3d']:[],preferred=['tripp','darkfiles','tesoro'];
-    const heroItems=preferred.map(key=>allItems.find(item=>item.key===key)).filter(Boolean);
-    const items=(heroItems.length===3?heroItems:allItems).slice(0,3);
+    const heroItems=preferred.map(key=>allItems.find(item=>item.key===key));
+    const oldItems=heroItems.every(Boolean)?heroItems:allItems.slice(0,3),config=data.hero&&typeof data.hero==='object'?data.hero:null;
+    const panels=[
+      {front:config?.leftImage??oldItems[0]?.image,back:config?.leftBehindImage??oldItems[0]?.heroRevealImage},
+      {front:config?.centerImage??oldItems[1]?.image,back:config?.centerBehindImage??oldItems[1]?.heroRevealImage},
+      {front:config?.rightImage??oldItems[2]?.image,back:config?.rightBehindImage??oldItems[2]?.heroRevealImage}
+    ];
     collage.replaceChildren();
-    items.forEach((item,index)=>{
+    panels.forEach((item,index)=>{
       const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
       panel.style.setProperty('--panel-index',index);
       panel.style.setProperty('--image-left',['-2.633%','30.7%','64.033%'][index]);
       const back=document.createElement('div');back.className='three-collage__back';back.style.backgroundColor=['#D64545','#24866A','#C58B2D'][index];
       if(item.heroRevealImage){const backImage=document.createElement('img');backImage.className='three-collage__back-image';backImage.src='/'+String(item.heroRevealImage).replace(/^\/+/, '');backImage.alt='';back.append(backImage)}
       else{back.classList.add('is-placeholder');back.setAttribute('aria-label','Imagen de detrás pendiente de elegir')}
-      const front=document.createElement('img');front.className='three-collage__front';front.src=item.image?'/'+String(item.image).replace(/^\/+/, ''):'';front.alt=item.name||'Proyecto 3D';front.loading=index===0?'eager':'lazy';if(index===0)front.fetchPriority='high';
+      const front=document.createElement('img');front.className='three-collage__front';front.src=item.front?'/'+String(item.front).replace(/^\/+/, ''):'';front.alt=['Proyecto 3D izquierdo','Proyecto 3D central','Proyecto 3D derecho'][index];front.loading=index===0?'eager':'lazy';if(index===0)front.fetchPriority='high';
       panel.append(back,front);collage.append(panel);
     });
     for(let i=1;i<3;i++){
