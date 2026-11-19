@@ -31,6 +31,10 @@
 </main>
 
 <div id="robot-container" class="site-robot" aria-label="Robot animado decorativo">
+  <div class="robot-speech" id="robot-speech" hidden aria-live="polite">
+    <p id="robot-speech-text"></p>
+    <button type="button" data-stop-narration>Detener narración</button>
+  </div>
   <div class="robot-wrap">
     <svg class="robot-svg" viewBox="0 0 80 160" fill="none" role="img" aria-label="Robot">
       <rect x="37" y="2" width="6" height="14" rx="3" fill="#2182BF"/>
@@ -41,7 +45,8 @@
       <rect x="44" y="30" width="20" height="18" rx="6" fill="#091F36"/>
       <circle cx="26" cy="39" r="6" fill="#2182BF"/><circle cx="54" cy="39" r="6" fill="#2182BF"/>
       <circle cx="26" cy="39" r="3" fill="white"/><circle cx="54" cy="39" r="3" fill="white"/>
-      <path d="M28 56 Q40 64 52 56" stroke="#005186" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="robot-mouth-smile" d="M28 56 Q40 64 52 56" stroke="#005186" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse class="robot-mouth-open" cx="40" cy="58" rx="7" ry="4" fill="#005186"/>
       <rect x="32" y="64" width="16" height="8" rx="4" fill="#C7D2FE"/>
       <rect x="8" y="72" width="64" height="58" rx="12" fill="#E8EAF6"/>
       <rect x="16" y="90" width="48" height="30" rx="6" fill="#C7D2FE" opacity=".5"/>

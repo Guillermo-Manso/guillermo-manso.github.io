@@ -14,7 +14,8 @@
       ],
       "link": "https://www.artstation.com/guillermomanso5",
       "seoTitle": "Modelado para videojuegos",
-      "longDescription": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate."
+      "longDescription": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.",
+      "robotText": ""
     },
     {
       "key": "darkfiles",
@@ -30,7 +31,8 @@
       ],
       "link": "https://www.artstation.com/guillermomanso5",
       "seoTitle": "Exploración y juego",
-      "longDescription": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente."
+      "longDescription": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.",
+      "robotText": ""
     },
     {
       "key": "bugged",
@@ -46,7 +48,8 @@
       ],
       "link": "https://www.artstation.com/guillermomanso5",
       "seoTitle": "Modelado y texturizado",
-      "longDescription": "Proyecto multijugador en tiempo real. Además del sistema online y el combate, incluye trabajo de modelado en Maya y texturizado con Substance Painter."
+      "longDescription": "Proyecto multijugador en tiempo real. Además del sistema online y el combate, incluye trabajo de modelado en Maya y texturizado con Substance Painter.",
+      "robotText": ""
     },
     {
       "key": "tesoro",
@@ -62,7 +65,8 @@
       ],
       "link": "https://www.artstation.com/guillermomanso5",
       "seoTitle": "Experiencia móvil con 3D",
-      "longDescription": "Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego."
+      "longDescription": "Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.",
+      "robotText": ""
     }
   ]
 }
