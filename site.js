@@ -254,6 +254,7 @@ async function renderProjectPage(url,key,containerId){
   }catch(error){const message=document.createElement('p');message.className='load-error';message.textContent=error.message;grid.replaceChildren(message);console.error(error)}
 }
 
+let robotTypingTimer=null;
 function narrateProject(item){
   const speech=document.getElementById('robot-speech');
   const output=document.getElementById('robot-speech-text');
@@ -261,9 +262,18 @@ function narrateProject(item){
   if(!speech||!output)return;
   const text=String(item.robotText||[item.name,item.seoTitle||item.category||item.caption,item.longDescription||item.desc,Array.isArray(item.tags)?item.tags.join(', '):'',item.link?'Ver proyecto.':''].filter(Boolean).join('. ')).trim();
   if(!text)return;
-  output.textContent=text;speech.hidden=false;robot?.classList.add('robot-speaking');
+  if(robotTypingTimer!==null)clearTimeout(robotTypingTimer);
+  output.textContent='';speech.hidden=false;robot?.classList.add('robot-speaking');
+  const letters=Array.from(text);let index=0;
+  function writeNextLetter(){
+    if(index>=letters.length){robotTypingTimer=null;robot?.classList.remove('robot-speaking');return}
+    const letter=letters[index++];output.textContent+=letter;
+    robotTypingTimer=setTimeout(writeNextLetter,/[,.!?;:]/.test(letter)?45:10);
+  }
+  writeNextLetter();
 }
 function stopRobotNarration(){
+  if(robotTypingTimer!==null){clearTimeout(robotTypingTimer);robotTypingTimer=null}
   document.getElementById('robot-container')?.classList.remove('robot-speaking');
   const speech=document.getElementById('robot-speech');if(speech)speech.hidden=true;
 }
