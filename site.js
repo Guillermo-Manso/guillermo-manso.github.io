@@ -224,7 +224,9 @@ async function renderProjectPage(url,key,containerId){
     const response=await fetch(url); if(!response.ok)throw Error('No se pudieron cargar los proyectos.');
     const data=await response.json(),items=data[key]; if(!Array.isArray(items))throw Error('El archivo de proyectos no tiene el formato esperado.');
     items.forEach(item=>{
-      const card=document.createElement('article');card.className='portfolio-project';
+      const card=document.createElement('article');
+      const safeKey=String(item.key||'project').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
+      card.className='portfolio-project portfolio-project--'+safeKey;
       const visual=document.createElement('div');visual.className='portfolio-project__image';
       if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';img.loading='lazy';visual.append(img)}else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
       const content=document.createElement('div');content.className='portfolio-project__content';
@@ -236,7 +238,9 @@ async function renderProjectPage(url,key,containerId){
       content.append(titles,desc);
       if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('p');tags.className='portfolio-project__meta';tags.textContent=item.tags.join(' · ');content.append(tags)}
       if(item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
-      card.append(visual,content);grid.append(card);
+      card.append(visual,content);
+      if(key==='dev'){const fill=document.createElement('div');fill.className='dev-project-fill';fill.setAttribute('aria-hidden','true');card.append(fill)}
+      grid.append(card);
     });
   }catch(error){const message=document.createElement('p');message.className='load-error';message.textContent=error.message;grid.replaceChildren(message);console.error(error)}
 }
