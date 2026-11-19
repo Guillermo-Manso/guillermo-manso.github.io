@@ -979,5 +979,5 @@ body.page-three .three-collage__item.is-revealing .three-collage__front{clip-pat
 /* Placeholders a panel completo y cortes SVG alineados con los polígonos. */
 body.page-three .three-collage__back.is-placeholder{background-image:none}
 body.page-three .three-collage__back.is-placeholder::before{content:none!important;display:none!important}
-body.page-three .three-collage__seam{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;overflow:visible;transform:none;pointer-events:none}
+body.page-three .three-collage__seam{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;overflow:visible;transform:none;pointer-events:none;background:transparent!important;box-shadow:none!important}
 body.page-three .three-collage__seam path{fill:none;stroke:rgba(242,242,242,.86);stroke-width:1.6px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px rgba(112,184,227,.8)) drop-shadow(0 0 4px rgba(112,184,227,.38))}
