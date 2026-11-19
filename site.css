@@ -883,3 +883,21 @@ body.page-three .three-projects__heading{margin:0 0 28px;color:#091F36;font:800 
 @media(max-width:900px){body.page-three .three-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding-top:100px}body.page-three .three-collage{height:clamp(350px,58vh,560px);transform:none}body.page-three .three-hero__copy h1{font-size:clamp(2.65rem,6vw,4rem)}}
 @media(max-width:700px){body.page-three .three-hero{grid-template-columns:1fr;align-content:center;gap:27px;min-height:100svh;padding:100px 18px 80px}body.page-three .three-hero__copy{max-width:620px}body.page-three .three-hero__eyebrow{margin-bottom:13px;font-size:.64rem}body.page-three .three-hero__copy h1{max-width:520px;font-size:clamp(2.8rem,12vw,4.2rem)}body.page-three .three-hero__intro{margin:16px 0 20px;font-size:.91rem}body.page-three .three-hero__button{min-height:48px;font-size:.7rem}body.page-three .three-collage{grid-template-columns:1.1fr .9fr;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(260px,38vh,350px);gap:8px}body.page-three .three-collage__item figcaption{right:9px;bottom:10px;left:9px;font-size:.78rem}body.page-three .three-collage__item figcaption span{font-size:.57rem}body.page-three .three-hero__scroll{left:18px;bottom:18px;font-size:.58rem}body.page-three .three-projects{padding-top:50px;padding-bottom:58px}}
 @media(prefers-reduced-motion:reduce){body.page-three .three-collage{transform:none}body.page-three .three-collage__item img,body.page-three .three-hero__button,body.page-three .three-hero__button span{transition:none}}
+/* Full-bleed project collage behind the 3D hero content. */
+body.page-three .three-hero{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;text-align:center;padding:110px max(var(--site-gutter),calc((100vw - var(--site-content-width))/2)) 92px}
+body.page-three .three-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,31,54,.66),rgba(9,31,54,.52) 50%,rgba(9,31,54,.66))}
+body.page-three .three-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(33,130,191,.12),transparent 58%),linear-gradient(rgba(112,184,227,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(112,184,227,.035) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
+body.page-three .three-collage{position:absolute;z-index:0;inset:0;display:grid;grid-template-columns:1.08fr .92fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:0;width:100%;height:100%;transform:none;pointer-events:none}
+body.page-three .three-collage__item{border:0;border-radius:0;box-shadow:none}
+body.page-three .three-collage__item--main{grid-row:1 / span 2}
+body.page-three .three-collage__item--top,body.page-three .three-collage__item--bottom{grid-column:2}
+body.page-three .three-collage__item img{filter:saturate(.82);transition:none}
+body.page-three .three-collage__item::after{inset:0;background:linear-gradient(135deg,rgba(9,31,54,.04),rgba(9,31,54,.34))}
+body.page-three .three-collage__item figcaption{display:none}
+body.page-three .three-hero__copy{z-index:2;width:min(100%,760px);max-width:760px;margin:auto}
+body.page-three .three-hero__eyebrow{margin-bottom:18px}
+body.page-three .three-hero__copy h1{max-width:760px;margin-inline:auto;font-size:clamp(3.1rem,7vw,6.4rem)}
+body.page-three .three-hero__intro{max-width:620px;margin:24px auto 30px;color:rgba(242,242,242,.82)}
+body.page-three .three-hero__scroll{z-index:2;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:900px){body.page-three .three-hero{grid-template-columns:1fr;gap:0;padding-top:100px}body.page-three .three-hero__copy h1{font-size:clamp(3rem,8vw,5rem)}}
+@media(max-width:700px){body.page-three .three-hero{min-height:100svh;padding:100px 18px 80px}body.page-three .three-collage{grid-template-columns:1.08fr .92fr;grid-template-rows:repeat(2,minmax(0,1fr));height:100%}body.page-three .three-hero__copy{max-width:620px}body.page-three .three-hero__copy h1{font-size:clamp(2.8rem,12vw,4.2rem)}body.page-three .three-hero__intro{margin:18px auto 22px}body.page-three .three-hero__scroll{left:50%;bottom:18px}}
