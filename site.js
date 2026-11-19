@@ -229,8 +229,9 @@ async function renderThreeHero(){
     items.forEach((item,index)=>{
       const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
       panel.style.setProperty('--panel-index',index);
+      panel.style.setProperty('--image-left',['-2.633%','30.7%','64.033%'][index]);
       const back=document.createElement('div');back.className='three-collage__back';back.style.backgroundColor=['#D64545','#24866A','#C58B2D'][index];
-      if(item.heroRevealImage){back.style.backgroundImage=`url("/${String(item.heroRevealImage).replace(/^\/+/, '')}")`}
+      if(item.heroRevealImage){const backImage=document.createElement('img');backImage.className='three-collage__back-image';backImage.src='/'+String(item.heroRevealImage).replace(/^\/+/, '');backImage.alt='';back.append(backImage)}
       else{back.classList.add('is-placeholder');back.setAttribute('aria-label','Imagen de detrás pendiente de elegir')}
       const front=document.createElement('img');front.className='three-collage__front';front.src=item.image?'/'+String(item.image).replace(/^\/+/, ''):'';front.alt=item.name||'Proyecto 3D';front.loading=index===0?'eager':'lazy';if(index===0)front.fetchPriority='high';
       panel.append(back,front);collage.append(panel);
