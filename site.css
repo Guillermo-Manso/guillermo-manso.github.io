@@ -313,8 +313,8 @@ body { margin: 0; }
   @media(prefers-reduced-motion:reduce){
     body.page-home, body.page-home *{ animation-duration:.01ms!important; transition-duration:.01ms!important; }
   }
-  body.page-home .featured-section{position:relative;z-index:10;padding:clamp(64px,9vw,112px) max(24px,calc((100vw - 1180px)/2)) clamp(70px,9vw,112px);background:#F2F2F2;border-top:1px solid rgba(9,31,54,.12)}
-  body.page-home .featured-section:nth-of-type(even){background:#F2F2F2}
+  body.page-home .featured-section{position:relative;z-index:10;padding:clamp(64px,9vw,112px) max(24px,calc((100vw - 1200px)/2)) clamp(70px,9vw,112px);background:var(--site-surface);border-top:1px solid rgba(9,31,54,.12)}
+  body.page-home .featured-section:nth-of-type(even){background:var(--site-surface)}
   body.page-home .featured-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
   body.page-home .featured-kicker{color:var(--blue);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
   body.page-home .featured-title{margin-top:0;color:#091F36;font:800 clamp(1.7rem,4vw,2.7rem)/1.15 Poppins,sans-serif;letter-spacing:-.03em}
@@ -822,3 +822,35 @@ body.page-development .robot-speaking .robot-mouth-open,body.page-three .robot-s
 body.page-development .robot-speaking .robot-mouth-smile,body.page-three .robot-speaking .robot-mouth-smile{opacity:0}
 @keyframes robot-mouth-talk{0%,100%{opacity:0}50%{opacity:1}}
 @media(max-width:700px){body.page-development .dev-project-container{height:auto;min-height:min(var(--container-height,500px),100vh)}}
+/* Site-wide content frame and shared light palette. */
+:root{--site-content-width:1200px;--site-gutter:24px;--site-surface:#F2F2F2;--site-paper:#FFFFFF;--site-ink:#091F36;--site-text:#34485A;--site-blue:#2182BF}
+.site-header{padding-left:max(var(--site-gutter),calc((100vw - var(--site-content-width))/2));padding-right:max(var(--site-gutter),calc((100vw - var(--site-content-width))/2))}
+body.page-home .featured-section{padding-left:max(var(--site-gutter),calc((100vw - var(--site-content-width))/2));padding-right:max(var(--site-gutter),calc((100vw - var(--site-content-width))/2))}
+body.page-development .project-page,body.page-three .project-page,body.page-contact .page{width:min(var(--site-content-width),calc(100% - 48px));max-width:var(--site-content-width);margin-left:auto;margin-right:auto}
+
+/* Shared light pages use the same palette. */
+body.page-development,body.page-three,body.page-contact{background:var(--site-surface);color:var(--site-ink)}
+
+/* Contact uses the shared light background and content colors. */
+body.page-contact{background:var(--site-surface);color:var(--site-ink)}
+body.page-contact::before,body.page-contact #grid-layer{display:none}
+body.page-contact .page{padding:108px 0 64px}
+body.page-contact h1,body.page-contact h2{color:var(--site-ink)}
+body.page-contact .eyebrow,body.page-contact .form-kicker{color:#005186}
+body.page-contact .lead,body.page-contact .form-note{color:var(--site-text)}
+body.page-contact .social-icon{background:var(--site-paper);border-color:rgba(9,31,54,.16)}
+body.page-contact .panel{background:var(--site-paper);border:1px solid rgba(9,31,54,.12);box-shadow:0 12px 34px rgba(9,31,54,.08)}
+body.page-contact .form-panel{margin:0 0 28px}
+body.page-contact .form-panel::before{background:radial-gradient(ellipse at top right,rgba(33,130,191,.08),transparent 70%)}
+body.page-contact .form-field label{color:var(--site-ink)}
+body.page-contact .form-field input,body.page-contact .form-field textarea{background:#F8FAFB;border-color:rgba(9,31,54,.2);color:var(--site-ink)}
+body.page-contact .form-field input::placeholder,body.page-contact .form-field textarea::placeholder{color:#718191}
+body.page-contact .form-field input:focus,body.page-contact .form-field textarea:focus{background:#fff;border-color:var(--site-blue)}
+body.page-contact .contact-status{color:var(--site-text)}
+body.page-contact .contact-status.is-success{color:#176B42}
+body.page-contact .contact-status.is-error{color:#A32929}
+body.page-contact .form-privacy{color:#607181}
+body.page-contact .form-privacy::before{color:#005186}
+body.page-contact .form-heading-icon{color:#005186;border-color:rgba(33,130,191,.25);background:rgba(33,130,191,.08)}
+@media(max-width:600px){:root{--site-gutter:16px}body.page-home .featured-section{padding-left:18px;padding-right:18px}body.page-development .project-page,body.page-three .project-page,body.page-contact .page{width:calc(100% - 32px)}body.page-contact .page{padding-top:94px}}
+body.page-contact .copy p{color:var(--site-text)}
