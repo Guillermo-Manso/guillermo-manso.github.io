@@ -229,13 +229,16 @@ async function renderThreeHero(){
     items.forEach((item,index)=>{
       const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
       panel.style.setProperty('--panel-index',index);
-      const back=document.createElement('div');back.className='three-collage__back';
+      const back=document.createElement('div');back.className='three-collage__back';back.style.backgroundColor=['#D64545','#24866A','#C58B2D'][index];
       if(item.heroRevealImage){back.style.backgroundImage=`url("/${String(item.heroRevealImage).replace(/^\/+/, '')}")`}
       else{back.classList.add('is-placeholder');back.setAttribute('aria-label','Imagen de detrás pendiente de elegir')}
       const front=document.createElement('img');front.className='three-collage__front';front.src=item.image?'/'+String(item.image).replace(/^\/+/, ''):'';front.alt=item.name||'Proyecto 3D';front.loading=index===0?'eager':'lazy';if(index===0)front.fetchPriority='high';
       panel.append(back,front);collage.append(panel);
     });
-    for(let i=1;i<3;i++){const seam=document.createElement('span');seam.className=`three-collage__seam three-collage__seam--${i}`;seam.setAttribute('aria-hidden','true');collage.append(seam)}
+    for(let i=1;i<3;i++){
+      const seam=document.createElementNS('http://www.w3.org/2000/svg','svg');seam.classList.add('three-collage__seam',`three-collage__seam--${i}`);seam.setAttribute('viewBox','0 0 100 100');seam.setAttribute('preserveAspectRatio','none');seam.setAttribute('aria-hidden','true');
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',i===1?'M33.45 0 L30.15 100':'M66.45 0 L63.15 100');path.setAttribute('vector-effect','non-scaling-stroke');seam.append(path);collage.append(seam);
+    }
     const hero=collage.closest('.three-hero');let active=null;
     hero?.addEventListener('pointermove',event=>{
       const rect=collage.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
