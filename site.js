@@ -237,12 +237,12 @@ async function renderThreeHero(){
     });
     for(let i=1;i<3;i++){
       const seam=document.createElementNS('http://www.w3.org/2000/svg','svg');seam.classList.add('three-collage__seam',`three-collage__seam--${i}`);seam.setAttribute('viewBox','0 0 100 100');seam.setAttribute('preserveAspectRatio','none');seam.setAttribute('aria-hidden','true');
-      const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',i===1?'M33.45 0 L30.15 100':'M66.45 0 L63.15 100');path.setAttribute('vector-effect','non-scaling-stroke');seam.append(path);collage.append(seam);
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',i===1?'M35.333 0 L31.333 100':'M68.666 0 L64.666 100');path.setAttribute('vector-effect','non-scaling-stroke');seam.append(path);collage.append(seam);
     }
     const hero=collage.closest('.three-hero');let active=null;
     hero?.addEventListener('pointermove',event=>{
       const rect=collage.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
-      const normalizedY=y/rect.height,first=rect.width/3-rect.height*.12*(normalizedY-.5),second=rect.width*2/3-rect.height*.12*(normalizedY-.5);
+      const normalizedY=Math.max(0,Math.min(1,y/rect.height)),first=rect.width*(.35333-.04*normalizedY),second=rect.width*(.68666-.04*normalizedY);
       const next=x<first?0:x<second?1:2;active=next;
       collage.querySelectorAll('.three-collage__item').forEach((panel,index)=>{panel.classList.toggle('is-revealing',index===next);panel.style.setProperty('--pointer-x',`${x/rect.width*100}%`);panel.style.setProperty('--pointer-y',`${y/rect.height*100}%`)});
     });
