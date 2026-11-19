@@ -12,12 +12,32 @@
 <body class="page-three" data-page="three">
   <div id="grid-layer" aria-hidden="true"></div>
   <div id="site-header-slot" data-page="3D"></div>
-  <main class="page project-page">
-    <div class="eyebrow">Modelado · Materiales · Escenarios</div>
-    <h1>Proyectos 3D</h1>
-    <p class="intro">Selección de proyectos de videojuegos, modelado y experiencias 3D desarrollados por mí. Las imágenes proceden de los recursos que ya acompañan a estos proyectos en la web.</p>
-        <section id="project-grid" class="project-list" aria-label="Proyectos 3D"></section>
-    <p class="sample-note">Consulta mi portfolio de ArtStation para ver más trabajos.</p>
+  <section class="three-hero" aria-labelledby="three-hero-title">
+    <div class="three-hero__copy">
+      <p class="three-hero__eyebrow">Modelado · Materiales · Escenarios</p>
+      <h1 id="three-hero-title">Mundos que cobran vida en 3D</h1>
+      <p class="three-hero__intro">Explora una selección de proyectos donde diseño espacios, personajes y recursos visuales para experiencias interactivas.</p>
+      <a class="three-hero__button" href="#project-grid">Explorar proyectos <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="three-collage" aria-label="Imágenes de proyectos 3D">
+      <figure class="three-collage__item three-collage__item--main">
+        <img src="/assets/images/projects/tripp.jpg" alt="Vehículo blindado del proyecto Tripp" fetchpriority="high">
+        <figcaption>Tripp <span>Modelado para videojuegos</span></figcaption>
+      </figure>
+      <figure class="three-collage__item three-collage__item--top">
+        <img src="/assets/images/projects/darkfiles.jpg" alt="Ilustración de Dark Files" loading="lazy">
+        <figcaption>Dark Files</figcaption>
+      </figure>
+      <figure class="three-collage__item three-collage__item--bottom">
+        <img src="/assets/images/projects/tesoro.png" alt="Pantalla de la experiencia de realidad aumentada Búsqueda del Tesoro" loading="lazy">
+        <figcaption>Búsqueda del Tesoro AR</figcaption>
+      </figure>
+    </div>
+    <a class="three-hero__scroll" href="#project-grid"><span></span> Desliza para descubrir</a>
+  </section>
+  <main class="page project-page three-projects">
+    <h2 class="three-projects__heading">Proyectos seleccionados</h2>
+    <section id="project-grid" class="project-list" aria-label="Proyectos 3D"></section>
   </main>
 <div id="robot-container" class="site-robot" aria-label="Robot animado decorativo">
   <div class="robot-speech" id="robot-speech" hidden aria-live="polite">
