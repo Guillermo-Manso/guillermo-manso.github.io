@@ -230,7 +230,7 @@ async function renderProjectPage(url,key,containerId){
       if(container){
         container.className='dev-project-container dev-project-container--'+safeKey;
         container.style.setProperty('--container-width',`${Math.max(320,Math.min(2400,Number(item.containerWidth)||1200))}px`);
-        container.style.setProperty('--container-height',`${Math.max(240,Math.min(2400,Number(item.containerHeight)||700))}px`);
+        container.style.setProperty('--container-height',`${Math.max(240,Math.min(2400,Number(item.containerHeight)||500))}px`);
         const background=String(item.containerImage||'').replace(/["\\]/g,'');
         if(background)container.style.backgroundImage=`linear-gradient(rgba(242,242,242,.18),rgba(242,242,242,.18)),url("/${background.replace(/^\/+/, '')}")`;
       }
@@ -262,18 +262,8 @@ function narrateProject(item){
   const text=String(item.robotText||[item.name,item.seoTitle||item.category||item.caption,item.longDescription||item.desc,Array.isArray(item.tags)?item.tags.join(', '):'',item.link?'Ver proyecto.':''].filter(Boolean).join('. ')).trim();
   if(!text)return;
   output.textContent=text;speech.hidden=false;robot?.classList.add('robot-speaking');
-  if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance)return;
-  window.speechSynthesis.cancel();
-  const voice=window.speechSynthesis.getVoices().find(candidate=>candidate.lang.toLowerCase().startsWith('es'))||null;
-  const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
-  const chunks=[];let chunk='';
-  for(const sentence of sentences){if(chunk&&chunk.length+sentence.length>220){chunks.push(chunk.trim());chunk=''}chunk+=' '+sentence.trim()}
-  if(chunk.trim())chunks.push(chunk.trim());
-  chunks.forEach((part,index)=>{const utterance=new SpeechSynthesisUtterance(part);utterance.lang=voice?.lang||'es-ES';if(voice)utterance.voice=voice;if(index===chunks.length-1)utterance.onend=()=>robot?.classList.remove('robot-speaking');window.speechSynthesis.speak(utterance)});
 }
 function stopRobotNarration(){
-  if('speechSynthesis'in window)window.speechSynthesis.cancel();
   document.getElementById('robot-container')?.classList.remove('robot-speaking');
   const speech=document.getElementById('robot-speech');if(speech)speech.hidden=true;
 }
-document.addEventListener('click',event=>{if(event.target.closest('[data-stop-narration]'))stopRobotNarration()});

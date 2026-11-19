@@ -12,7 +12,7 @@
       "seoTitle": "Bugged! — desarrollo de videojuegos",
       "longDescription": "Implementa lobbies, matchmaking y sincronización en tiempo real con Netcode for GameObjects. Sistema de combate validado en servidor para evitar trampas. Modelado en Maya y Substance Painter.",
       "containerWidth": 1200,
-      "containerHeight": 700,
+      "containerHeight": 500,
       "containerImage": "",
       "robotText": ""
     },
@@ -28,7 +28,7 @@
       "seoTitle": "Tripp — desarrollo de videojuegos",
       "longDescription": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya.",
       "containerWidth": 1200,
-      "containerHeight": 700,
+      "containerHeight": 500,
       "containerImage": "",
       "robotText": ""
     },
@@ -44,7 +44,7 @@
       "seoTitle": "Dark Files — desarrollo de videojuegos",
       "longDescription": "IA enemiga con máquinas de estados: patrulla, persecución y ataque. Sistema de inventario, interacción con el entorno y guardado persistente entre sesiones.",
       "containerWidth": 1200,
-      "containerHeight": 700,
+      "containerHeight": 500,
       "containerImage": "",
       "robotText": ""
     },
@@ -60,7 +60,7 @@
       "seoTitle": "Búsqueda del Tesoro AR — desarrollo de videojuegos",
       "longDescription": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android.",
       "containerWidth": 1200,
-      "containerHeight": 700,
+      "containerHeight": 500,
       "containerImage": "",
       "robotText": ""
     }

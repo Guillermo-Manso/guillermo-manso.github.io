@@ -774,13 +774,13 @@ body.page-development .dev-project-fill{grid-column:1 / -1;width:100%;height:220
 @media(max-width:700px){body.page-development .portfolio-project{grid-template-columns:1fr;padding:16px;row-gap:16px}body.page-development .dev-project-fill{height:180px;min-height:180px}}
 /* Development: each project is wrapped by its own configurable background container. */
 body.page-development .project-page{width:min(1200px,calc(100% - 48px));max-width:1200px}
-body.page-development .dev-project-container{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:min(var(--container-width,1200px),100%);min-height:var(--container-height,700px);margin:0 auto;padding:28px;background-color:#e8edf1;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid rgba(9,31,54,.12);border-radius:16px;overflow:hidden}
+body.page-development .dev-project-container{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:min(var(--container-width,1200px),100%);min-height:var(--container-height,500px);margin:0 auto;padding:28px;background-color:#e8edf1;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid rgba(9,31,54,.12);border-radius:16px;overflow:hidden}
 body.page-development .dev-project-container::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(242,242,242,.24)}
 body.page-development .portfolio-project{position:relative;display:grid;width:100%;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(24px,4vw,54px);row-gap:0;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
 body.page-development .portfolio-project__image{aspect-ratio:1.35/1;border-radius:8px}
 body.page-development .portfolio-project__content{padding:4px 0}
 body.page-development .dev-project-fill{display:none}
-@media(max-width:700px){body.page-development .project-page{width:calc(100% - 32px)}body.page-development .dev-project-container{width:min(var(--container-width,1200px),100%);min-height:min(var(--container-height,700px),100vh);padding:14px;border-radius:12px}body.page-development .portfolio-project{grid-template-columns:1fr;row-gap:16px}body.page-development .portfolio-project__image{aspect-ratio:1.45/1}}
+@media(max-width:700px){body.page-development .project-page{width:calc(100% - 32px)}body.page-development .dev-project-container{width:min(var(--container-width,1200px),100%);min-height:min(var(--container-height,500px),100vh);padding:14px;border-radius:12px}body.page-development .portfolio-project{grid-template-columns:1fr;row-gap:16px}body.page-development .portfolio-project__image{aspect-ratio:1.45/1}}
 
 /* Robot narration panel, shared by Development and 3D. */
 body.page-development #robot-container,body.page-three #robot-container{gap:10px}
@@ -794,13 +794,13 @@ body.page-development .robot-speaking .robot-mouth-open,body.page-three .robot-s
 body.page-development .robot-speaking .robot-mouth-smile,body.page-three .robot-speaking .robot-mouth-smile{opacity:0}
 @media(max-width:600px){body.page-development .robot-speech,body.page-three .robot-speech{right:58px;width:min(290px,calc(100vw - 84px));max-height:220px;padding:11px 12px}body.page-development .robot-speech p,body.page-three .robot-speech p{font-size:.76rem}}/* Development containers: the parent owns the background and contains the full project card. */
 body.page-development .project-page{width:min(1200px,calc(100% - 48px));max-width:1200px}
-body.page-development .dev-project-container{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:min(var(--container-width,1200px),100%);min-height:var(--container-height,700px);margin:0 auto;padding:28px;background-color:#dfe7ed;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid rgba(9,31,54,.15);border-radius:16px;overflow:hidden}
+body.page-development .dev-project-container{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:min(var(--container-width,1200px),100%);min-height:var(--container-height,500px);margin:0 auto;padding:28px;background-color:#dfe7ed;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid rgba(9,31,54,.15);border-radius:16px;overflow:hidden}
 body.page-development .dev-project-container::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(242,242,242,.18)}
 body.page-development .portfolio-project{position:relative;display:grid;width:100%;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(24px,4vw,54px);align-items:start;margin:0;padding:24px;background:rgba(255,255,255,.88);border:1px solid rgba(9,31,54,.12);border-radius:10px;box-shadow:0 10px 30px rgba(9,31,54,.10)}
 body.page-development .portfolio-project__image{aspect-ratio:1.35/1;border-radius:7px}
 body.page-development .portfolio-project__content{padding:4px 0}
 body.page-development .dev-project-fill{display:none}
-@media(max-width:700px){body.page-development .project-page{width:calc(100% - 32px)}body.page-development .dev-project-container{width:min(var(--container-width,1200px),100%);min-height:min(var(--container-height,700px),100vh);padding:14px;border-radius:12px}body.page-development .portfolio-project{grid-template-columns:1fr;row-gap:16px;padding:14px}body.page-development .portfolio-project__image{aspect-ratio:1.45/1}}
+@media(max-width:700px){body.page-development .project-page{width:calc(100% - 32px)}body.page-development .dev-project-container{width:min(var(--container-width,1200px),100%);min-height:min(var(--container-height,500px),100vh);padding:14px;border-radius:12px}body.page-development .portfolio-project{grid-template-columns:1fr;row-gap:16px;padding:14px}body.page-development .portfolio-project__image{aspect-ratio:1.45/1}}
 
 /* Shared robot narration panel. */
 body.page-development #robot-container,body.page-three #robot-container{gap:10px}
@@ -816,4 +816,9 @@ body.page-development .robot-speaking .robot-mouth-smile,body.page-three .robot-
 body.page-development .dev-project-container{padding:44px}
 body.page-development .dev-project-container::before{background:rgba(242,242,242,.12)}
 body.page-development .portfolio-project{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
-@media(max-width:700px){body.page-development .dev-project-container{padding:16px}body.page-development .portfolio-project{padding:0}}
+@media(max-width:700px){body.page-development .dev-project-container{padding:16px}body.page-development .portfolio-project{padding:0}}/* Default project container height and animated mouth without spoken audio. */
+body.page-development .dev-project-container{height:var(--container-height,500px);min-height:0;overflow:visible}
+body.page-development .robot-speaking .robot-mouth-open,body.page-three .robot-speaking .robot-mouth-open{opacity:0;animation:robot-mouth-talk .26s steps(2,end) infinite}
+body.page-development .robot-speaking .robot-mouth-smile,body.page-three .robot-speaking .robot-mouth-smile{opacity:0}
+@keyframes robot-mouth-talk{0%,100%{opacity:0}50%{opacity:1}}
+@media(max-width:700px){body.page-development .dev-project-container{height:auto;min-height:min(var(--container-height,500px),100vh)}}
