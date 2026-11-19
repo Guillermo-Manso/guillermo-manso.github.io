@@ -216,34 +216,27 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 }
 
 
-function initDevelopment(){
-  const projects={};
-  const colorClasses=new Set(['c1','c3','c4','c5']);
-  const dot=document.getElementById('cursor-dot');
-  let dotVisible=false;
-  const projectGrid=document.getElementById('projects-grid');
-  fetch('/data/projects.json').then(response=>{if(!response.ok)throw new Error('No se pudo cargar projects.json');return response.json()}).then(data=>{
-    (data.dev||[]).forEach(project=>{
-      projects[project.key]={title:project.bubble_title,text:project.bubble};
-      const card=document.createElement('article');card.className='project-card';card.dataset.key=project.key;
-      card.addEventListener('mouseenter',()=>showProject(project.key));card.addEventListener('mouseleave',hideProject);
-      card.addEventListener('mouseenter',()=>dot.classList.add('hovering'));card.addEventListener('mouseleave',()=>dot.classList.remove('hovering'));
-      const imageBox=document.createElement('div');imageBox.className='project-img '+(colorClasses.has(project.color)?project.color:'c1');
-      if(project.image){const image=document.createElement('img');image.src='/'+String(project.image).replace(/^\/+/, '');image.alt=project.name||'Imagen del proyecto';image.loading='lazy';image.addEventListener('error',()=>{image.remove();imageBox.textContent=project.emoji||'✨';imageBox.classList.add('project-img-placeholder')},{once:true});imageBox.append(image)}else{imageBox.textContent=project.emoji||'✨';imageBox.classList.add('project-img-placeholder')}
-      const info=document.createElement('div');info.className='project-info';const name=document.createElement('div');name.className='project-name';name.textContent=project.name||'';const desc=document.createElement('div');desc.className='project-desc';desc.textContent=project.desc||'';info.append(name,desc);card.append(imageBox,info);projectGrid.append(card)
-    })
-  }).catch(()=>{const error=document.createElement('p');error.className='load-error';error.textContent='No se pudo cargar projects.json. Abre el sitio desde un servidor web.';projectGrid.replaceChildren(error)});
-  let typeTimer=null,mouthTimer=null,charIdx=0;const SPEED=6;
-  function startMouth(){stopMouth();const smile=document.getElementById('mouth-smile'),open=document.getElementById('mouth-open');if(!smile||!open)return;smile.setAttribute('opacity','0');let talking=false;mouthTimer=setInterval(()=>{talking=!talking;open.setAttribute('opacity',talking?'1':'0')},140)}
-  function stopMouth(){if(mouthTimer!==null){clearInterval(mouthTimer);mouthTimer=null}const smile=document.getElementById('mouth-smile'),open=document.getElementById('mouth-open');if(smile)smile.setAttribute('opacity','1');if(open)open.setAttribute('opacity','0')}
-  function typeWrite(text){clearTimeout(typeTimer);charIdx=0;const el=document.getElementById('bubble-text');el.replaceChildren();startMouth();function tick(){if(charIdx<=text.length){const cursor=document.createElement('span');cursor.className='bubble-cursor';el.replaceChildren(document.createTextNode(text.slice(0,charIdx)),cursor);charIdx++;typeTimer=setTimeout(tick,SPEED)}else stopMouth()}tick()}
-  function showProject(key){const project=projects[key];if(!project)return;document.getElementById('bubble-label').textContent=project.label||'Analizando...';document.getElementById('bubble-title').textContent=project.title||'';document.getElementById('bubble').classList.add('visible');typeWrite(project.text||'')}
-  function hideProject(){clearTimeout(typeTimer);stopMouth();document.getElementById('bubble').classList.remove('visible');document.getElementById('bubble-text').replaceChildren();document.getElementById('bubble-title').textContent='';document.getElementById('bubble-label').textContent='Analizando...'}
-  document.addEventListener('mousemove',event=>{dot.style.left=event.clientX+'px';dot.style.top=event.clientY+'px';if(!dotVisible){dot.classList.add('visible');dotVisible=true}});
-  document.addEventListener('mouseleave',()=>{dot.classList.remove('visible');dotVisible=false});document.addEventListener('mouseenter',()=>{if(dotVisible)dot.classList.add('visible')});
-  document.querySelectorAll('a,.project-card').forEach(element=>{element.addEventListener('mouseenter',()=>dot.classList.add('hovering'));element.addEventListener('mouseleave',()=>dot.classList.remove('hovering'))});
-}
-
-function initThree(){
-(async()=>{const grid=document.getElementById('project-grid');try{const response=await fetch('/data/projects-3d.json');if(!response.ok)throw new Error('No se pudo cargar el catálogo 3D.');const data=await response.json();const items=data['3d'];if(!Array.isArray(items))throw new Error('El archivo de proyectos 3D no tiene el formato esperado.');for(const item of items){const card=document.createElement('article');card.className='project';const art=document.createElement('div');art.className='art';if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Proyecto 3D';art.append(img)}if(item.caption){const caption=document.createElement('span');caption.className='art-caption';caption.textContent=item.caption;art.append(caption)}const body=document.createElement('div');body.className='project-body';const category=document.createElement('span');category.className='project-type';category.textContent=item.category||'';const title=document.createElement('h2');title.textContent=item.name||'';const desc=document.createElement('p');desc.textContent=item.desc||'';body.append(category,title,desc);if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('div');tags.className='tags';for(const label of item.tags){const tag=document.createElement('span');tag.className='tag';tag.textContent=label;tags.append(tag)}body.append(tags)}if(item.link){const link=document.createElement('a');link.className='project-link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';body.append(link)}card.append(art,body);grid.append(card)}}catch(error){grid.innerHTML='<p class="sample-note">No se pudieron cargar los proyectos 3D. Comprueba data/projects-3d.json.</p>';console.error(error)}})();
+function initDevelopment(){ renderProjectPage('/data/projects.json','dev','projects-grid'); }
+function initThree(){ renderProjectPage('/data/projects-3d.json','3d','project-grid'); }
+async function renderProjectPage(url,key,containerId){
+  const grid=document.getElementById(containerId); if(!grid)return;
+  try{
+    const response=await fetch(url); if(!response.ok)throw Error('No se pudieron cargar los proyectos.');
+    const data=await response.json(),items=data[key]; if(!Array.isArray(items))throw Error('El archivo de proyectos no tiene el formato esperado.');
+    items.forEach(item=>{
+      const card=document.createElement('article');card.className='portfolio-project';
+      const visual=document.createElement('div');visual.className='portfolio-project__image';
+      if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';img.loading='lazy';visual.append(img)}else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
+      const content=document.createElement('div');content.className='portfolio-project__content';
+      const titles=document.createElement('div');titles.className='portfolio-project__titles';
+      const title=document.createElement('h2');title.className='portfolio-project__name';title.textContent=item.name||'Proyecto';
+      const seo=document.createElement('h2');seo.className='portfolio-project__seo';seo.textContent=item.seoTitle||item.category||item.caption||'';
+      titles.append(title);if(seo.textContent)titles.append(seo);
+      const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
+      content.append(titles,desc);
+      if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('p');tags.className='portfolio-project__meta';tags.textContent=item.tags.join(' · ');content.append(tags)}
+      if(item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
+      card.append(visual,content);grid.append(card);
+    });
+  }catch(error){const message=document.createElement('p');message.className='load-error';message.textContent=error.message;grid.replaceChildren(message);console.error(error)}
 }
