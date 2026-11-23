@@ -68,5 +68,13 @@
       "longDescription": "Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.",
       "robotText": ""
     }
-  ]
+  ],
+  "hero": {
+    "leftImage": "assets/images/projects/tripp.jpg",
+    "centerImage": "assets/images/projects/darkfiles.jpg",
+    "rightImage": "assets/images/projects/tesoro.png",
+    "leftBehindImage": "assets/images/projects/darkfiles.jpg",
+    "centerBehindImage": "assets/images/projects/tripp.jpg",
+    "rightBehindImage": "assets/images/projects/multijugador.png"
+  }
 }
