@@ -234,7 +234,7 @@ async function renderThreeHero(){
     panels.forEach((item,index)=>{
       const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
       panel.style.setProperty('--panel-index',index);
-      panel.style.setProperty('--image-left',['-2.633%','30.7%','64.033%'][index]);
+      panel.style.setProperty('--panel-center',['16.666%','50%','83.333%'][index]);
       const back=document.createElement('div');back.className='three-collage__back';back.style.backgroundColor=['#D64545','#24866A','#C58B2D'][index];
       if(item.heroRevealImage){const backImage=document.createElement('img');backImage.className='three-collage__back-image';backImage.src='/'+String(item.heroRevealImage).replace(/^\/+/, '');backImage.alt='';back.append(backImage)}
       else{back.classList.add('is-placeholder');back.setAttribute('aria-label','Imagen de detrás pendiente de elegir')}
