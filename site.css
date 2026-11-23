@@ -984,4 +984,4 @@ body.page-three .three-collage__seam path{fill:none;stroke:rgba(242,242,242,.86)
 /* Cada foto usa su propia franja como marco y queda centrada en ella. */
 body.page-three .three-collage__front,body.page-three .three-collage__back-image{top:0;right:auto;bottom:auto;left:var(--panel-center);transform:translateX(-50%);width:auto;max-width:none;height:100%;object-fit:contain;object-position:50% 50%}
 body.page-three .three-collage__back-image{position:absolute;z-index:0}
-@media(min-width:701px){body.page-three .three-collage__front,body.page-three .three-collage__back-image{width:37.333%;height:100%;max-width:none;object-fit:contain;object-position:center}}
+@media(min-width:701px){body.page-three .three-collage__front,body.page-three .three-collage__back-image{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}}
