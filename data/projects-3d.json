@@ -18,7 +18,8 @@
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/tripp.jpg",
-        "assets/images/projects/hero-left-behind.png"
+        "assets/images/projects/hero-left-behind.png",
+        "assets/images/projects/hero-right.jpg"
       ]
     },
     {
@@ -39,7 +40,8 @@
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/darkfiles.jpg",
-        "assets/images/projects/hero-center-behind.png"
+        "assets/images/projects/hero-center-behind.png",
+        "assets/images/projects/hero-right.jpg"
       ]
     },
     {
@@ -60,7 +62,8 @@
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/multijugador.png",
-        "assets/images/projects/bugged-1795539462178-1.jpg"
+        "assets/images/projects/bugged-1795539462178-1.jpg",
+        "assets/images/projects/hero-right.jpg"
       ]
     },
     {
@@ -81,7 +84,8 @@
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/tesoro.png",
-        "assets/images/projects/tesoro.png"
+        "assets/images/projects/tesoro.png",
+        "assets/images/projects/hero-right.jpg"
       ]
     }
   ],
