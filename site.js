@@ -4,7 +4,7 @@
   window.gtag('js',new Date());
   ['GTM-MJTC49D4','GTM-TC8T4P2D'].forEach(containerId=>{const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id='+containerId;script.dataset.gtmContainer=containerId;document.head.appendChild(script)});
   function loadHeader(){const slot=document.getElementById('site-header-slot');if(!slot)return;fetch('/header.html').then(response=>{if(!response.ok)throw new Error('No se pudo cargar la cabecera: '+response.status);return response.text()}).then(html=>{slot.innerHTML=html;const label=slot.querySelector('[data-current-page]');if(label)label.textContent=slot.dataset.page||'Sección';slot.querySelectorAll('[data-page-link]').forEach(link=>{if(link.dataset.pageLink===slot.dataset.page)link.setAttribute('aria-current','page')})}).catch(error=>console.error('Error al cargar la cabecera común:',error))}
-  const initializers={home:initHome,development:initDevelopment,three:initThree,contact:initContact};
+  const initializers={home:initHome,development:initDevelopment,three:initThree,'three-detail':initThreeProjectDetail,contact:initContact};
   const start=()=>{loadHeader();const init=initializers[document.body.dataset.page];if(init)init()};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
@@ -255,6 +255,7 @@ async function renderThreeHero(){
     hero?.addEventListener('pointerleave',()=>{active=null;collage.querySelectorAll('.is-revealing').forEach(panel=>panel.classList.remove('is-revealing'))});
   }catch(error){console.error(error)}
 }
+async function initThreeProjectDetail(){const host=document.getElementById('project-detail-content');if(!host)return;try{const response=await fetch('/data/projects-3d.json');if(!response.ok)throw Error('No se pudieron cargar los proyectos.');const data=await response.json(),item=(data['3d']||[]).find(project=>project.key===document.body.dataset.projectKey);if(!item)throw Error('Este proyecto ya no está disponible.');document.title=(item.name||'Proyecto 3D')+' — Guillermo Manso';const description=item.longDescription||item.desc||'Proyecto 3D de Guillermo Manso';const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description.slice(0,155);host.replaceChildren();const title=document.createElement('h1');title.className='project-detail-title';title.textContent=item.name||'Proyecto 3D';host.append(title);if(item.seoTitle||item.category){const seo=document.createElement('h2');seo.className='project-detail-seo';seo.textContent=item.seoTitle||item.category;host.append(seo)}const image=(Array.isArray(item.carouselImages)&&item.carouselImages[0])||item.image;if(image){const figure=document.createElement('figure');figure.className='project-detail-image';const img=document.createElement('img');img.src='/'+String(image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';figure.append(img);host.append(figure)}const copy=document.createElement('p');copy.className='project-detail-description';copy.textContent=description;host.append(copy);if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('p');tags.className='project-detail-tags';tags.textContent=item.tags.join(' · ');host.append(tags)}if(item.link){const external=document.createElement('a');external.className='portfolio-project__link';external.href=item.link;external.target='_blank';external.rel='noopener noreferrer';external.textContent='Ver proyecto externo ↗';host.append(external)}}catch(error){host.textContent=error.message;console.error('Error al mostrar la página 3D:',error)}}
 async function renderProjectPage(url,key,containerId){
   const grid=document.getElementById(containerId); if(!grid)return;
   try{
@@ -293,6 +294,7 @@ async function renderProjectPage(url,key,containerId){
       const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
       content.append(titles,desc);
       if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('p');tags.className='portfolio-project__meta';tags.textContent=item.tags.join(' · ');content.append(tags)}
+      if(key==='3d'&&item.detailPage){const pageLink=document.createElement('a');pageLink.className='portfolio-project__link';pageLink.href=item.detailPage;pageLink.textContent='Ver página del proyecto →';content.append(pageLink)}
       if(item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
       card.append(visual,content);
       if(container){container.append(card);grid.append(container)}else grid.append(card);
