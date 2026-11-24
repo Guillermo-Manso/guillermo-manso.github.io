@@ -71,10 +71,10 @@
   ],
   "hero": {
     "leftImage": "assets/images/projects/tripp.jpg",
-    "centerImage": "assets/images/projects/darkfiles.jpg",
-    "rightImage": "assets/images/projects/tesoro.png",
-    "leftBehindImage": "assets/images/projects/darkfiles.jpg",
-    "centerBehindImage": "assets/images/projects/tripp.jpg",
-    "rightBehindImage": "assets/images/projects/multijugador.png"
+    "centerImage": "assets/images/projects/darkfiles.png",
+    "rightImage": "assets/images/projects/hero-right.jpg",
+    "leftBehindImage": "assets/images/projects/hero-left-behind.png",
+    "centerBehindImage": "assets/images/projects/hero-center-behind.png",
+    "rightBehindImage": "assets/images/projects/hero-right-behind.jpg"
   }
 }
