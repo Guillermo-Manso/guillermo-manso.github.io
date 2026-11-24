@@ -19,7 +19,8 @@
       "carouselImages": [
         "assets/images/projects/tripp.jpg",
         "assets/images/projects/hero-left-behind.png"
-      ]
+      ],
+      "detailPage": "/3d/tripp"
     },
     {
       "key": "darkfiles",
@@ -40,7 +41,8 @@
       "carouselImages": [
         "assets/images/projects/darkfiles.jpg",
         "assets/images/projects/hero-center-behind.png"
-      ]
+      ],
+      "detailPage": "/3d/darkfiles"
     },
     {
       "key": "bugged",
@@ -61,7 +63,8 @@
       "carouselImages": [
         "assets/images/projects/multijugador.png",
         "assets/images/projects/bugged-1795539462178-1.jpg"
-      ]
+      ],
+      "detailPage": "/3d/bugged"
     },
     {
       "key": "tesoro",
@@ -82,7 +85,8 @@
       "carouselImages": [
         "assets/images/projects/tesoro.png",
         "assets/images/projects/tesoro.png"
-      ]
+      ],
+      "detailPage": "/3d/tesoro"
     }
   ],
   "hero": {
