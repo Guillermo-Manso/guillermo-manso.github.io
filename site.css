@@ -997,3 +997,10 @@ body.page-three .portfolio-project__carousel img{position:absolute;top:50%;heigh
 body.page-three .portfolio-project__carousel .carousel-current{left:31%;z-index:2;transform:translateY(-50%);opacity:1}
 body.page-three .portfolio-project__carousel .carousel-current.is-changing{opacity:.35}
 body.page-three .portfolio-project__carousel .carousel-next{left:0;z-index:1;transform:translateY(-50%) scale(.82);transform-origin:left center;opacity:.5}
+/* 3D project carousel: slide forward every six seconds while visible. */
+body.page-three .portfolio-project__carousel img{transition:transform .56s cubic-bezier(.2,.75,.25,1),opacity .56s ease}
+body.page-three .portfolio-project__carousel.is-sliding .carousel-current{transform:translate(-125%,-50%) scale(.82);opacity:.35}
+body.page-three .portfolio-project__carousel.is-sliding .carousel-next{left:31%;transform:translateY(-50%) scale(1);opacity:1}
+body.page-three .portfolio-project__carousel .carousel-next[role="button"]{cursor:pointer}
+body.page-three .portfolio-project__carousel .carousel-next[role="button"]:focus-visible{outline:3px solid #2182BF;outline-offset:-3px}
+body.page-three .portfolio-project__carousel.has-one-image .carousel-current{left:16%;width:68%}
