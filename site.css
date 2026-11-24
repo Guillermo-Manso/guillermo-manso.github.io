@@ -997,7 +997,7 @@ body.page-three .portfolio-project__carousel img{position:absolute;top:50%;heigh
 body.page-three .portfolio-project__carousel .carousel-current{left:31%;z-index:2;transform:translateY(-50%) scale(1);transform-origin:left center;opacity:1}
 body.page-three .portfolio-project__carousel .carousel-behind{left:0;z-index:1;transform:translateY(-50%) scale(.82);transform-origin:left center;opacity:.5;cursor:pointer}
 body.page-three .portfolio-project__carousel .carousel-incoming{left:-40%;z-index:3;transform:translateY(-50%) scale(.68);transform-origin:left center;opacity:0}
-body.page-three .portfolio-project__carousel.is-sliding .carousel-current{z-index:1}
+body.page-three .portfolio-project__carousel.is-sliding .carousel-current{z-index:1;opacity:0;transition:opacity .18s ease .48s}
 body.page-three .portfolio-project__carousel.is-sliding .carousel-behind{left:31%;z-index:4;transform:translateY(-50%) scale(1);opacity:1}
 body.page-three .portfolio-project__carousel.is-sliding .carousel-incoming{left:0;z-index:2;transform:translateY(-50%) scale(.82);opacity:.5}
 body.page-three .portfolio-project__carousel .carousel-behind:focus-visible{outline:3px solid #2182BF;outline-offset:-3px}
