@@ -1004,3 +1004,6 @@ body.page-three .portfolio-project__carousel.is-sliding .carousel-next{left:31%;
 body.page-three .portfolio-project__carousel .carousel-next[role="button"]{cursor:pointer}
 body.page-three .portfolio-project__carousel .carousel-next[role="button"]:focus-visible{outline:3px solid #2182BF;outline-offset:-3px}
 body.page-three .portfolio-project__carousel.has-one-image .carousel-current{left:16%;width:68%}
+/* Keep both carousel images in the position where the slide leaves them. */
+body.page-three .portfolio-project__carousel .carousel-current{transform-origin:left center}
+body.page-three .portfolio-project__carousel.is-sliding .carousel-current{transform:translate(-45%,-50%) scale(.82);opacity:.5}
