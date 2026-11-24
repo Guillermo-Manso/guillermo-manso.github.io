@@ -990,3 +990,10 @@ body.page-three .three-collage__back-image{position:absolute;z-index:0}
   body.page-three .three-collage__item{inset:0;height:100%;max-height:100%;overflow:hidden}
   body.page-three .three-collage__front,body.page-three .three-collage__back-image{position:absolute!important;top:0!important;right:auto!important;bottom:auto!important;left:var(--panel-center)!important;transform:translateX(-50%)!important;width:37.333%!important;height:100%!important;max-height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center!important}
 }
+
+/* 3D project image carousel */
+body.page-three .portfolio-project__image.portfolio-project__carousel{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:transparent}
+body.page-three .portfolio-project__carousel img{position:absolute;top:50%;height:82%;width:68%;object-fit:cover;border-radius:10px;transition:opacity .22s ease,transform .45s ease}
+body.page-three .portfolio-project__carousel .carousel-current{left:31%;z-index:2;transform:translateY(-50%);opacity:1}
+body.page-three .portfolio-project__carousel .carousel-current.is-changing{opacity:.35}
+body.page-three .portfolio-project__carousel .carousel-next{left:0;z-index:1;transform:translateY(-50%) scale(.82);transform-origin:left center;opacity:.5}

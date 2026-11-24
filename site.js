@@ -272,7 +272,17 @@ async function renderProjectPage(url,key,containerId){
         if(background)container.style.backgroundImage=`linear-gradient(rgba(242,242,242,.18),rgba(242,242,242,.18)),url("/${background.replace(/^\/+/, '')}")`;
       }
       const visual=document.createElement('div');visual.className='portfolio-project__image';
-      if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';img.loading='lazy';visual.append(img)}else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
+      if(key==='3d'){
+        const images=Array.isArray(item.carouselImages)?item.carouselImages.filter(Boolean):[];
+        if(!images.length&&item.image)images.push(item.image);
+        if(images.length){
+          visual.classList.add('portfolio-project__carousel');
+          const current=document.createElement('img');current.className='carousel-current';current.src='/'+String(images[0]).replace(/^\/+/, '');current.alt=item.name||'Imagen del proyecto';current.loading='lazy';
+          const next=document.createElement('img');next.className='carousel-next';next.src='/'+String(images.length>1?images[1]:images[0]).replace(/^\/+/, '');next.alt='';next.loading='lazy';
+          visual.append(current,next);
+          if(images.length>1){let index=0;setInterval(()=>{index=(index+1)%images.length;const following=(index+1)%images.length;current.classList.add('is-changing');setTimeout(()=>{current.src='/'+String(images[index]).replace(/^\/+/, '');next.src='/'+String(images[following]).replace(/^\/+/, '');current.classList.remove('is-changing')},220)},4000)}
+        }else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
+      }else if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';img.loading='lazy';visual.append(img)}else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
       const content=document.createElement('div');content.className='portfolio-project__content';
       const titles=document.createElement('div');titles.className='portfolio-project__titles';
       const title=document.createElement('h2');title.className='portfolio-project__name';title.textContent=item.name||'Proyecto';
