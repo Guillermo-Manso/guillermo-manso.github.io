@@ -20,7 +20,41 @@
         "assets/images/projects/tripp.jpg",
         "assets/images/projects/hero-left-behind.png"
       ],
-      "detailPage": "/3d/tripp"
+      "detailPage": "/3d/tripp",
+      "pageContent": {
+        "blocks": [
+          {
+            "type": "h1",
+            "text": "Tripp"
+          },
+          {
+            "type": "h2",
+            "text": "Modelado para videojuegos"
+          },
+          {
+            "type": "image-compare",
+            "frontSrc": "assets/images/projects/tripp.jpg",
+            "backSrc": "assets/images/projects/hero-left-behind.png",
+            "alt": "",
+            "position": 0
+          },
+          {
+            "type": "p",
+            "text": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate."
+          },
+          {
+            "type": "link",
+            "url": "https://www.artstation.com/guillermomanso5",
+            "label": "Ver proyecto externo"
+          }
+        ],
+        "layout": {
+          "mode": "flow",
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "gap": "24px"
+        }
+      }
     },
     {
       "key": "darkfiles",
