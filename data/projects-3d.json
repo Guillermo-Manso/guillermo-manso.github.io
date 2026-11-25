@@ -65,28 +65,6 @@
         "assets/images/projects/bugged-1795539462178-1.jpg"
       ],
       "detailPage": "/3d/bugged"
-    },
-    {
-      "key": "tesoro",
-      "name": "Búsqueda del Tesoro AR",
-      "category": "Experiencia móvil con 3D",
-      "desc": "Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.",
-      "caption": "Realidad aumentada",
-      "image": "assets/images/projects/tesoro.png",
-      "tags": [
-        "Unity",
-        "Vuforia",
-        "Realidad aumentada"
-      ],
-      "link": "https://www.artstation.com/guillermomanso5",
-      "seoTitle": "Experiencia móvil con 3D",
-      "longDescription": "Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Los marcadores físicos revelan objetos 3D y activan pistas y niveles de juego.",
-      "robotText": "",
-      "carouselImages": [
-        "assets/images/projects/tesoro.png",
-        "assets/images/projects/tesoro.png"
-      ],
-      "detailPage": "/3d/tesoro"
     }
   ],
   "hero": {
