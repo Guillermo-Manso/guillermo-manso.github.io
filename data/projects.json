@@ -14,7 +14,8 @@
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
-      "robotText": ""
+      "robotText": "",
+      "detailPage": "/desarrollo/bugged"
     },
     {
       "key": "tripp",
@@ -30,7 +31,8 @@
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
-      "robotText": ""
+      "robotText": "",
+      "detailPage": "/desarrollo/tripp"
     },
     {
       "key": "darkfiles",
@@ -46,7 +48,8 @@
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
-      "robotText": ""
+      "robotText": "",
+      "detailPage": "/desarrollo/darkfiles"
     },
     {
       "key": "tesoro",
@@ -62,7 +65,8 @@
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
-      "robotText": ""
+      "robotText": "",
+      "detailPage": "/desarrollo/tesoro"
     }
   ]
 }
