@@ -1050,3 +1050,7 @@ body.page-development-detail .project-detail-content.page-layout-flow,body.page-
 
 /* Las imágenes de proyecto conservan su proporción y se muestran completas */
 body.page-three-detail .project-detail-image:not(.page-image-compare) img,body.page-development-detail .project-detail-image:not(.page-image-compare) img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+
+/* Fila y cuadrícula anidadas, configurables como bloques */
+.page-content-row{display:flex;gap:var(--block-gap,16px);align-items:flex-start}.page-content-row>*{flex:1;min-width:0}.page-content-grid{display:grid;grid-template-columns:var(--block-columns,1fr 1fr);grid-template-rows:var(--block-rows,auto);gap:var(--block-gap,16px)}@media(max-width:700px){.page-content-row{flex-direction:column}.page-content-grid{grid-template-columns:1fr}}
+.page-image-compare .compare-image{object-fit:contain;background:#e2e7eb}
