@@ -36,7 +36,7 @@
             "frontSrc": "assets/images/projects/tripp.jpg",
             "backSrc": "assets/images/projects/hero-left-behind.png",
             "alt": "",
-            "position": 0
+            "position": 47.02415347278401
           },
           {
             "type": "p",
@@ -95,7 +95,6 @@
       "longDescription": "Proyecto multijugador en tiempo real. Además del sistema online y el combate, incluye trabajo de modelado en Maya y texturizado con Substance Painter.",
       "robotText": "",
       "carouselImages": [
-        "assets/images/projects/multijugador.png",
         "assets/images/projects/bugged-1795539462178-1.jpg"
       ],
       "detailPage": "/3d/bugged"
