@@ -77,6 +77,56 @@
         "assets/images/projects/hero-center-behind.png"
       ],
       "detailPage": "/3d/darkfiles"
+    },
+    {
+      "key": "piedra prodedural",
+      "name": "Textura piedra procedural",
+      "seoTitle": "Texturas",
+      "longDescription": "Creación de textura procedural de piedra con diferentes variantes para utilizar en videojuegos.",
+      "category": "Texturizado",
+      "desc": "Creación de textura procedural de piedra con diferentes variantes para utilizar en videojuegos.",
+      "caption": "",
+      "image": "assets/images/projects/hero-right.jpg",
+      "heroRevealImage": "",
+      "tags": [
+        "Substance"
+      ],
+      "link": "",
+      "robotText": "",
+      "carouselImages": [
+        "assets/images/projects/hero-right.jpg",
+        "assets/images/projects/hero-right-behind.jpg"
+      ],
+      "detailPage": "/3d/piedra-prodedural",
+      "pageContent": {
+        "blocks": [
+          {
+            "type": "h1",
+            "text": "Textura piedra procedural"
+          },
+          {
+            "type": "h2",
+            "text": "Texturas"
+          },
+          {
+            "type": "image-compare",
+            "frontSrc": "assets/images/projects/hero-right.jpg",
+            "backSrc": "assets/images/projects/hero-right-behind.jpg",
+            "alt": "",
+            "position": 40.182595631572866
+          },
+          {
+            "type": "p",
+            "text": "Creación de textura procedural de piedra con diferentes variantes para utilizar en videojuegos."
+          }
+        ],
+        "layout": {
+          "mode": "flow",
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "gap": "24px"
+        }
+      }
     }
   ],
   "hero": {
