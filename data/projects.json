@@ -66,7 +66,38 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
-      "detailPage": "/desarrollo/tesoro"
+      "detailPage": "/desarrollo/tesoro",
+      "pageContent": {
+        "blocks": [
+          {
+            "type": "h1",
+            "text": "Búsqueda del Tesoro AR"
+          },
+          {
+            "type": "h2",
+            "text": "Búsqueda del Tesoro AR — desarrollo de videojuegos"
+          },
+          {
+            "type": "html",
+            "html": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicación integrada\"></iframe>"
+          },
+          {
+            "type": "image",
+            "src": "assets/images/projects/tesoro.png",
+            "alt": "Búsqueda del Tesoro AR"
+          },
+          {
+            "type": "p",
+            "text": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android."
+          }
+        ],
+        "layout": {
+          "mode": "flow",
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "gap": "24px"
+        }
+      }
     }
   ]
 }
