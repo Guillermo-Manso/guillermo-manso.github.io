@@ -32,7 +32,33 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
-      "detailPage": "/desarrollo/tripp"
+      "detailPage": "/desarrollo/tripp",
+      "pageContent": {
+        "blocks": [
+          {
+            "type": "h1",
+            "text": "Tripp"
+          },
+          {
+            "type": "html",
+            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/jmngaZCPR9Y?si=XM8o0bOK1KmtgVAC\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+          },
+          {
+            "type": "h2",
+            "text": "Tripp — desarrollo de videojuegos"
+          },
+          {
+            "type": "p",
+            "text": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya."
+          }
+        ],
+        "layout": {
+          "mode": "flow",
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "gap": "24px"
+        }
+      }
     },
     {
       "key": "darkfiles",
