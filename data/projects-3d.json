@@ -25,7 +25,8 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Tripp"
+            "text": "Tripp",
+            "alignment": "default"
           },
           {
             "type": "h2",
@@ -36,7 +37,8 @@
             "frontSrc": "assets/images/projects/tripp.jpg",
             "backSrc": "assets/images/projects/hero-left-behind.png",
             "alt": "",
-            "position": 47.02415347278401
+            "position": 47.02415347278401,
+            "alignment": "center"
           },
           {
             "type": "p",
@@ -113,7 +115,8 @@
             "frontSrc": "assets/images/projects/hero-right.jpg",
             "backSrc": "assets/images/projects/hero-right-behind.jpg",
             "alt": "",
-            "position": 40.182595631572866
+            "position": 40.182595631572866,
+            "alignment": "center"
           },
           {
             "type": "p",
