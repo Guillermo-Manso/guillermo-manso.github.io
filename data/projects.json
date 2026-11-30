@@ -82,11 +82,6 @@
             "html": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicación integrada\"></iframe>"
           },
           {
-            "type": "image",
-            "src": "assets/images/projects/tesoro.png",
-            "alt": "Búsqueda del Tesoro AR"
-          },
-          {
             "type": "p",
             "text": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android."
           }
