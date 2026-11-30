@@ -78,7 +78,40 @@
         "assets/images/projects/darkfiles.jpg",
         "assets/images/projects/hero-center-behind.png"
       ],
-      "detailPage": "/3d/darkfiles"
+      "detailPage": "/3d/darkfiles",
+      "pageContent": {
+        "blocks": [
+          {
+            "type": "h1",
+            "text": "Dark Files"
+          },
+          {
+            "type": "h2",
+            "text": "Exploración y juego"
+          },
+          {
+            "type": "image",
+            "src": "assets/images/projects/darkfiles.jpg",
+            "alt": "Dark Files",
+            "alignment": "center"
+          },
+          {
+            "type": "p",
+            "text": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente."
+          },
+          {
+            "type": "link",
+            "url": "https://www.artstation.com/guillermomanso5",
+            "label": "Ver proyecto externo"
+          }
+        ],
+        "layout": {
+          "mode": "flow",
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "gap": "24px"
+        }
+      }
     },
     {
       "key": "piedra prodedural",
