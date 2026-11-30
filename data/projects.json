@@ -42,7 +42,7 @@
           {
             "type": "html",
             "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/jmngaZCPR9Y?si=XM8o0bOK1KmtgVAC\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
-            "alignment": "center"
+            "alignment": "full"
           },
           {
             "type": "h2",
@@ -85,7 +85,8 @@
           },
           {
             "type": "html",
-            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/YOxsQlzd0tY?si=xUg9_IFb-4vYgdXg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/YOxsQlzd0tY?si=xUg9_IFb-4vYgdXg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+            "alignment": "full"
           },
           {
             "type": "h2",
@@ -133,7 +134,7 @@
           {
             "type": "html",
             "html": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicación integrada\"></iframe>",
-            "alignment": "center"
+            "alignment": "full"
           },
           {
             "type": "p",
