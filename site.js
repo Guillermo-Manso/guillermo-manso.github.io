@@ -5,10 +5,22 @@
   ['GTM-MJTC49D4','GTM-TC8T4P2D'].forEach(containerId=>{const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id='+containerId;script.dataset.gtmContainer=containerId;document.head.appendChild(script)});
   function loadHeader(){const slot=document.getElementById('site-header-slot');if(!slot)return;fetch('/header.html').then(response=>{if(!response.ok)throw new Error('No se pudo cargar la cabecera: '+response.status);return response.text()}).then(html=>{slot.innerHTML=html;const label=slot.querySelector('[data-current-page]');if(label)label.textContent=slot.dataset.page||'Sección';slot.querySelectorAll('[data-page-link]').forEach(link=>{if(link.dataset.pageLink===slot.dataset.page)link.setAttribute('aria-current','page')})}).catch(error=>console.error('Error al cargar la cabecera común:',error))}
   const initializers={home:initHome,development:initDevelopment,three:initThree,'three-detail':initThreeProjectDetail,'project-detail':initProjectDetail,contact:initContact};
-  const start=()=>{loadHeader();const init=initializers[document.body.dataset.page];if(init)init()};
+  const start=()=>{initCursorDot();loadHeader();const init=initializers[document.body.dataset.page];if(init)init()};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 
+function initCursorDot(){
+  let dot=document.getElementById('cursor-dot');
+  if(!dot){dot=document.createElement('div');dot.id='cursor-dot';dot.setAttribute('aria-hidden','true');document.body.append(dot)}
+  document.addEventListener('mousemove',event=>{
+    dot.style.left=event.clientX+'px';dot.style.top=event.clientY+'px';
+    dot.classList.add('visible');
+    dot.classList.toggle('hovering',Boolean(event.target.closest('a,button,[role="button"],input,select,textarea')));
+  });
+  document.addEventListener('mouseleave',()=>dot.classList.remove('visible','hovering','clicking'));
+  document.addEventListener('mousedown',()=>dot.classList.add('clicking'));
+  document.addEventListener('mouseup',()=>dot.classList.remove('clicking'));
+}
 function initContact(){
   const form=document.getElementById('contact-form');
   if(!form)return;
@@ -109,39 +121,14 @@ function drawReveal(){
 }
 drawReveal();
 
-/* ══ CURSOR DOT ══ */
-const dot = document.getElementById('cursor-dot');
-let dotVisible = false;
-
 document.addEventListener('mousemove', e => {
-  const x = e.clientX, y = e.clientY;
-  dot.style.left = x + 'px';
-  dot.style.top  = y + 'px';
-  mouseX = x; mouseY = y;
-  pointerInside = true;
-  pointerOnButton = Boolean(e.target.closest('.trap-btn'));
-  if (pointerOnButton) {
-    hasReveal = false;
-  } else {
-    if (!hasReveal) { targetX = x; targetY = y; }
-    hasReveal = true;
-  }
-  if (!dotVisible) { dot.classList.add('visible'); dotVisible = true; }
+  const x=e.clientX,y=e.clientY;
+  mouseX=x;mouseY=y;pointerInside=true;
+  pointerOnButton=Boolean(e.target.closest('.trap-btn'));
+  if(pointerOnButton)hasReveal=false;
+  else{if(!hasReveal){targetX=x;targetY=y}hasReveal=true}
 });
-document.addEventListener('mouseleave', () => {
-  pointerInside = false;
-  pointerOnButton = false;
-  dot.classList.remove('visible');
-  dotVisible = false;
-});
-document.addEventListener('mouseenter', () => { if(dotVisible) dot.classList.add('visible'); });
-document.addEventListener('mousedown', () => dot.classList.add('clicking'));
-document.addEventListener('mouseup',   () => dot.classList.remove('clicking'));
-document.querySelectorAll('button, a').forEach(el => {
-  el.addEventListener('mouseenter', () => dot.classList.add('hovering'));
-  el.addEventListener('mouseleave', () => dot.classList.remove('hovering'));
-});
-
+document.addEventListener('mouseleave',()=>{pointerInside=false;pointerOnButton=false});
 /* ══ WHITE HIGHLIGHT EFFECT ON BUTTONS ══ */
 const trapBtns = document.querySelectorAll('.trap-btn');
 

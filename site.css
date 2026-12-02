@@ -293,7 +293,7 @@ body { margin: 0; }
   body.page-home .modal-close:hover{ background:var(--blue); color:#fff; }
 
 @media(max-width:600px){
-    body.page-home #cursor-dot, body.page-home #reveal-canvas{display:none!important}
+    body.page-home #reveal-canvas{display:none!important}
     body.page-home{cursor:auto}
     body.page-home .wrapper{min-height:0;height:auto;padding:calc(env(safe-area-inset-top) + 32px) 12px 26px;gap:.85rem;justify-content:flex-start}
     body.page-home .header{gap:.5rem;max-width:100%}
@@ -1094,3 +1094,11 @@ body.page-development-detail .page-image-compare>.compare-image,body.page-three-
 .portfolio-project__title-link,.portfolio-project__image-link{color:inherit;text-decoration:none}
 .portfolio-project__title-link:hover .portfolio-project__name{text-decoration:underline;text-decoration-color:#2182BF;text-underline-offset:5px}
 .portfolio-project__image-link{display:block;min-width:0}
+
+
+/* Punto azul común a todas las páginas */
+body #cursor-dot{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#2182BF;box-shadow:0 0 10px 3px rgba(33,130,191,.75);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width .12s ease,height .12s ease,background .12s ease,box-shadow .12s ease,opacity .15s ease}
+body #cursor-dot.visible{opacity:1}
+body #cursor-dot.hovering{width:28px;height:28px;background:rgba(33,130,191,.18);box-shadow:0 0 20px 5px rgba(33,130,191,.45)}
+body #cursor-dot.clicking{width:12px;height:12px;background:rgba(33,130,191,.65)}
+@media(hover:none),(pointer:coarse){body #cursor-dot{display:none!important}}
