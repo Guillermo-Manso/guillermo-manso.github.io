@@ -1088,3 +1088,9 @@ body.page-development-detail .project-detail-image:not(.page-image-compare) img,
 body.page-development-detail .project-detail-content .page-image-compare,body.page-three-detail .project-detail-content .page-image-compare{height:auto;max-width:100%;background:transparent}
 body.page-development-detail .page-image-compare>.compare-image-ratio,body.page-three-detail .page-image-compare>.compare-image-ratio{position:absolute;inset:0;width:100%;height:100%!important;opacity:0}
 body.page-development-detail .page-image-compare>.compare-image,body.page-three-detail .page-image-compare>.compare-image,body.page-development-detail .page-image-compare>.compare-image-clip .compare-image,body.page-three-detail .page-image-compare>.compare-image-clip .compare-image{inset:0;top:0;left:0;right:0;bottom:0;transform:none;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center;background:transparent}
+
+
+/* Enlaces integrados en tarjetas de desarrollo y 3D */
+.portfolio-project__title-link,.portfolio-project__image-link{color:inherit;text-decoration:none}
+.portfolio-project__title-link:hover .portfolio-project__name{text-decoration:underline;text-decoration-color:#2182BF;text-underline-offset:5px}
+.portfolio-project__image-link{display:block;min-width:0}

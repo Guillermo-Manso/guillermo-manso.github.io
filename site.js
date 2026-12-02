@@ -294,13 +294,13 @@ async function renderProjectPage(url,key,containerId){
       const titles=document.createElement('div');titles.className='portfolio-project__titles';
       const title=document.createElement('h2');title.className='portfolio-project__name';title.textContent=item.name||'Proyecto';
       const seo=document.createElement('h2');seo.className='portfolio-project__seo';seo.textContent=item.seoTitle||item.category||item.caption||'';
-      titles.append(title);if(seo.textContent)titles.append(seo);
+      if(item.detailPage){const titleLink=document.createElement('a');titleLink.className='portfolio-project__title-link';titleLink.href=item.detailPage;titleLink.append(title);titles.append(titleLink)}else titles.append(title);if(seo.textContent)titles.append(seo);
       const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
       content.append(titles,desc);
       if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('p');tags.className='portfolio-project__meta';tags.textContent=item.tags.join(' · ');content.append(tags)}
-      if(item.detailPage){const pageLink=document.createElement('a');pageLink.className='portfolio-project__link';pageLink.href=item.detailPage;pageLink.textContent='Ver página del proyecto →';content.append(pageLink)}
-      if(item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
-      card.append(visual,content);
+      if(key!=='3d'&&item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
+      if(key==='dev'&&item.detailPage){const imageLink=document.createElement('a');imageLink.className='portfolio-project__image-link';imageLink.href=item.detailPage;imageLink.setAttribute('aria-label','Abrir proyecto '+(item.name||''));imageLink.append(visual);card.append(imageLink)}else card.append(visual);
+      card.append(content);
       if(container){container.append(card);grid.append(container)}else grid.append(card);
       card.addEventListener('mouseenter',()=>narrateProject(item));
       card.addEventListener('focusin',()=>narrateProject(item));
