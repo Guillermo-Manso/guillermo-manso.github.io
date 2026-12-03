@@ -1102,3 +1102,11 @@ body #cursor-dot.visible{opacity:1}
 body #cursor-dot.hovering{width:28px;height:28px;background:rgba(33,130,191,.18);box-shadow:0 0 20px 5px rgba(33,130,191,.45)}
 body #cursor-dot.clicking{width:12px;height:12px;background:rgba(33,130,191,.65)}
 @media(hover:none),(pointer:coarse){body #cursor-dot{display:none!important}}
+
+
+body.page-three .portfolio-project__carousel .carousel-current{cursor:pointer}
+body.page-three .portfolio-project__carousel .carousel-current:focus-visible{outline:3px solid #2182BF;outline-offset:-3px}
+body.page-three .three-projects__heading{scroll-margin-top:90px}
+
+body.page-three .portfolio-project__carousel .carousel-current,body.page-three .portfolio-project__carousel .carousel-behind{pointer-events:auto}
+body.page-three .portfolio-project__carousel .carousel-incoming,body.page-three .portfolio-project__carousel.is-sliding img{pointer-events:none}
