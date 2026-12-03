@@ -1113,9 +1113,9 @@ body.page-three .portfolio-project__carousel .carousel-incoming,body.page-three 
 
 
 /* Indicador pulsable de contenido bajo el hero */
-body.page-home .hero-scroll-cue{display:grid;justify-items:center;gap:5px;width:clamp(170px,24vw,260px);margin-top:-1.9rem;color:var(--blue);opacity:.58;text-decoration:none;cursor:pointer;transition:opacity .2s,transform .2s}
+body.page-home .hero-scroll-cue{display:grid;justify-items:center;gap:5px;width:clamp(480px,62.4vw,744px);margin-top:auto;margin-bottom:clamp(30px,8vh,86px);color:var(--blue);opacity:.58;text-decoration:none;cursor:pointer;transition:opacity .2s,transform .2s}
 body.page-home .hero-scroll-cue svg{display:block;width:100%;height:13px;overflow:visible}
 body.page-home .hero-scroll-cue path{fill:none;stroke:var(--blue);stroke-width:1.15;vector-effect:non-scaling-stroke}
 body.page-home .hero-scroll-cue:hover,body.page-home .hero-scroll-cue:focus-visible{opacity:1;transform:translateY(3px);outline:none}
 body.page-home #first-featured-project{scroll-margin-top:96px}
-@media(max-width:600px){body.page-home .hero-scroll-cue{width:min(190px,65vw);gap:3px;margin-top:-.15rem}body.page-home .hero-scroll-cue svg{height:11px}}
+@media(max-width:600px){body.page-home .hero-scroll-cue{width:min(76vw,290px);gap:3px;margin-top:.7rem;margin-bottom:0}body.page-home .hero-scroll-cue svg{height:11px}}
