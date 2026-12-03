@@ -1119,3 +1119,7 @@ body.page-home .hero-scroll-cue path{fill:none;stroke:var(--blue);stroke-width:1
 body.page-home .hero-scroll-cue:hover,body.page-home .hero-scroll-cue:focus-visible{opacity:1;transform:translate(-50%,3px);outline:none}
 body.page-home #first-featured-project{scroll-margin-top:96px}
 @media(max-width:600px){body.page-home .hero-scroll-cue{position:relative;left:auto;bottom:auto;transform:none;width:min(76vw,290px);gap:3px;margin:.7rem auto 0}body.page-home .hero-scroll-cue svg{height:11px}}
+
+
+/* Los vídeos de bloques HTML usan todo el ancho del bloque */
+.project-detail-content [data-block-alignment="full"] iframe,.project-detail-content [data-block-alignment="full"] video{display:block;width:100%!important;height:auto!important;max-width:100%;aspect-ratio:16/9}
