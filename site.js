@@ -264,9 +264,9 @@ async function renderProjectPage(url,key,containerId){
   try{
     const response=await fetch(url); if(!response.ok)throw Error('No se pudieron cargar los proyectos.');
     const data=await response.json(),items=data[key]; if(!Array.isArray(items))throw Error('El archivo de proyectos no tiene el formato esperado.');
-    const groups=getPortfolioGroups(key),groupByProject=new Map(),groupHosts=new Map();groups.forEach(group=>group.keys.forEach(projectKey=>groupByProject.set(projectKey,group)));if(groups.length)grid.classList.add('project-list--grouped');
+    const groups=getPortfolioGroups(key),groupByProject=new Map(),groupHosts=new Map(),groupCardHosts=new Map(),groupCounts=new Map();groups.forEach(group=>group.keys.forEach(projectKey=>groupByProject.set(projectKey,group)));if(groups.length)grid.classList.add('project-list--grouped');
     items.forEach((item,index)=>{
-      const group=groupByProject.get(item.key);let itemHost=grid;if(group){let groupHost=groupHosts.get(group.id);if(!groupHost){groupHost=document.createElement('div');groupHost.className='project-category';const heading=document.createElement('h2');heading.id=group.id;heading.className='project-category__heading';heading.textContent=group.title;const intro=document.createElement('p');intro.className='project-category__intro';intro.innerHTML=group.intro;groupHost.append(heading,intro);groupHosts.set(group.id,groupHost);grid.append(groupHost)}itemHost=groupHost}
+      const group=groupByProject.get(item.key);let itemHost=grid;if(group){let groupHost=groupHosts.get(group.id);if(!groupHost){groupHost=document.createElement('section');groupHost.className='project-category';const heading=document.createElement('h2');heading.id=group.id;heading.className='project-category__heading';heading.textContent=group.title;const intro=document.createElement('p');intro.className='project-category__intro';intro.innerHTML=group.intro;const cardsHost=document.createElement('div');cardsHost.className='project-category__cards';groupHost.append(heading,intro,cardsHost);groupHosts.set(group.id,groupHost);groupCardHosts.set(group.id,cardsHost);grid.append(groupHost)}itemHost=groupCardHosts.get(group.id)}
       const safeKey=String(item.key||'project').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
       const card=document.createElement('article');card.className='portfolio-project portfolio-project--'+safeKey;
       const container=key==='dev'?document.createElement('section'):null;
@@ -316,20 +316,24 @@ async function renderProjectPage(url,key,containerId){
 
 function initDevelopmentDeck(grid){
   if(!grid||!document.body.classList.contains('page-development'))return;
-  const cards=Array.from(grid.querySelectorAll('.dev-project-container'));
-  if(!cards.length)return;
+  const stacks=Array.from(grid.querySelectorAll('.project-category__cards'))
+    .map(host=>Array.from(host.querySelectorAll(':scope > .dev-project-container')))
+    .filter(cards=>cards.length);
+  if(!stacks.length)return;
   let frame=0;
   const update=()=>{
     frame=0;
     const base=window.innerWidth<=700?74:86;
     const step=18;
-    const tops=cards.map(card=>card.getBoundingClientRect().top);
-    cards.forEach((card,index)=>{
-      let depth=0;
-      for(let next=index+1;next<cards.length;next++){
-        if(tops[next]<=base+next*step+1)depth++;
-      }
-      card.style.setProperty('--deck-scale',(1+depth*.012).toFixed(3));
+    stacks.forEach(cards=>{
+      const tops=cards.map(card=>card.getBoundingClientRect().top);
+      cards.forEach((card,index)=>{
+        let depth=0;
+        for(let next=index+1;next<cards.length;next++){
+          if(tops[next]<=base+(next-index)*step+1)depth++;
+        }
+        card.style.setProperty('--deck-scale',(1+depth*.012).toFixed(3));
+      });
     });
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
