@@ -3,21 +3,69 @@
     {
       "key": "bugged",
       "name": "Bugged!",
-      "desc": "Sistema multijugador en tiempo real con Unity Services y Netcode for GameObjects.",
+      "desc": "Juego multijugador desarrollado con Unity: lobbies, matchmaking y partidas sincronizadas.",
       "bubble": "Implementa lobbies, matchmaking y sincronización en tiempo real con Netcode for GameObjects. Sistema de combate validado en servidor para evitar trampas. Modelado en Maya y Substance Painter.",
       "bubble_title": "Bugged!",
       "image": "assets/images/projects/multijugador.png",
       "emoji": "🌐",
       "color": "c1",
       "seoTitle": "Videojuego online multijugador",
-      "longDescription": "Implementa lobbies, matchmaking y sincronización en tiempo real con Netcode for GameObjects. Sistema de combate validado en servidor para evitar trampas. Modelado en Maya y Substance Painter.",
+      "longDescription": "Bugged! es un juego multijugador desarrollado con Unity Services y Netcode for GameObjects. Incluye lobbies, matchmaking, sincronización en tiempo real y combate validado en servidor.",
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
       "detailPage": "/desarrollo/bugged",
       "metaTitle": "Bugged!, Juego multijugador en Unity | Guillermo Manso",
-      "metaDescription": "Descubre Bugged!, un proyecto multijugador desarrollado con Unity Services y Netcode for GameObjects, con lobbies, matchmaking y combate."
+      "metaDescription": "Descubre Bugged!, un proyecto multijugador desarrollado con Unity Services y Netcode for GameObjects, con lobbies, matchmaking y combate.",
+      "pageContent": {
+        "blocks": [
+          {
+            "type": "h1",
+            "text": "Bugged!: juego multijugador en tiempo real"
+          },
+          {
+            "type": "p",
+            "text": "Bugged! es un juego multijugador desarrollado con Unity. El proyecto reúne lobbies, matchmaking y combate sincronizado para crear partidas online."
+          },
+          {
+            "alignment": "center",
+            "src": "assets/images/projects/multijugador.png",
+            "alt": "Escena del juego multijugador Bugged!",
+            "type": "image"
+          },
+          {
+            "type": "h2",
+            "text": "Juego multijugador: lobbies y matchmaking"
+          },
+          {
+            "type": "p",
+            "text": "Los jugadores pueden reunirse en un lobby y buscar partida mediante matchmaking. El flujo conecta la preparación de la sesión con el comienzo de la partida."
+          },
+          {
+            "type": "h2",
+            "text": "Unity Services y sincronización"
+          },
+          {
+            "type": "p",
+            "text": "Bugged! utiliza Unity Services para las funciones online y Netcode for GameObjects para sincronizar el estado de la partida entre los jugadores."
+          },
+          {
+            "type": "h2",
+            "text": "Netcode for GameObjects"
+          },
+          {
+            "type": "p",
+            "text": "El combate se valida en el servidor para mantener coherentes las acciones de los jugadores durante la partida. El proyecto también incluye recursos modelados en Maya y Substance Painter."
+          }
+        ],
+        "layout": {
+          "columns": "1fr 1fr",
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
+        }
+      }
     },
     {
       "key": "tripp",
@@ -29,7 +77,7 @@
       "emoji": "🏔️",
       "color": "c4",
       "seoTitle": "Videojuego shooter de aventura",
-      "longDescription": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya.",
+      "longDescription": "Tripp es un videojuego de aventuras en tercera persona con ocho niveles, combate, enemigos y escenarios 3D. Incluye progresión, recompensas y guardado entre sesiones.",
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
@@ -39,27 +87,52 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Tripp"
-          },
-          {
-            "type": "html",
-            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/jmngaZCPR9Y?si=XM8o0bOK1KmtgVAC\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
-            "alignment": "full"
-          },
-          {
-            "type": "h2",
-            "text": "Tripp — desarrollo de videojuegos"
+            "text": "Tripp: videojuego de aventura"
           },
           {
             "type": "p",
-            "text": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya."
+            "text": "Tripp es un shooter de aventuras en tercera persona organizado en ocho niveles. Combina combate, enemigos y escenarios diferentes con progresión, recompensas y guardado entre sesiones."
+          },
+          {
+            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/jmngaZCPR9Y?si=XM8o0bOK1KmtgVAC\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+            "alignment": "full",
+            "type": "html"
+          },
+          {
+            "type": "h2",
+            "text": "Modelado de escenarios 3D"
+          },
+          {
+            "type": "p",
+            "text": "El proyecto recorre ocho niveles con distintos entornos y una curva de dificultad progresiva. El diseño de cada nivel acompaña la progresión de la aventura."
+          },
+          {
+            "type": "h2",
+            "text": "Modelado 3D con Maya"
+          },
+          {
+            "type": "p",
+            "text": "Los props del proyecto se modelaron en Maya para completar los escenarios y dar forma a los recursos visuales del videojuego."
+          },
+          {
+            "type": "h2",
+            "text": "Textura procedural"
+          },
+          {
+            "type": "p",
+            "text": "El trabajo de materiales y texturas contribuye a diferenciar los recursos y escenarios de Tripp. El combate incluye feedback háptico, recompensas por objetivos y guardado entre sesiones."
+          },
+          {
+            "label": "Ver el modelo 3D del tanque 8×8",
+            "url": "/3d/tanque-8x8",
+            "type": "link"
           }
         ],
         "layout": {
-          "mode": "flow",
           "columns": "1fr 1fr",
-          "rows": "auto",
-          "gap": "24px"
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
         }
       },
       "metaTitle": "Tripp, Videojuego de aventuras en Unity | Guillermo Manso",
@@ -75,7 +148,7 @@
       "emoji": "👾",
       "color": "c5",
       "seoTitle": "Videojuego de miedo",
-      "longDescription": "IA enemiga con máquinas de estados: patrulla, persecución y ataque. Sistema de inventario, interacción con el entorno y guardado persistente entre sesiones.",
+      "longDescription": "Dark Files es un videojuego de miedo y exploración 3D desarrollado con Unity. Incluye una IA enemiga con estados de patrulla, persecución y ataque, inventario, interacción con el entorno y guardado persistente.",
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
@@ -85,27 +158,52 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Dark Files"
-          },
-          {
-            "type": "html",
-            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/YOxsQlzd0tY?si=xUg9_IFb-4vYgdXg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
-            "alignment": "full"
-          },
-          {
-            "type": "h2",
-            "text": "Dark Files — desarrollo de videojuegos"
+            "text": "Dark Files: videojuego de miedo y exploración"
           },
           {
             "type": "p",
-            "text": "IA enemiga con máquinas de estados: patrulla, persecución y ataque. Sistema de inventario, interacción con el entorno y guardado persistente entre sesiones."
+            "text": "Dark Files es un videojuego de miedo con exploración 3D. El jugador recorre el entorno, recoge objetos y debe reaccionar a un enemigo que puede patrullar, perseguir y atacar."
+          },
+          {
+            "type": "h2",
+            "text": "Programación C# con Unity"
+          },
+          {
+            "type": "p",
+            "text": "La lógica del enemigo está organizada en estados de patrulla, persecución y ataque. El proyecto también incorpora inventario, interacción y guardado persistente entre sesiones."
+          },
+          {
+            "type": "h2",
+            "text": "Modelado de escenarios 3D"
+          },
+          {
+            "type": "p",
+            "text": "Los escenarios tridimensionales forman el espacio de exploración y sitúan al jugador dentro de una experiencia de tensión y descubrimiento."
+          },
+          {
+            "type": "h2",
+            "text": "Inventario e interacción con el entorno"
+          },
+          {
+            "type": "p",
+            "text": "El jugador puede interactuar con elementos del escenario y gestionar objetos mediante el inventario. El guardado persistente conserva el progreso entre sesiones."
+          },
+          {
+            "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/YOxsQlzd0tY?si=xUg9_IFb-4vYgdXg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+            "alignment": "full",
+            "type": "html"
+          },
+          {
+            "label": "Ver el personaje 3D de Lorena",
+            "url": "/3d/personaje-3d",
+            "type": "link"
           }
         ],
         "layout": {
-          "mode": "flow",
           "columns": "1fr 1fr",
-          "rows": "auto",
-          "gap": "24px"
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
         }
       },
       "metaTitle": "Dark Files, Videojuego de miedo 3D | Guillermo Manso",
@@ -121,7 +219,7 @@
       "emoji": "📱",
       "color": "c3",
       "seoTitle": "Aplicación de realidad aumentada",
-      "longDescription": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android.",
+      "longDescription": "Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Escanea marcadores físicos para mostrar objetos 3D y avanzar mediante pistas y niveles.",
       "containerWidth": 1200,
       "containerHeight": 500,
       "containerImage": "",
@@ -131,27 +229,53 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Búsqueda del Tesoro AR"
-          },
-          {
-            "type": "h2",
-            "text": "Búsqueda del Tesoro AR — desarrollo de videojuegos"
-          },
-          {
-            "type": "html",
-            "html": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicación integrada\"></iframe>",
-            "alignment": "full"
+            "text": "Aplicación de realidad aumentada"
           },
           {
             "type": "p",
-            "text": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles."
+            "text": "Aplicación Android desarrollada con Unity y Vuforia. Al escanear marcadores físicos, aparecen objetos 3D en el entorno y el jugador avanza mediante pistas y niveles."
+          },
+          {
+            "type": "h2",
+            "text": "Realidad aumentada con Unity y Vuforia"
+          },
+          {
+            "type": "p",
+            "text": "La aplicación combina Unity y Vuforia para detectar marcadores y mostrar contenido virtual en la vista de cámara del dispositivo Android."
+          },
+          {
+            "alignment": "center",
+            "src": "assets/images/projects/tesoro.png",
+            "alt": "Pantalla de la aplicación Búsqueda del Tesoro AR",
+            "type": "image"
+          },
+          {
+            "html": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicación integrada\"></iframe>",
+            "alignment": "full",
+            "type": "html"
+          },
+          {
+            "type": "h2",
+            "text": "Marcadores físicos y objetos 3D"
+          },
+          {
+            "type": "p",
+            "text": "Los marcadores físicos activan la aparición de objetos 3D en el mundo real y conectan la experiencia digital con el espacio que rodea al jugador."
+          },
+          {
+            "type": "h2",
+            "text": "Pistas, niveles y gestión de la partida"
+          },
+          {
+            "type": "p",
+            "text": "El sistema de pistas y niveles organiza el avance de la partida. La experiencia integra el reconocimiento de marcadores con la gestión del progreso."
           }
         ],
         "layout": {
-          "mode": "flow",
           "columns": "1fr 1fr",
-          "rows": "auto",
-          "gap": "24px"
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
         }
       },
       "metaTitle": "Aplicación de realidad aumentada | Guillermo Manso",

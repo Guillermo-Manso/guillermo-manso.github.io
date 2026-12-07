@@ -3,18 +3,18 @@
     {
       "key": "tripp",
       "name": "Tanque 8×8",
-      "category": "Modelado para videojuegos",
-      "desc": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.",
-      "caption": "Videojuego · 3D",
+      "category": "Modelado 3D de vehículo",
+      "desc": "Modelo 3D de un tanque 8×8 con atención a la forma general del vehículo y sus detalles.",
+      "caption": "Vehículo 3D",
       "image": "assets/images/projects/tripp.jpg",
       "tags": [
-        "Maya",
-        "Modelado 3D",
-        "Diseño de niveles"
+        "Tanque 8×8",
+        "Vehículo 3D",
+        "Modelado 3D"
       ],
-      "link": "https://www.artstation.com/guillermomanso5",
-      "seoTitle": "Modelado y texturizado",
-      "longDescription": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.",
+      "link": "",
+      "seoTitle": "Modelo 3D de vehículo 8×8",
+      "longDescription": "Proyecto de modelado 3D de un tanque 8×8. La presentación muestra la silueta del vehículo, su configuración de ocho ruedas y los detalles del modelo y sus materiales.",
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/tripp.jpg",
@@ -25,36 +25,42 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Tripp",
-            "alignment": "default"
-          },
-          {
-            "type": "h2",
-            "text": "Modelado para videojuegos"
-          },
-          {
-            "type": "image-compare",
-            "frontSrc": "assets/images/projects/tripp.jpg",
-            "backSrc": "assets/images/projects/hero-left-behind.png",
-            "alt": "",
-            "position": 47.02415347278401,
-            "alignment": "center"
+            "text": "Tanque 8×8: modelo 3D de vehículo"
           },
           {
             "type": "p",
-            "text": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate."
+            "text": "Este proyecto presenta el modelado 3D de un tanque 8×8. La vista principal permite apreciar la forma del vehículo, sus proporciones y el acabado de sus materiales."
           },
           {
-            "type": "link",
-            "url": "https://www.artstation.com/guillermomanso5",
-            "label": "Ver proyecto externo"
+            "frontSrc": "assets/images/projects/tripp.jpg",
+            "alt": "Modelo 3D del tanque 8×8 y vista de su geometría",
+            "position": 50,
+            "type": "image-compare",
+            "backSrc": "assets/images/projects/hero-left-behind.png",
+            "alignment": "center"
+          },
+          {
+            "type": "h2",
+            "text": "Modelado 3D del vehículo 8×8"
+          },
+          {
+            "type": "p",
+            "text": "El modelo representa un vehículo 8×8 con una estructura blindada. La composición de sus volúmenes define la silueta y el aspecto robusto del conjunto."
+          },
+          {
+            "type": "h2",
+            "text": "Detalles y presentación del modelo"
+          },
+          {
+            "type": "p",
+            "text": "La presentación destaca las ruedas, el blindaje y los elementos visibles de la superficie. La comparación permite observar el resultado final junto con la vista de la geometría."
           }
         ],
         "layout": {
-          "mode": "flow",
           "columns": "1fr 1fr",
-          "rows": "auto",
-          "gap": "24px"
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
         }
       },
       "metaTitle": "Modelado 3D de Tanque 8×8 | Guillermo Manso",
@@ -63,18 +69,18 @@
     {
       "key": "darkfiles",
       "name": "Lorena",
-      "category": "Modelado y texturizado",
-      "desc": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.",
-      "caption": "Experiencia 3D",
+      "category": "Personaje 3D",
+      "desc": "Personaje femenino modelado en 3D, con atención a su diseño visual y presentación.",
+      "caption": "Personaje 3D",
       "image": "assets/images/projects/darkfiles.jpg",
       "tags": [
-        "Unity",
-        "Entorno 3D",
-        "Gameplay"
+        "Personaje 3D",
+        "Personaje femenino",
+        "Modelado 3D"
       ],
-      "link": "https://www.artstation.com/guillermomanso5",
-      "seoTitle": "Modelado y texturizado",
-      "longDescription": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.",
+      "link": "",
+      "seoTitle": "Personaje femenino 3D",
+      "longDescription": "Lorena es un personaje femenino modelado en 3D. Esta página presenta el resultado visual del personaje y una vista de su geometría para mostrar su construcción.",
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/darkfiles.jpg",
@@ -85,33 +91,42 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Dark Files"
-          },
-          {
-            "type": "h2",
-            "text": "Exploración y juego"
-          },
-          {
-            "type": "image",
-            "src": "assets/images/projects/darkfiles.jpg",
-            "alt": "Dark Files",
-            "alignment": "center"
+            "text": "Lorena: personaje femenino 3D"
           },
           {
             "type": "p",
-            "text": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente."
+            "text": "Lorena es un personaje femenino modelado en 3D. La página reúne una vista del resultado y una comparación con la geometría del modelo."
           },
           {
-            "type": "link",
-            "url": "https://www.artstation.com/guillermomanso5",
-            "label": "Ver proyecto externo"
+            "frontSrc": "assets/images/projects/darkfiles.jpg",
+            "alt": "Personaje 3D Lorena y vista de la geometría del modelo",
+            "position": 50,
+            "type": "image-compare",
+            "backSrc": "assets/images/projects/hero-center-behind.png",
+            "alignment": "center"
+          },
+          {
+            "type": "h2",
+            "text": "Diseño del personaje femenino"
+          },
+          {
+            "type": "p",
+            "text": "El diseño de Lorena se presenta mediante su silueta, rostro, cabello y vestuario. La imagen principal permite observar la apariencia final del personaje."
+          },
+          {
+            "type": "h2",
+            "text": "Modelado y presentación 3D"
+          },
+          {
+            "type": "p",
+            "text": "La vista de geometría complementa la presentación del modelo y permite apreciar su construcción tridimensional junto al resultado final."
           }
         ],
         "layout": {
-          "mode": "flow",
           "columns": "1fr 1fr",
-          "rows": "auto",
-          "gap": "24px"
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
         }
       },
       "metaTitle": "Lorena, Personaje femenino 3D | Guillermo Manso",
@@ -119,15 +134,17 @@
     },
     {
       "key": "piedra prodedural",
-      "name": "Textura piedra procedural",
-      "seoTitle": "Texturas",
-      "longDescription": "Creación de textura procedural de piedra con diferentes variantes para utilizar en videojuegos.",
-      "category": "Texturizado",
-      "desc": "Creación de textura procedural de piedra con diferentes variantes para utilizar en videojuegos.",
+      "name": "Textura de piedra procedural",
+      "seoTitle": "Textura procedural de piedra realista",
+      "longDescription": "Textura procedural de piedra creada para videojuegos. La presentación muestra el material aplicado sobre una superficie 3D y permite observar sus detalles y variantes.",
+      "category": "Texturizado procedural",
+      "desc": "Textura procedural de piedra realista para videojuegos, con variantes de acabado.",
       "caption": "",
       "image": "assets/images/projects/hero-right.jpg",
       "heroRevealImage": "",
       "tags": [
+        "Textura procedural",
+        "Piedra realista",
         "Substance"
       ],
       "link": "",
@@ -141,30 +158,50 @@
         "blocks": [
           {
             "type": "h1",
-            "text": "Textura piedra procedural"
-          },
-          {
-            "type": "h2",
-            "text": "Texturas"
-          },
-          {
-            "type": "image-compare",
-            "frontSrc": "assets/images/projects/hero-right.jpg",
-            "backSrc": "assets/images/projects/hero-right-behind.jpg",
-            "alt": "",
-            "position": 40.182595631572866,
-            "alignment": "center"
+            "text": "Textura de piedra procedural para videojuegos"
           },
           {
             "type": "p",
-            "text": "Creación de textura procedural de piedra con diferentes variantes para utilizar en videojuegos."
+            "text": "Textura procedural de piedra creada para videojuegos, con detalles realistas y variantes de acabado para su aplicación en superficies 3D."
+          },
+          {
+            "frontSrc": "assets/images/projects/hero-right.jpg",
+            "alt": "Textura procedural de piedra aplicada sobre una superficie 3D",
+            "position": 50,
+            "type": "image-compare",
+            "backSrc": "assets/images/projects/hero-right-behind.jpg",
+            "alignment": "center"
+          },
+          {
+            "type": "h2",
+            "text": "Textura procedural de piedra realista"
+          },
+          {
+            "type": "p",
+            "text": "El material reproduce una superficie de piedra con variación en el relieve, el tamaño de las piezas y la respuesta visual de la superficie."
+          },
+          {
+            "type": "h2",
+            "text": "Variantes del material"
+          },
+          {
+            "type": "p",
+            "text": "La comparación muestra las imágenes disponibles del material y sus variaciones visuales. Se pueden añadir aquí otras variantes de acabado si forman parte del proyecto."
+          },
+          {
+            "type": "h2",
+            "text": "Aplicación de la textura en superficies 3D"
+          },
+          {
+            "type": "p",
+            "text": "La textura se presenta aplicada sobre una superficie tridimensional para mostrar cómo se leen sus detalles en un volumen y en una escena de videojuego."
           }
         ],
         "layout": {
-          "mode": "flow",
           "columns": "1fr 1fr",
-          "rows": "auto",
-          "gap": "24px"
+          "mode": "flow",
+          "gap": "24px",
+          "rows": "auto"
         }
       },
       "metaTitle": "Textura procedural realista de piedra | Guillermo Manso",
