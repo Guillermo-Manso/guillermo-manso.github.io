@@ -4,7 +4,7 @@
       "key": "tripp",
       "name": "Tanque 8×8",
       "category": "Modelado 3D de vehículo",
-      "desc": "Modelo 3D de un tanque 8×8 con atención a la forma general del vehículo y sus detalles.",
+      "desc": "Modelado 3D de un tanque 8×8 con atención a la silueta, los detalles y los materiales.",
       "caption": "Vehículo 3D",
       "image": "assets/images/projects/tripp.jpg",
       "tags": [
@@ -14,7 +14,7 @@
       ],
       "link": "",
       "seoTitle": "Modelo 3D de vehículo 8×8",
-      "longDescription": "Proyecto de modelado 3D de un tanque 8×8. La presentación muestra la silueta del vehículo, su configuración de ocho ruedas y los detalles del modelo y sus materiales.",
+      "longDescription": "Proyecto de modelado 3D de un tanque 8×8. La presentación muestra la silueta del vehículo, sus proporciones, los detalles visibles y el acabado de sus materiales, junto a una vista de la geometría.",
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/tripp.jpg",
@@ -24,43 +24,51 @@
       "pageContent": {
         "blocks": [
           {
-            "type": "h1",
-            "text": "Tanque 8×8: modelo 3D de vehículo"
+            "text": "Tanque 8×8: modelo 3D de vehículo",
+            "type": "h1"
           },
           {
-            "type": "p",
-            "text": "Este proyecto presenta el modelado 3D de un tanque 8×8. La vista principal permite apreciar la forma del vehículo, sus proporciones y el acabado de sus materiales."
+            "text": "Este proyecto presenta el modelado 3D de un tanque 8×8. La vista principal permite apreciar la silueta del vehículo, sus proporciones y el acabado de los materiales. La comparación con la geometría ofrece otra lectura del modelo y de sus volúmenes. En la imagen se distinguen la torreta, el cañón, las superficies del blindaje y el tren de orugas, elementos que ayudan a leer la escala y la orientación del vehículo.",
+            "type": "p"
           },
           {
-            "frontSrc": "assets/images/projects/tripp.jpg",
-            "alt": "Modelo 3D del tanque 8×8 y vista de su geometría",
+            "alt": "Render del tanque 8×8 comparado con la vista de geometría",
             "position": 50,
             "type": "image-compare",
+            "alignment": "center",
             "backSrc": "assets/images/projects/hero-left-behind.png",
-            "alignment": "center"
+            "frontSrc": "assets/images/projects/tripp.jpg"
           },
           {
-            "type": "h2",
-            "text": "Modelado 3D del vehículo 8×8"
+            "text": "Modelado 3D del vehículo 8×8",
+            "type": "h2"
           },
           {
-            "type": "p",
-            "text": "El modelo representa un vehículo 8×8 con una estructura blindada. La composición de sus volúmenes define la silueta y el aspecto robusto del conjunto."
+            "text": "El vehículo se presenta mediante una composición de volúmenes que define su silueta y su aspecto robusto. La vista de geometría permite observar la estructura del modelo junto al render final.",
+            "type": "p"
           },
           {
-            "type": "h2",
-            "text": "Detalles y presentación del modelo"
+            "text": "La denominación 8×8 identifica el proyecto y organiza esta ficha dentro de la selección de modelado 3D. Las vistas disponibles ayudan a recorrer el vehículo desde el conjunto hasta sus partes más reconocibles.",
+            "type": "p"
           },
           {
-            "type": "p",
-            "text": "La presentación destaca las ruedas, el blindaje y los elementos visibles de la superficie. La comparación permite observar el resultado final junto con la vista de la geometría."
+            "text": "Detalles y presentación del modelo",
+            "type": "h2"
+          },
+          {
+            "text": "El render final destaca el blindaje, las superficies y los elementos visibles del vehículo. Una vista próxima permite observar mejor los cambios de forma y el tratamiento de los materiales.",
+            "type": "p"
+          },
+          {
+            "text": "La comparación entre render y geometría reúne el resultado y la construcción visual en un mismo bloque. Para ampliar esta presentación, se puede añadir un giro 360° del modelo y capturas desde otros ángulos. También se pueden recorrer las distintas zonas del casco y la torreta para apreciar cómo se relacionan los volúmenes principales con los detalles secundarios. Un conjunto de vistas adicionales permitiría completar la lectura del modelo.",
+            "type": "p"
           }
         ],
         "layout": {
-          "columns": "1fr 1fr",
-          "mode": "flow",
           "gap": "24px",
-          "rows": "auto"
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "mode": "flow"
         }
       },
       "metaTitle": "Modelado 3D de Tanque 8×8 | Guillermo Manso",
@@ -70,7 +78,7 @@
       "key": "darkfiles",
       "name": "Lorena",
       "category": "Personaje 3D",
-      "desc": "Personaje femenino modelado en 3D, con atención a su diseño visual y presentación.",
+      "desc": "Personaje femenino 3D presentado mediante su render y la geometría del modelo.",
       "caption": "Personaje 3D",
       "image": "assets/images/projects/darkfiles.jpg",
       "tags": [
@@ -80,7 +88,7 @@
       ],
       "link": "",
       "seoTitle": "Personaje femenino 3D",
-      "longDescription": "Lorena es un personaje femenino modelado en 3D. Esta página presenta el resultado visual del personaje y una vista de su geometría para mostrar su construcción.",
+      "longDescription": "Lorena es un personaje femenino modelado en 3D. La página presenta su diseño visual mediante el render final y una vista de la geometría del modelo.",
       "robotText": "",
       "carouselImages": [
         "assets/images/projects/darkfiles.jpg",
@@ -90,43 +98,51 @@
       "pageContent": {
         "blocks": [
           {
-            "type": "h1",
-            "text": "Lorena: personaje femenino 3D"
+            "text": "Lorena: personaje femenino 3D",
+            "type": "h1"
           },
           {
-            "type": "p",
-            "text": "Lorena es un personaje femenino modelado en 3D. La página reúne una vista del resultado y una comparación con la geometría del modelo."
+            "text": "Lorena es un personaje femenino modelado en 3D. Esta página presenta el render del personaje y una vista de su geometría para mostrar tanto su apariencia como la construcción del modelo. El render se acompaña con la vista de geometría, de modo que la ficha no se limita al resultado final y también deja ver la forma general de la malla.",
+            "type": "p"
           },
           {
-            "frontSrc": "assets/images/projects/darkfiles.png",
-            "alt": "Personaje 3D Lorena y vista de la geometría del modelo",
-            "position": 56.84138089230416,
+            "alt": "Render del personaje Lorena comparado con la vista de geometría",
+            "position": 50,
             "type": "image-compare",
+            "alignment": "center",
             "backSrc": "assets/images/projects/hero-center-behind.png",
-            "alignment": "center"
+            "frontSrc": "assets/images/projects/darkfiles.jpg"
           },
           {
-            "type": "h2",
-            "text": "Diseño del personaje femenino"
+            "text": "Diseño del personaje femenino",
+            "type": "h2"
           },
           {
-            "type": "p",
-            "text": "El diseño de Lorena se presenta mediante su silueta, rostro, cabello y vestuario. La imagen principal permite observar la apariencia final del personaje."
+            "text": "El diseño de Lorena se aprecia en la silueta, el rostro, el cabello y el vestuario. La vista final permite recorrer estos rasgos y entender cómo se combinan para construir la identidad visual del personaje.",
+            "type": "p"
           },
           {
-            "type": "h2",
-            "text": "Modelado y presentación 3D"
+            "text": "Los primeros planos ayudan a observar detalles de la cara y de las superficies, mientras que una vista más amplia permite valorar las proporciones del conjunto. La imagen disponible muestra el personaje en una pose expresiva.",
+            "type": "p"
           },
           {
-            "type": "p",
-            "text": "La vista de geometría complementa la presentación del modelo y permite apreciar su construcción tridimensional junto al resultado final."
+            "text": "Modelado y presentación 3D",
+            "type": "h2"
+          },
+          {
+            "text": "La comparación entre el render y la geometría ofrece dos formas complementarias de leer el modelo: el resultado visual final y la estructura que lo compone.",
+            "type": "p"
+          },
+          {
+            "text": "La ficha se centra en presentar el personaje y su diseño de forma clara. Un giro del modelo o vistas frontal, lateral y trasera podrían ampliar la galería cuando estén disponibles. La comparación ayuda a observar la silueta del rostro y el cabello en el render y a relacionarlos con la estructura del modelo. Si se incorporan más capturas, pueden completar esta presentación con vistas de cuerpo entero y ángulos laterales.",
+            "type": "p"
           }
         ],
         "layout": {
-          "columns": "1fr 1fr",
-          "mode": "flow",
           "gap": "24px",
-          "rows": "auto"
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "mode": "flow"
         }
       },
       "metaTitle": "Lorena, Personaje femenino 3D | Guillermo Manso",
@@ -136,9 +152,9 @@
       "key": "piedra prodedural",
       "name": "Textura de piedra procedural",
       "seoTitle": "Textura procedural de piedra realista",
-      "longDescription": "Textura procedural de piedra creada para videojuegos. La presentación muestra el material aplicado sobre una superficie 3D y permite observar sus detalles y variantes.",
+      "longDescription": "Textura procedural de piedra para videojuegos, con variaciones de relieve, formas y acabado. Se muestra aplicada sobre un objeto 3D para apreciar sus detalles y lectura en volumen.",
       "category": "Texturizado procedural",
-      "desc": "Textura procedural de piedra realista para videojuegos, con variantes de acabado.",
+      "desc": "Textura procedural de piedra realista para videojuegos, aplicada sobre una superficie 3D.",
       "caption": "",
       "image": "assets/images/projects/hero-right.jpg",
       "heroRevealImage": "",
@@ -157,51 +173,63 @@
       "pageContent": {
         "blocks": [
           {
-            "type": "h1",
-            "text": "Textura de piedra procedural para videojuegos"
+            "text": "Textura de piedra procedural para videojuegos",
+            "type": "h1"
           },
           {
-            "type": "p",
-            "text": "Textura procedural de piedra creada para videojuegos, con detalles realistas y variantes de acabado para su aplicación en superficies 3D."
+            "text": "Textura procedural de piedra creada para videojuegos. El material presenta una superficie rocosa con variación de formas, relieve y acabado, aplicada sobre un objeto 3D para apreciar su lectura en volumen.",
+            "type": "p"
           },
           {
-            "frontSrc": "assets/images/projects/hero-right.jpg",
-            "alt": "Textura procedural de piedra aplicada sobre una superficie 3D",
+            "alt": "Textura procedural de piedra aplicada sobre un objeto 3D",
             "position": 50,
             "type": "image-compare",
+            "alignment": "center",
             "backSrc": "assets/images/projects/hero-right-behind.jpg",
-            "alignment": "center"
+            "frontSrc": "assets/images/projects/hero-right.jpg"
           },
           {
-            "type": "h2",
-            "text": "Textura procedural de piedra realista"
+            "text": "Textura procedural de piedra realista",
+            "type": "h2"
           },
           {
-            "type": "p",
-            "text": "El material reproduce una superficie de piedra con variación en el relieve, el tamaño de las piezas y la respuesta visual de la superficie."
+            "text": "La textura construye una superficie de piedra con piezas de distintos tamaños y cambios visibles en el relieve. El render cercano permite observar cómo la iluminación marca las aristas y las zonas más profundas.",
+            "type": "p"
           },
           {
-            "type": "h2",
-            "text": "Variantes del material"
+            "text": "El objetivo de la presentación es mostrar el material en una escala donde sus detalles sean legibles. La aplicación sobre una forma redondeada ayuda a apreciar cómo se distribuye la textura alrededor de un volumen.",
+            "type": "p"
           },
           {
-            "type": "p",
-            "text": "La comparación muestra las imágenes disponibles del material y sus variaciones visuales. Se pueden añadir aquí otras variantes de acabado si forman parte del proyecto."
+            "text": "Variantes del material",
+            "type": "h2"
           },
           {
-            "type": "h2",
-            "text": "Aplicación de la textura en superficies 3D"
+            "text": "El proyecto contempla variantes de acabado para utilizar el material en distintos contextos visuales. La comparación permite revisar los recursos disponibles y distinguir los cambios que aporta cada versión.",
+            "type": "p"
           },
           {
-            "type": "p",
-            "text": "La textura se presenta aplicada sobre una superficie tridimensional para mostrar cómo se leen sus detalles en un volumen y en una escena de videojuego."
+            "text": "Cuando se añadan más variantes, conviene presentarlas juntas con el mismo encuadre e iluminación. Así se podrá comparar el relieve y la apariencia del material sin que cambie la escala de referencia.",
+            "type": "p"
+          },
+          {
+            "text": "Aplicación de la textura en superficies 3D",
+            "type": "h2"
+          },
+          {
+            "text": "La textura se muestra aplicada sobre una superficie 3D para enseñar cómo se perciben sus detalles en un objeto y no solo como una imagen plana. Esta vista resulta útil para valorar el material en una escena de videojuego.",
+            "type": "p"
+          },
+          {
+            "text": "Un vídeo corto del objeto girando permitiría completar la galería y enseñar el material desde distintos ángulos. También se pueden añadir muestras adicionales si forman parte del proyecto.",
+            "type": "p"
           }
         ],
         "layout": {
-          "columns": "1fr 1fr",
-          "mode": "flow",
           "gap": "24px",
-          "rows": "auto"
+          "columns": "1fr 1fr",
+          "rows": "auto",
+          "mode": "flow"
         }
       },
       "metaTitle": "Textura procedural realista de piedra | Guillermo Manso",
