@@ -252,12 +252,14 @@ async function renderProjectPage(url,key,containerId){
   try{
     const response=await fetch(url); if(!response.ok)throw Error('No se pudieron cargar los proyectos.');
     const data=await response.json(),items=data[key]; if(!Array.isArray(items))throw Error('El archivo de proyectos no tiene el formato esperado.');
-    items.forEach(item=>{
+    items.forEach((item,index)=>{
       const safeKey=String(item.key||'project').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
       const card=document.createElement('article');card.className='portfolio-project portfolio-project--'+safeKey;
       const container=key==='dev'?document.createElement('section'):null;
       if(container){
         container.className='dev-project-container dev-project-container--'+safeKey;
+        container.style.setProperty('--deck-offset',`${index * 18}px`);
+        container.style.setProperty('--deck-layer',String(index+1));
         container.style.setProperty('--container-width',`${Math.max(320,Math.min(2400,Number(item.containerWidth)||1200))}px`);
         container.style.setProperty('--container-height',`${Math.max(240,Math.min(2400,Number(item.containerHeight)||500))}px`);
         const background=String(item.containerImage||'').replace(/["\\]/g,'');
