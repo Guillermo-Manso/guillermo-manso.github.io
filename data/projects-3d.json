@@ -2,7 +2,7 @@
   "3d": [
     {
       "key": "tripp",
-      "name": "Lorena",
+      "name": "Tanque 8×8",
       "category": "Modelado para videojuegos",
       "desc": "Shooter en tercera persona con ocho niveles y distintos entornos. El proyecto incluye props modelados en Maya, además de diseño de niveles, enemigos y mecánicas de combate.",
       "caption": "Videojuego · 3D",
@@ -20,7 +20,7 @@
         "assets/images/projects/tripp.jpg",
         "assets/images/projects/hero-left-behind.png"
       ],
-      "detailPage": "/3d/personaje-3d",
+      "detailPage": "/3d/tanque-8x8",
       "pageContent": {
         "blocks": [
           {
@@ -57,12 +57,12 @@
           "gap": "24px"
         }
       },
-      "metaTitle": "Lorena, Personaje femenino 3D | Guillermo Manso",
-      "metaDescription": "Presentación de un personaje femenino modelado en 3D, con imágenes del resultado y detalles de su diseño visual."
+      "metaTitle": "Modelado 3D de Tanque 8×8 | Guillermo Manso",
+      "metaDescription": "Proyecto de modelado y texturizado 3D de un tanque 8×8. Observa el diseño general, sus detalles y el acabado del modelo."
     },
     {
       "key": "darkfiles",
-      "name": "Tanque 8×8",
+      "name": "Lorena",
       "category": "Modelado y texturizado",
       "desc": "Experiencia de exploración 3D con enemigos, inventario e interacción con el entorno. Incluye una IA enemiga con estados de patrulla, persecución y ataque, y guardado persistente.",
       "caption": "Experiencia 3D",
@@ -80,7 +80,7 @@
         "assets/images/projects/darkfiles.jpg",
         "assets/images/projects/hero-center-behind.png"
       ],
-      "detailPage": "/3d/tanque-8x8",
+      "detailPage": "/3d/personaje-3d",
       "pageContent": {
         "blocks": [
           {
@@ -114,8 +114,8 @@
           "gap": "24px"
         }
       },
-      "metaTitle": "Modelado 3D de Tanque 8×8 | Guillermo Manso",
-      "metaDescription": "Proyecto de modelado y texturizado 3D de un tanque 8×8. Observa el diseño general, sus detalles y el acabado del modelo."
+      "metaTitle": "Lorena, Personaje femenino 3D | Guillermo Manso",
+      "metaDescription": "Presentación de un personaje femenino modelado en 3D, con imágenes del resultado y detalles de su diseño visual."
     },
     {
       "key": "piedra prodedural",
