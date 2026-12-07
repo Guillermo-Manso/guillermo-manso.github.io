@@ -249,13 +249,13 @@ async function initProjectDetail(){const host=document.getElementById('project-d
 async function initThreeProjectDetail(){document.body.dataset.projectSection='3d';return initProjectDetail()}
 function getPortfolioGroups(key){
   if(key==='dev')return [
-    {id:'dev-group-multiplayer',title:'Juegos multijugador',intro:'<strong>Bugged!</strong> reúne lobbies, matchmaking y combate sincronizado en una experiencia online desarrollada con Unity Services y Netcode for GameObjects.',keys:['bugged']},
-    {id:'dev-group-adventure-horror',title:'Videojuegos de aventuras y de miedo',intro:'<strong>Tripp</strong> desarrolla una aventura de acción en ocho niveles, mientras <strong>Dark Files</strong> combina exploración 3D con IA enemiga, inventario e interacción con el entorno.',keys:['tripp','darkfiles']},
-    {id:'dev-group-mobile',title:'Desarrollo de aplicaciones móviles',intro:'La realidad aumentada conecta la pantalla con el entorno físico: los <strong>marcadores</strong> activan objetos 3D y la partida avanza mediante pistas y niveles.',keys:['tesoro']}
+    {id:'dev-group-multiplayer',title:'Juegos multijugador',intro:'Proyectos centrados en experiencias online, donde la conexión entre jugadores, la sincronización de partidas y las mecánicas cooperativas o competitivas definen la experiencia.',keys:['bugged']},
+    {id:'dev-group-adventure-horror',title:'Videojuegos de aventuras y de miedo',intro:'Proyectos que combinan exploración, narrativa y acción en mundos interactivos. Cada propuesta desarrolla sus propios retos, escenarios y sistemas de juego, desde la aventura hasta el suspense.',keys:['tripp','darkfiles']},
+    {id:'dev-group-mobile',title:'Desarrollo de aplicaciones móviles',intro:'Experiencias para dispositivos móviles que exploran nuevas formas de interacción, combinando interfaces, recursos digitales y funciones adaptadas al uso en movimiento.',keys:['tesoro']}
   ];
   if(key==='3d')return [
-    {id:'three-projects-heading',title:'Modelado 3D',intro:'Esta selección presenta el <strong>Tanque 8×8</strong> y a <strong>Lorena</strong>, un personaje femenino 3D. También puedes ver el trabajo de <a href="/desarrollo/tripp">escenarios y props de Tripp</a> y el <a href="/desarrollo/darkfiles">entorno 3D de Dark Files</a>.',keys:['tripp','darkfiles']},
-    {id:'three-group-texturing',title:'Texturizado procedural',intro:'Una textura procedural de piedra para videojuegos, mostrada aplicada sobre una superficie 3D para apreciar sus formas, relieve y acabado.',keys:['piedra prodedural']}
+    {id:'three-projects-heading',title:'Modelado 3D',intro:'Proyectos de creación tridimensional que abarcan modelado de personajes, vehículos y elementos de entorno. Cada pieza explora formas, proporciones y detalles pensados para construir mundos visuales coherentes.',keys:['tripp','darkfiles']},
+    {id:'three-group-texturing',title:'Texturizado procedural',intro:'Materiales creados mediante procedimientos y parámetros ajustables para generar variaciones de superficie, relieve y acabado, manteniendo un resultado consistente y reutilizable en distintos entornos 3D.',keys:['piedra prodedural']}
   ];
   return [];
 }
