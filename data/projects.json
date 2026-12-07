@@ -15,7 +15,9 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
-      "detailPage": "/desarrollo/bugged"
+      "detailPage": "/desarrollo/bugged",
+      "metaTitle": "Bugged!, Juego multijugador en Unity | Guillermo Manso",
+      "metaDescription": "Descubre Bugged!, un proyecto multijugador desarrollado con Unity Services y Netcode for GameObjects, con lobbies, matchmaking y combate."
     },
     {
       "key": "tripp",
@@ -59,7 +61,9 @@
           "rows": "auto",
           "gap": "24px"
         }
-      }
+      },
+      "metaTitle": "Tripp, Videojuego de aventuras en Unity | Guillermo Manso",
+      "metaDescription": "Tripp es un shooter de aventuras con niveles, combate, enemigos y escenarios 3D. Incluye progresión, recompensas y guardado entre sesiones."
     },
     {
       "key": "darkfiles",
@@ -103,7 +107,9 @@
           "rows": "auto",
           "gap": "24px"
         }
-      }
+      },
+      "metaTitle": "Dark Files, Videojuego de miedo 3D | Guillermo Manso",
+      "metaDescription": "Dark Files es un videojuego de miedo con exploración 3D, IA enemiga, inventario, interacción con el entorno y guardado persistente."
     },
     {
       "key": "tesoro",
@@ -147,7 +153,9 @@
           "rows": "auto",
           "gap": "24px"
         }
-      }
+      },
+      "metaTitle": "Aplicación de realidad aumentada | Guillermo Manso",
+      "metaDescription": "Aplicación Android desarrollada con Unity y Vuforia. Escanea marcadores físicos para descubrir objetos 3D y avanzar mediante pistas y niveles."
     }
   ]
 }
