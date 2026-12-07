@@ -1132,7 +1132,14 @@ body.page-home .hero-scroll-cue svg:last-child{width:84%}
 
 body.page-three .three-collage__back[hidden]{display:none!important}
 
-/* Desarrollo: apilado progresivo de proyectos al hacer scroll. */
+/* Desarrollo: apilado progresivo con escala y bordes visibles. */
+body.page-development #projects-grid > .dev-project-container {
+  transform: scale(var(--deck-scale, 1));
+  transform-origin: top center;
+  transition: transform .42s cubic-bezier(.2,.72,.24,1), box-shadow .42s ease, border-color .42s ease;
+  border: 1px solid rgba(9, 31, 54, .24);
+  box-shadow: 0 12px 28px rgba(9, 31, 54, .14), inset 0 0 0 1px rgba(255, 255, 255, .7);
+}
 @media (min-width: 701px) {
   body.page-development #projects-grid > .dev-project-container {
     position: sticky;
@@ -1146,4 +1153,7 @@ body.page-three .three-collage__back[hidden]{display:none!important}
     top: calc(74px + var(--deck-offset, 0px));
     z-index: var(--deck-layer, 1);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-development #projects-grid > .dev-project-container { transition: none; }
 }
