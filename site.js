@@ -204,7 +204,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 
 
 function initDevelopment(){ renderProjectPage('/data/projects.json','dev','projects-grid'); }
-function initThree(){ renderProjectPage('/data/projects-3d.json','3d','project-grid'); renderThreeHero(); const explore=document.querySelector('.three-hero__button'),heading=document.getElementById('three-projects-heading'); explore?.addEventListener('click',event=>{if(!heading)return;event.preventDefault();heading.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}) }
+async function initThree(){ await renderProjectPage('/data/projects-3d.json','3d','project-grid'); renderThreeHero(); const explore=document.querySelector('.three-hero__button'),heading=document.getElementById('three-projects-heading'); explore?.addEventListener('click',event=>{if(!heading)return;event.preventDefault();heading.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}) }
 async function renderThreeHero(){
   const collage=document.getElementById('three-collage');if(!collage)return;
   try{
@@ -247,12 +247,26 @@ function renderProjectPageBlocks(host,item,section){const blocks=Array.isArray(i
 function fitProjectPageMedia(root){const figures=[...root.querySelectorAll('.project-detail-image')];for(const figure of figures){const comparison=figure.classList.contains('page-image-compare');const image=comparison?figure.querySelector('.compare-image-ratio'):figure.querySelector('img');if(!image)continue;const fit=()=>{if(!image.naturalWidth||!image.naturalHeight)return;const ratio=image.naturalWidth/image.naturalHeight;const availableHeight=700;const maxWidth=comparison?900:Number.POSITIVE_INFINITY;const requestedWidth=Math.min(availableHeight*ratio,maxWidth);figure.style.maxWidth='100%';figure.style.width=requestedWidth+'px';const actualWidth=figure.getBoundingClientRect().width;if(!actualWidth)return;figure.style.height=(actualWidth/ratio)+'px'};if(image.complete)fit();else image.addEventListener('load',fit,{once:true});if('ResizeObserver'in window){const observer=new ResizeObserver(fit);observer.observe(figure.parentElement)}}}function initProjectImageComparisons(root){root.querySelectorAll('.page-image-compare').forEach(slider=>{if(slider.dataset.ready)return;slider.dataset.ready='true';const handle=slider.querySelector('.compare-image-handle');const update=value=>{const rect=slider.getBoundingClientRect();if(!rect.width)return;const position=Math.max(0,Math.min(100,value));slider.style.setProperty('--compare-position',position+'%');handle.setAttribute('aria-valuenow',String(Math.round(position)))};const move=event=>{const rect=slider.getBoundingClientRect();if(rect.width)update((event.clientX-rect.left)/rect.width*100)};slider.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();slider.setPointerCapture(event.pointerId);move(event)});slider.addEventListener('pointermove',event=>{if(slider.hasPointerCapture(event.pointerId))move(event)});slider.addEventListener('keydown',event=>{if(event.target!==handle)return;const current=Number(handle.getAttribute('aria-valuenow'))||0;if(event.key==='ArrowLeft'||event.key==='ArrowDown'){event.preventDefault();update(current-2)}else if(event.key==='ArrowRight'||event.key==='ArrowUp'){event.preventDefault();update(current+2)}else if(event.key==='Home'){event.preventDefault();update(0)}else if(event.key==='End'){event.preventDefault();update(100)}})})}
 async function initProjectDetail(){const host=document.getElementById('project-detail-content');if(!host)return;const section=document.body.dataset.projectSection==='dev'?'dev':'3d';try{const response=await fetch(section==='dev'?'/data/projects.json':'/data/projects-3d.json');if(!response.ok)throw Error('No se pudieron cargar los proyectos.');const data=await response.json(),items=section==='dev'?data.dev:data['3d'],item=(items||[]).find(project=>project.key===document.body.dataset.projectKey);if(!item)throw Error('Este proyecto ya no está disponible.');document.title=item.metaTitle||(item.name||'Proyecto')+' — Guillermo Manso';const description=item.metaDescription||item.longDescription||item.desc||'Proyecto de Guillermo Manso';const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;renderProjectPageBlocks(host,item,section)}catch(error){host.textContent=error.message;console.error('Error al mostrar la página de proyecto:',error)}}
 async function initThreeProjectDetail(){document.body.dataset.projectSection='3d';return initProjectDetail()}
+function getPortfolioGroups(key){
+  if(key==='dev')return [
+    {id:'dev-group-multiplayer',title:'Juegos multijugador',intro:'<strong>Bugged!</strong> reúne lobbies, matchmaking y combate sincronizado en una experiencia online desarrollada con Unity Services y Netcode for GameObjects.',keys:['bugged']},
+    {id:'dev-group-adventure-horror',title:'Videojuegos de aventuras y de miedo',intro:'<strong>Tripp</strong> desarrolla una aventura de acción en ocho niveles, mientras <strong>Dark Files</strong> combina exploración 3D con IA enemiga, inventario e interacción con el entorno.',keys:['tripp','darkfiles']},
+    {id:'dev-group-mobile',title:'Desarrollo de aplicaciones móviles',intro:'La realidad aumentada conecta la pantalla con el entorno físico: los <strong>marcadores</strong> activan objetos 3D y la partida avanza mediante pistas y niveles.',keys:['tesoro']}
+  ];
+  if(key==='3d')return [
+    {id:'three-projects-heading',title:'Modelado 3D',intro:'Esta selección presenta el <strong>Tanque 8×8</strong> y a <strong>Lorena</strong>, un personaje femenino 3D. También puedes ver el trabajo de <a href="/desarrollo/tripp">escenarios y props de Tripp</a> y el <a href="/desarrollo/darkfiles">entorno 3D de Dark Files</a>.',keys:['tripp','darkfiles']},
+    {id:'three-group-texturing',title:'Texturizado procedural',intro:'Una textura procedural de piedra para videojuegos, mostrada aplicada sobre una superficie 3D para apreciar sus formas, relieve y acabado.',keys:['piedra prodedural']}
+  ];
+  return [];
+}
 async function renderProjectPage(url,key,containerId){
   const grid=document.getElementById(containerId); if(!grid)return;
   try{
     const response=await fetch(url); if(!response.ok)throw Error('No se pudieron cargar los proyectos.');
     const data=await response.json(),items=data[key]; if(!Array.isArray(items))throw Error('El archivo de proyectos no tiene el formato esperado.');
+    const groups=getPortfolioGroups(key),groupByProject=new Map(),groupHosts=new Map();groups.forEach(group=>group.keys.forEach(projectKey=>groupByProject.set(projectKey,group)));if(groups.length)grid.classList.add('project-list--grouped');
     items.forEach((item,index)=>{
+      const group=groupByProject.get(item.key);let itemHost=grid;if(group){let groupHost=groupHosts.get(group.id);if(!groupHost){groupHost=document.createElement('div');groupHost.className='project-category';const heading=document.createElement('h2');heading.id=group.id;heading.className='project-category__heading';heading.textContent=group.title;const intro=document.createElement('p');intro.className='project-category__intro';intro.innerHTML=group.intro;groupHost.append(heading,intro);groupHosts.set(group.id,groupHost);grid.append(groupHost)}itemHost=groupHost}
       const safeKey=String(item.key||'project').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
       const card=document.createElement('article');card.className='portfolio-project portfolio-project--'+safeKey;
       const container=key==='dev'?document.createElement('section'):null;
@@ -281,8 +295,8 @@ async function renderProjectPage(url,key,containerId){
       }else if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';img.loading='lazy';visual.append(img)}else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
       const content=document.createElement('div');content.className='portfolio-project__content';
       const titles=document.createElement('div');titles.className='portfolio-project__titles';
-      const title=document.createElement('h2');title.className='portfolio-project__name';title.textContent=item.name||'Proyecto';
-      const seo=document.createElement('h2');seo.className='portfolio-project__seo';seo.textContent=item.seoTitle||item.category||item.caption||'';
+      const title=document.createElement('h3');title.className='portfolio-project__name';title.textContent=item.name||'Proyecto';
+      const seo=document.createElement('p');seo.className='portfolio-project__seo';seo.textContent=item.seoTitle||item.category||item.caption||'';
       if(item.detailPage){const titleLink=document.createElement('a');titleLink.className='portfolio-project__title-link';titleLink.href=item.detailPage;titleLink.append(title);titles.append(titleLink)}else titles.append(title);if(seo.textContent)titles.append(seo);
       const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
       content.append(titles,desc);
@@ -290,7 +304,7 @@ async function renderProjectPage(url,key,containerId){
       if(key!=='3d'&&item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
       if(key==='dev'&&item.detailPage){const imageLink=document.createElement('a');imageLink.className='portfolio-project__image-link';imageLink.href=item.detailPage;imageLink.setAttribute('aria-label','Abrir proyecto '+(item.name||''));imageLink.append(visual);card.append(imageLink)}else card.append(visual);
       card.append(content);
-      if(container){container.append(card);grid.append(container)}else grid.append(card);
+      if(container){container.append(card);itemHost.append(container)}else itemHost.append(card);
       card.addEventListener('mouseenter',()=>narrateProject(item));
       card.addEventListener('focusin',()=>narrateProject(item));
       card.addEventListener('mouseleave',event=>{if(!event.relatedTarget?.closest?.('.robot-speech'))stopRobotNarration()});
@@ -302,7 +316,7 @@ async function renderProjectPage(url,key,containerId){
 
 function initDevelopmentDeck(grid){
   if(!grid||!document.body.classList.contains('page-development'))return;
-  const cards=Array.from(grid.querySelectorAll(':scope > .dev-project-container'));
+  const cards=Array.from(grid.querySelectorAll('.dev-project-container'));
   if(!cards.length)return;
   let frame=0;
   const update=()=>{
