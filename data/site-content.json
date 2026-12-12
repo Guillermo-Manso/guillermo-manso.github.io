@@ -1,0 +1,39 @@
+{
+  "home": {
+    "devTitle": "Unity y experiencias interactivas",
+    "devDescription": "Videojuegos y experiencias interactivas donde combino programación, diseño de sistemas y atención al detalle para crear mundos que invitan a jugar.",
+    "threeTitle": "Proyectos y modelado 3D",
+    "threeDescription": "Una selección de modelado, materiales y escenas creadas para dar personalidad y profundidad visual a proyectos interactivos."
+  },
+  "categories": {
+    "dev": [
+      {
+        "id": "dev-group-multiplayer",
+        "title": "Juegos multijugador",
+        "description": "Proyectos centrados en experiencias online, donde la conexión entre jugadores, la sincronización de partidas y las mecánicas cooperativas o competitivas definen la experiencia."
+      },
+      {
+        "id": "dev-group-adventure-horror",
+        "title": "Videojuegos de aventuras y de miedo",
+        "description": "Proyectos que combinan exploración, narrativa y acción en mundos interactivos. Cada propuesta desarrolla sus propios retos, escenarios y sistemas de juego, desde la aventura hasta el suspense."
+      },
+      {
+        "id": "dev-group-mobile",
+        "title": "Desarrollo de aplicaciones móviles",
+        "description": "Experiencias para dispositivos móviles que exploran nuevas formas de interacción, combinando interfaces, recursos digitales y funciones adaptadas al uso en movimiento."
+      }
+    ],
+    "3d": [
+      {
+        "id": "three-projects-heading",
+        "title": "Modelado 3D",
+        "description": "Proyectos de creación tridimensional que abarcan modelado de personajes, vehículos y elementos de entorno. Cada pieza explora formas, proporciones y detalles pensados para construir mundos visuales coherentes."
+      },
+      {
+        "id": "three-group-texturing",
+        "title": "Texturizado procedural",
+        "description": "Materiales creados mediante procedimientos y parámetros ajustables para generar variaciones de superficie, relieve y acabado, manteniendo un resultado consistente y reutilizable en distintos entornos 3D."
+      }
+    ]
+  }
+}

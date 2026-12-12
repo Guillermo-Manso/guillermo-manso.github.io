@@ -72,7 +72,9 @@
         }
       },
       "metaTitle": "Modelado 3D de Tanque 8×8 | Guillermo Manso",
-      "metaDescription": "Proyecto de modelado y texturizado 3D de un tanque 8×8. Observa el diseño general, sus detalles y el acabado del modelo."
+      "metaDescription": "Proyecto de modelado y texturizado 3D de un tanque 8×8. Observa el diseño general, sus detalles y el acabado del modelo.",
+      "pageCategoryId": "three-projects-heading",
+      "homeHeading": "Tanque 8×8: modelo 3D de vehículo"
     },
     {
       "key": "darkfiles",
@@ -146,7 +148,9 @@
         }
       },
       "metaTitle": "Lorena, Personaje femenino 3D | Guillermo Manso",
-      "metaDescription": "Presentación de un personaje femenino modelado en 3D, con imágenes del resultado y detalles de su diseño visual."
+      "metaDescription": "Presentación de un personaje femenino modelado en 3D, con imágenes del resultado y detalles de su diseño visual.",
+      "pageCategoryId": "three-projects-heading",
+      "homeHeading": "Lorena: Personaje femenino 3D"
     },
     {
       "key": "piedra prodedural",
@@ -233,7 +237,9 @@
         }
       },
       "metaTitle": "Textura procedural realista de piedra | Guillermo Manso",
-      "metaDescription": "Textura procedural de piedra creada para videojuegos, con variantes de acabado y detalles realistas para distintos usos en escena."
+      "metaDescription": "Textura procedural de piedra creada para videojuegos, con variantes de acabado y detalles realistas para distintos usos en escena.",
+      "pageCategoryId": "three-group-texturing",
+      "homeHeading": "Textura de piedra procedural"
     }
   ],
   "hero": {

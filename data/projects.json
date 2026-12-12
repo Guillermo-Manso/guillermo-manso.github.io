@@ -77,7 +77,9 @@
           "rows": "auto",
           "mode": "flow"
         }
-      }
+      },
+      "pageCategoryId": "dev-group-multiplayer",
+      "homeHeading": "Bugged!: juego multijugador"
     },
     {
       "key": "tripp",
@@ -164,7 +166,9 @@
         }
       },
       "metaTitle": "Tripp, Videojuego de aventuras en Unity | Guillermo Manso",
-      "metaDescription": "Tripp es un shooter de aventuras con niveles, combate, enemigos y escenarios 3D. Incluye progresión, recompensas y guardado entre sesiones."
+      "metaDescription": "Tripp es un shooter de aventuras con niveles, combate, enemigos y escenarios 3D. Incluye progresión, recompensas y guardado entre sesiones.",
+      "pageCategoryId": "dev-group-adventure-horror",
+      "homeHeading": "Tripp: videojuego de aventuras"
     },
     {
       "key": "darkfiles",
@@ -247,7 +251,9 @@
         }
       },
       "metaTitle": "Dark Files, Videojuego de miedo 3D | Guillermo Manso",
-      "metaDescription": "Dark Files es un videojuego de miedo con exploración 3D, IA enemiga, inventario, interacción con el entorno y guardado persistente."
+      "metaDescription": "Dark Files es un videojuego de miedo con exploración 3D, IA enemiga, inventario, interacción con el entorno y guardado persistente.",
+      "pageCategoryId": "dev-group-adventure-horror",
+      "homeHeading": "Dark Files: videojuego de miedo"
     },
     {
       "key": "tesoro",
@@ -331,7 +337,9 @@
         }
       },
       "metaTitle": "Aplicación de realidad aumentada | Guillermo Manso",
-      "metaDescription": "Aplicación Android desarrollada con Unity y Vuforia. Escanea marcadores físicos para descubrir objetos 3D y avanzar mediante pistas y niveles."
+      "metaDescription": "Aplicación Android desarrollada con Unity y Vuforia. Escanea marcadores físicos para descubrir objetos 3D y avanzar mediante pistas y niveles.",
+      "pageCategoryId": "dev-group-mobile",
+      "homeHeading": "Aplicación de realidad aumentada"
     }
   ]
 }
