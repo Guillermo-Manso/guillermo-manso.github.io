@@ -778,13 +778,12 @@ body.page-three .eyebrow,body.page-three .intro,body.page-three .sample-note{dis
 .portfolio-project__image.is-empty{display:grid;place-items:center;color:#2182BF;font-size:3rem}
 .portfolio-project__content{min-width:0;padding-top:4px}
 .portfolio-project__titles{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:18px}
-.portfolio-project__name{margin:0}
-.portfolio-project__seo{margin:0;color:#005186;font:600 clamp(.95rem,1.5vw,1.2rem)/1.4 Inter,sans-serif;text-align:right}
+.portfolio-project__name{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;width:100%;margin:0}.portfolio-project__name-primary{color:var(--navy)}.portfolio-project__name-primary::after{content:':'}.portfolio-project__name-detail{margin-left:auto;color:var(--deep);text-align:right}.portfolio-project__title-link{display:block;flex:1 1 100%;min-width:0}
 .portfolio-project__description{margin:0;color:#34485a;font-size:1rem;line-height:1.85;white-space:pre-line}
 .portfolio-project__meta{margin:18px 0 0;color:#527084;font-size:.85rem;line-height:1.7}
 .portfolio-project__link{display:inline-block;margin-top:16px;color:#005186;font-weight:600;text-decoration:none}
 .portfolio-project__link:hover{text-decoration:underline}
-@media(max-width:700px){body.page-development .project-page,body.page-three .project-page{width:min(100% - 32px,1120px);padding-top:96px}.portfolio-project{grid-template-columns:1fr;gap:18px;padding-bottom:24px}.portfolio-project__image{aspect-ratio:1.45/1}.portfolio-project__titles{flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:12px}.portfolio-project__seo{text-align:left}}
+@media(max-width:700px){body.page-development .project-page,body.page-three .project-page{width:min(100% - 32px,1120px);padding-top:96px}.portfolio-project{grid-template-columns:1fr;gap:18px;padding-bottom:24px}.portfolio-project__image{aspect-ratio:1.45/1}.portfolio-project__titles{flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:12px}}
 /* Decorative robot mascot shared by Development and 3D */
 body.page-development #robot-container,body.page-three #robot-container{position:fixed;right:24px;bottom:20px;z-index:50;display:flex;align-items:flex-end;pointer-events:none}
 body.page-development #robot-container .robot-svg,body.page-three #robot-container .robot-svg{display:block;width:82px;height:auto;filter:drop-shadow(0 6px 16px rgba(33,130,191,.3));animation:page-development-robotFloat 3.2s ease-in-out infinite}
