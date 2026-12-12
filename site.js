@@ -304,7 +304,7 @@ async function renderProjectPage(url,key,containerId){
       const rawHeading=String(item.listingHeading||'').trim();let detailText=rawHeading;
       const namedHeading=rawHeading.match(/^(.+?):\s*(.+)$/);if(namedHeading&&namedHeading[1].trim().toLocaleLowerCase()===String(item.name||'').trim().toLocaleLowerCase())detailText=namedHeading[2].trim();
       const detail=document.createElement('span');detail.className='portfolio-project__name-detail';detail.textContent=detailText||item.seoTitle||item.category||item.caption||'';
-      title.setAttribute('aria-label',(item.name||'Proyecto')+': '+detail.textContent);title.append(primary,detail);
+      title.setAttribute('aria-label',(item.name||'Proyecto')+' '+detail.textContent);title.append(primary,document.createTextNode(' '),detail);
       if(item.detailPage){const titleLink=document.createElement('a');titleLink.className='portfolio-project__title-link';titleLink.href=item.detailPage;titleLink.append(title);titles.append(titleLink)}else titles.append(title);
       const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
       content.append(titles,desc);
