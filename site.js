@@ -299,7 +299,7 @@ async function renderProjectPage(url,key,containerId){
       }else if(item.image){const img=document.createElement('img');img.src='/'+String(item.image).replace(/^\/+/, '');img.alt=item.name||'Imagen del proyecto';img.loading='lazy';visual.append(img)}else{visual.classList.add('is-empty');visual.textContent=item.emoji||'✦'}
       const content=document.createElement('div');content.className='portfolio-project__content';
       const titles=document.createElement('div');titles.className='portfolio-project__titles';
-      const title=document.createElement('h3');title.className='portfolio-project__name';title.textContent=item.name||'Proyecto';
+      const title=document.createElement('h3');title.className='portfolio-project__name';title.textContent=item.listingHeading||item.name||'Proyecto';
       const seo=document.createElement('p');seo.className='portfolio-project__seo';seo.textContent=item.seoTitle||item.category||item.caption||'';
       if(item.detailPage){const titleLink=document.createElement('a');titleLink.className='portfolio-project__title-link';titleLink.href=item.detailPage;titleLink.append(title);titles.append(titleLink)}else titles.append(title);if(seo.textContent)titles.append(seo);
       const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
