@@ -430,21 +430,44 @@ function initProjectPlanet(items,makeCard){
   next.onclick=()=>choose((active+1)%items.length);
   pause.onclick=()=>{paused=!paused;controls();wake()};
   ctx.translate(550,550);ctx.scale(548,548);
+  let tilt=0;
+  const surface=ctx.createRadialGradient(-.36,-.44,.04,-.12,-.16,1.22);
+  surface.addColorStop(0,'#135d8b');
+  surface.addColorStop(.52,'#0b395e');
+  surface.addColorStop(1,'#06172c');
+  const dust=Array.from({length:460},(_,i)=>({
+    lon:i*137.508,lat:Math.asin(2*(i+.5)/460-1)/rad,
+    radius:.35+.63*Math.random(),size:.0016+.004*Math.random()
+  }));
+  function project(lon,lat){
+    const y=Math.sin(lat*rad),r=Math.cos(lat*rad),z=r*Math.cos(lon*rad);
+    const a=Math.sin(tilt*rad),b=Math.cos(tilt*rad);
+    return [r*Math.sin(lon*rad),y*b+z*a,z*b-y*a];
+  }
   function globe(){
     ctx.clearRect(-1.01,-1.01,2.02,2.02);
     ctx.beginPath();ctx.arc(0,0,1,0,2*pi);
-    ctx.fillStyle='#091F36';ctx.fill();
-    ctx.strokeStyle='#2182bfaa';ctx.lineWidth=.003;
+    ctx.fillStyle=surface;ctx.fill();
+    ctx.fillStyle='#a1dcff';
+    for(const d of dust){
+      const [x,y,z]=project(angle+d.lon,d.lat);
+      ctx.globalAlpha=.12+.48*(z+1)/2;
+      ctx.beginPath();ctx.arc(x*d.radius,y*d.radius,d.size*(1+.35*z),0,2*pi);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='#3897cf88';ctx.lineWidth=.003;
     ctx.beginPath();
-    for(let i=-9;i<=9;i++){
-      const y=Math.sin(i*pi/20),w=Math.cos(i*pi/20);
-      ctx.moveTo(-w,y);ctx.lineTo(w,y);
+    function line(lon,lat,dx,dy,count){
+      let drawing=false;
+      for(let k=0;k<=count;k++){
+        const [x,y,z]=project(lon+k*dx,lat+k*dy);
+        if(z<0){drawing=false;continue}
+        if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+        drawing=true;
+      }
     }
-    for(let i=0;i<20;i++){
-      const x=Math.sin(((angle%9+9)%9+i*9-90)*rad);
-      ctx.moveTo(0,-1);
-      for(let k=1;k<=64;k++)ctx.lineTo(x*Math.sin(k*pi/64),-Math.cos(k*pi/64));
-    }
+    for(let i=-9;i<=9;i++)line(-180,i*9,1,0,360);
+    for(let i=0;i<40;i++)line(angle+i*9,-90,0,1,180);
     ctx.stroke();
   }
   function draw(){
@@ -453,13 +476,13 @@ function initProjectPlanet(items,makeCard){
     const size=stage.clientWidth;
     pins.forEach((b,i)=>{
       const lon=wrap(angle-i*step),lat=[0,-32,29,-12][i%4];
-      const depth=Math.cos(lon*rad);
-      b.hidden=depth<=0;
+      const [px,py,depth]=project(lon,lat);
+      b.hidden=depth<=0||Math.abs(lon)>=90;
       if(b.hidden)return;
-      const x=size/2*(1+Math.sin(lon*rad)*Math.cos(lat*rad)),y=size/2*(1+Math.sin(lat*rad));
+      const x=size/2*(1+px),y=size/2*(1+py);
       const scale=(.68+.32*depth)*(i===active?1.09:1);
-      b.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) perspective('+size+'px) rotateY('+lon+'deg) rotateX('+(-lat)+'deg) scale('+scale+')';
-      b.style.opacity=Math.min(1,depth*5);
+      b.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) perspective('+size+'px) rotateX('+(-tilt)+'deg) rotateY('+lon+'deg) rotateX('+(-lat)+'deg) scale('+scale+')';
+      b.style.opacity=Math.min(1,depth*5,(90-Math.abs(lon))/10);
       b.style.zIndex=Math.round(depth*100);
       if(i===active)anchor=b;
     });
@@ -494,21 +517,22 @@ function initProjectPlanet(items,makeCard){
   }
   stage.onpointerdown=e=>{
     if(e.button!==0||drag)return;
-    drag={id:e.pointerId,x:e.clientX,angle,moved:false};goal=null;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,tilt,angle,moved:false};goal=null;
   };
   window.addEventListener("pointermove",e=>{
     if(drag?.id!==e.pointerId)return;
-    const dx=e.clientX-drag.x;
-    if(!drag.moved&&Math.abs(dx)<5)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<5)return;
     drag.moved=true;stage.setPointerCapture(e.pointerId);
     angle=drag.angle+dx*150/stage.clientWidth;
+    tilt=Math.max(-48,Math.min(48,drag.tilt+dy*150/stage.clientWidth));
     draw();
   });
   function release(e){
     if(drag?.id!==e.pointerId)return;
     const moved=drag.moved;drag=null;
     if(moved){
-      const i=Math.round((angle-20)/step);
+      const i=Math.round(angle/step);
       select((i%items.length+items.length)%items.length);draw();
     }
     wake();
