@@ -136,6 +136,7 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
   /* Two plain <img> centered, each clipped to its half via clip-path.
      No wrappers, no overflow:hidden boxes — same system as the header logo. */
   body.page-home .intro-img{
+    background:center/contain no-repeat url("/assets/images/logo-white.png");
     position: absolute;
     top: 50%; left: 50%;
     width: 380px; height: 380px;
@@ -196,6 +197,7 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     50%      { filter: drop-shadow(0 0 34px rgba(33,130,191,.95)); }
   }
   body.page-home .header-name{
+    line-height:normal;
     font-family: 'Poppins', sans-serif; font-weight: 800;
     font-size: clamp(1.5rem, 3.8vw, 2.8rem);
     letter-spacing: -.03em; color: var(--offwhite); text-align: center;
@@ -222,6 +224,7 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     perspective: 1400px;
   }
   body.page-home .trap-btn{
+    display:block;text-decoration:none;
     position: relative; outline: none; background: none; border: none;
     opacity: 0;
     transform: translateY(50px) rotateX(16deg);

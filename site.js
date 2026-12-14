@@ -221,7 +221,7 @@ function closeModal(){
 }
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target===m) closeModal(); }));
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
-  document.querySelectorAll('.trap-btn[data-href]').forEach(button=>button.addEventListener('click',()=>{window.location.href=button.dataset.href}));
+
 }
 
 
@@ -424,7 +424,7 @@ function initProjectPlanet(items,makeCard){
     b.setAttribute('aria-label','Mostrar '+p.name);
     b.title=p.name;
     const image=new Image();
-    image.alt='';image.draggable=false;
+    image.alt=p.name||'Proyecto de desarrollo';image.draggable=false;
     image.onerror=()=>b.textContent=p.name;
     if(p.image){image.src='/'+p.image.replace(/^\/+/, '');b.append(image)}
     else b.textContent=p.name;
