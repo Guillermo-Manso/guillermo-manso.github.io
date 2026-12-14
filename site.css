@@ -115,6 +115,20 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     display: flex; align-items: center; justify-content: center;
     pointer-events: none;
     background: transparent;
+    overflow: hidden;
+  }
+  .intro-curtain {
+    position:absolute; top:50%; width:62%; height:100%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse at var(--light-x) 36%, #125982, #0b385b 46%, var(--navy) 85%);
+    --fade:linear-gradient(var(--direction),black 81%,rgba(0,0,0,.92) 85%,rgba(0,0,0,.5) 91%,transparent 100%);
+    -webkit-mask-image:var(--fade);
+    mask-image:var(--fade);
+  }
+  .intro-curtain--left{left:31%;--light-x:84%;--direction:to right}
+  .intro-curtain--right{left:69%;--light-x:16%;--direction:to left}
+  .intro-logo{
+    position:absolute; inset:0;
     filter: drop-shadow(0 0 44px rgba(33,130,191,.95));
   }
 
@@ -140,8 +154,8 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
   }
 
   /* Animate: each img flies to its side — transform includes the centring offset */
-  body.page-home .intro-img--left.split{ animation: page-home-splitL .72s cubic-bezier(.6,0,.35,1) forwards; }
-  body.page-home .intro-img--right.split{ animation: page-home-splitR .72s cubic-bezier(.6,0,.35,1) forwards; }
+  .intro-curtain--left.split, body.page-home .intro-img--left.split{ animation: page-home-splitL .72s cubic-bezier(.6,0,.35,1) forwards; }
+  .intro-curtain--right.split, body.page-home .intro-img--right.split{ animation: page-home-splitR .72s cubic-bezier(.6,0,.35,1) forwards; }
   @keyframes page-home-splitL {
     from { transform: translate(-50%, -50%); }
     to   { transform: translate(calc(-50% - 140vw), -50%); }

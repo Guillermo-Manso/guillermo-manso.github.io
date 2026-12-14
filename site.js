@@ -167,8 +167,29 @@ window.addEventListener('load', () => {
   const halfL = document.getElementById('halfLeft');
   const halfR = document.getElementById('halfRight');
 
+  const curtains=intro.querySelectorAll('.intro-curtain');
+  // Paint once per side. The compositor moves the particles with their curtain.
+  for(const canvas of curtains){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const density=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(w*density);
+    canvas.height=Math.round(h*density);
+    const ctx=canvas.getContext('2d');
+    ctx.scale(density,density);
+    ctx.fillStyle='#a1dcff';
+    const count=Math.min(1200,Math.max(110,w*h/2200));
+    for(let i=0;i<count;i++){
+      const depth=Math.random();
+      ctx.globalAlpha=.16+.55*depth;
+      ctx.beginPath();
+      ctx.arc(Math.random()*w,Math.random()*h,.45+1.25*depth,0,2*Math.PI);
+      ctx.fill();
+    }
+  }
+
   // Phase 1: hold 650ms, then split
   setTimeout(() => {
+    curtains.forEach(canvas=>canvas.classList.add('split'));
     halfL.classList.add('split');
     halfR.classList.add('split');
   }, 650);
@@ -181,6 +202,7 @@ window.addEventListener('load', () => {
   // Phase 3: clean up
   setTimeout(() => {
     intro.style.display = 'none';
+    curtains.forEach(canvas=>canvas.remove());
     document.body.style.overflow = '';
     document.querySelectorAll('.trap-btn').forEach(b => b.classList.add('ready'));
   }, 1600);

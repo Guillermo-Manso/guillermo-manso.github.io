@@ -23,9 +23,13 @@
 <div id="grid-layer"></div>
 
 <!-- ══ INTRO ══ -->
-<div id="intro">
+<div id="intro" aria-hidden="true">
+  <canvas class="intro-curtain intro-curtain--left"></canvas>
+  <canvas class="intro-curtain intro-curtain--right"></canvas>
+  <div class="intro-logo">
   <img class="intro-img intro-img--left"  id="halfLeft"  src="assets/images/logo-white.png" alt="">
   <img class="intro-img intro-img--right" id="halfRight" src="assets/images/logo-white.png" alt="">
+  </div>
 </div>
 
 <canvas id="particles"></canvas>
