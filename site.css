@@ -1195,9 +1195,10 @@ body.page-three .three-hero__copy{color:var(--offwhite)}
 a:hover, a:hover * { text-decoration: none; }
 
 /* Selector de proyectos de desarrollo */
-.project-planet{display:grid;position:relative;grid-template-columns:46% 43%;justify-content:space-between;align-items:center;row-gap:20px;isolation:isolate}
+.project-planet{display:grid;position:relative;grid-template-columns:50% 43%;justify-content:space-between;align-items:center;row-gap:20px;isolation:isolate}
 .planet-stage{position:relative;aspect-ratio:1;touch-action:pinch-zoom;user-select:none;cursor:grab}
 .planet-stage:active{cursor:grabbing}
+.planet-stage canvas{opacity:.92;border-radius:50%;box-shadow:0 0 14px 2px rgba(33,130,191,.32)}
 .planet-stage canvas,.planet-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .planet-wire{z-index:2;fill:none;stroke:var(--blue);stroke-width:2}
 .planet-wire circle{fill:var(--deep);stroke:var(--offwhite)}
@@ -1212,6 +1213,6 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .planet-controls button:hover{background:var(--deep);color:white}
 @media(max-width:760px){
   .project-planet{grid-template-columns:100%;row-gap:46px}
-  .planet-stage{width:min(94%,420px);justify-self:center}
+  .planet-stage{width:min(100%,450px);justify-self:center}
   .planet-controls{margin-top:-26px}
 }
