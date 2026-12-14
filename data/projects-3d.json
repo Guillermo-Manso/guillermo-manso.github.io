@@ -114,7 +114,7 @@
             "type": "image-compare",
             "alignment": "center",
             "backSrc": "assets/images/projects/hero-center-behind.png",
-            "frontSrc": "assets/images/projects/darkfiles.jpg"
+            "frontSrc": "assets/images/projects/darkfiles.png"
           },
           {
             "text": "Diseño del personaje femenino",
