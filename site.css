@@ -117,6 +117,11 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     background: transparent;
     overflow: hidden;
   }
+  /* El margen exterior absorbe el redondeo de los dos paneles. */
+  .intro-curtains {
+    position:absolute; inset:-3px;
+    opacity:.85;
+  }
   .intro-curtain {
     position:absolute; top:50%; width:62%; height:100%;
     transform:translate(-50%,-50%);
