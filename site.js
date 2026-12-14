@@ -358,7 +358,13 @@ async function renderProjectPage(url,key,containerId){
       const desc=document.createElement('p');desc.className='portfolio-project__description';desc.textContent=item.longDescription||item.desc||'';
       content.append(titles,desc);
       if(Array.isArray(item.tags)&&item.tags.length){const tags=document.createElement('p');tags.className='portfolio-project__meta';tags.textContent=item.tags.join(' · ');content.append(tags)}
-      if(key!=='3d'&&item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
+      if(item.detailPage){
+        const cta=document.createElement('a');
+        cta.className='featured-all portfolio-project__cta';
+        cta.href=item.detailPage;
+        cta.textContent=item.ctaLabel?.trim()||'Descubre el proyecto';
+        content.append(cta);
+      }else if(key!=='3d'&&item.link){const link=document.createElement('a');link.className='portfolio-project__link';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver proyecto ↗';content.append(link)}
       if(key==='dev'&&item.detailPage){const imageLink=document.createElement('a');imageLink.className='portfolio-project__image-link';imageLink.href=item.detailPage;imageLink.setAttribute('aria-label','Abrir proyecto '+(item.name||''));imageLink.append(visual);card.append(imageLink)}else card.append(visual);
       card.append(content);
       if(container){container.append(card);itemHost.append(container)}else itemHost.append(card);

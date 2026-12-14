@@ -15,6 +15,7 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
+      "ctaLabel": "Entra en Bugged!",
       "detailPage": "/desarrollo/bugged",
       "metaTitle": "Bugged!, Juego multijugador en Unity | Guillermo Manso",
       "metaDescription": "Descubre Bugged!, un proyecto multijugador desarrollado con Unity Services y Netcode for GameObjects, con lobbies, matchmaking y combate.",
@@ -97,6 +98,7 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
+      "ctaLabel": "Explora el mundo de Tripp",
       "detailPage": "/desarrollo/tripp",
       "pageContent": {
         "blocks": [
@@ -187,6 +189,7 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
+      "ctaLabel": "Investiga Dark Files",
       "detailPage": "/desarrollo/darkfiles",
       "pageContent": {
         "blocks": [
@@ -273,6 +276,7 @@
       "containerHeight": 500,
       "containerImage": "",
       "robotText": "",
+      "ctaLabel": "Descubre el tesoro en RA",
       "detailPage": "/desarrollo/tesoro",
       "pageContent": {
         "blocks": [

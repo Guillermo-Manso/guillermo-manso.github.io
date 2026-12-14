@@ -20,6 +20,7 @@
         "assets/images/projects/tripp.jpg",
         "assets/images/projects/hero-left-behind.png"
       ],
+      "ctaLabel": "Explora el tanque 8×8",
       "detailPage": "/3d/tanque-8x8",
       "pageContent": {
         "blocks": [
@@ -97,6 +98,7 @@
         "assets/images/projects/darkfiles.jpg",
         "assets/images/projects/hero-center-behind.png"
       ],
+      "ctaLabel": "Conoce a Lorena",
       "detailPage": "/3d/personaje-3d",
       "pageContent": {
         "blocks": [
@@ -175,6 +177,7 @@
         "assets/images/projects/hero-right.jpg",
         "assets/images/projects/hero-right-behind.jpg"
       ],
+      "ctaLabel": "Compara las texturas",
       "detailPage": "/3d/textura-procedural",
       "pageContent": {
         "blocks": [
