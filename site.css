@@ -365,13 +365,11 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     color:var(--offwhite);font:600 .75rem/1.4 Inter,sans-serif;letter-spacing:.07em;
     text-transform:uppercase;text-decoration:none;overflow-wrap:anywhere;
   }
-  .featured-all svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}
   body.page-home .featured-all:is(:hover,:focus-visible){filter:drop-shadow(0 5px 7px rgba(9,31,54,.22))}
   body.page-home .featured-all:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
   @media(prefers-reduced-motion:no-preference){
-    .featured-all,.featured-all svg{transition:transform .2s ease,filter .2s ease}
+    .featured-all{transition:transform .2s ease,filter .2s ease}
     .featured-all:hover{transform:translateY(-2px)}
-    .featured-all:hover svg{transform:translate(2px,-2px)}
     .featured-all:active{transform:translateY(0)}
   }
   body.page-home .carousel{display:grid;grid-auto-columns:minmax(260px,calc((100% - 36px)/3));grid-auto-flow:column;gap:18px;overflow-x:auto;overflow-y:hidden;padding:34px 38px 48px;margin:-28px -36px -18px;scroll-padding-inline:38px;scroll-snap-type:x mandatory;scrollbar-color:rgba(33,130,191,.65) rgba(255,255,255,.06);scrollbar-width:thin}
