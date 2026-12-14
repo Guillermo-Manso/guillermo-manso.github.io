@@ -1,0 +1,201 @@
+# Guillermo Manso Cantalapiedra
+
+> Desarrollador Unity y modelador 3D. Unity, C#, Desarrollo de videojuegos, Realidad aumentada, Modelado 3D, Texturizado procedural.
+
+[Portfolio](https://guillermo-manso.vercel.app/)
+
+## [Desarrollo](https://guillermo-manso.vercel.app/desarrollo)
+
+### [Bugged!](https://guillermo-manso.vercel.app/desarrollo/bugged)
+
+#### Bugged!: juego multijugador en tiempo real
+
+Bugged! es un juego multijugador desarrollado con Unity. El proyecto combina lobbies, matchmaking y combate sincronizado para reunir a los jugadores en partidas online. Su desarrollo abarca tanto la conexión entre participantes como las reglas que mantienen coherente la partida mientras está en curso.
+
+Escena del juego multijugador Bugged!
+
+#### Juego multijugador: lobbies y matchmaking
+
+El lobby sirve como punto de encuentro antes de comenzar una partida. Desde ahí se organiza la sesión y se prepara a los jugadores para entrar juntos al juego.
+
+El matchmaking conecta el proceso de búsqueda con la creación de la partida. Esta parte del proyecto se centra en que los jugadores puedan pasar de la preparación a la acción con un flujo online claro.
+
+#### Unity Services y sincronización
+
+Bugged! utiliza Unity Services para las funciones online y Netcode for GameObjects para sincronizar la partida. Las acciones relevantes deben mantenerse consistentes entre los distintos jugadores conectados.
+
+La sincronización en tiempo real es una parte central del proyecto: permite que los participantes compartan el mismo estado de juego y que el combate se desarrolle dentro de una sesión común.
+
+#### Netcode for GameObjects
+
+El proyecto incorpora Netcode for GameObjects para comunicar los cambios de estado durante la partida. El combate se valida en el servidor para reducir las inconsistencias y evitar que las acciones del cliente determinen por sí solas el resultado.
+
+Además de la programación, Bugged! incluye recursos visuales modelados en Maya y trabajados en Substance Painter. Así, la ficha reúne los principales componentes técnicos y artísticos del videojuego multijugador.
+
+### [Tripp](https://guillermo-manso.vercel.app/desarrollo/tripp)
+
+#### Tripp: videojuego de aventura
+
+Tripp es un shooter de aventuras en tercera persona organizado en ocho niveles. La experiencia combina combate, enemigos y escenarios diferentes con una progresión que acompaña al jugador a lo largo del recorrido.
+
+El proyecto incorpora recompensas por objetivos, feedback háptico y guardado entre sesiones. El vídeo muestra el juego en movimiento y complementa la descripción de sus sistemas y entornos.
+
+[Vídeo](https://www.youtube.com/embed/jmngaZCPR9Y?si=XM8o0bOK1KmtgVAC)
+
+#### Modelado de escenarios 3D
+
+Tripp cuenta con ocho niveles y distintos entornos. El diseño manual de los escenarios permite construir una curva de dificultad progresiva y variar el recorrido a medida que avanza la aventura.
+
+La composición de cada nivel aporta contexto al combate y ayuda a diferenciar los momentos de exploración y acción. Mostrar varias zonas del juego permite apreciar el alcance del proyecto más allá de una sola captura.
+
+#### Modelado 3D con Maya
+
+Los props del videojuego se modelaron en Maya. Estos recursos completan los escenarios y aportan elementos visuales propios a los distintos niveles.
+
+Una selección de objetos junto con imágenes de los escenarios ayuda a mostrar cómo se integran los modelos en el conjunto del juego y cómo contribuyen a construir su mundo.
+
+#### Textura procedural
+
+El trabajo con materiales y texturas da acabado a los recursos y a los escenarios de Tripp. La página puede acompañar esta sección con primeros planos de los objetos para que se aprecie mejor su superficie.
+
+El combate, las recompensas por objetivos y el guardado entre sesiones completan la progresión del videojuego. En conjunto, Tripp reúne diseño de niveles, modelado 3D y desarrollo de sistemas de juego.
+
+[Ver el modelo 3D del tanque 8×8](https://guillermo-manso.vercel.app/3d/tanque-8x8)
+
+### [Dark Files](https://guillermo-manso.vercel.app/desarrollo/darkfiles)
+
+#### Dark Files: videojuego de miedo y exploración
+
+Dark Files es un videojuego de miedo y exploración 3D desarrollado con Unity. El jugador avanza por distintos espacios, interactúa con el entorno y gestiona los objetos que encuentra mientras una amenaza responde a sus movimientos.
+
+#### Programación C# con Unity
+
+La lógica del enemigo se organiza en estados de patrulla, persecución y ataque. Estos comportamientos hacen que la presencia del enemigo cambie según la situación y convierten el recorrido por el escenario en una parte activa del juego.
+
+El proyecto también contempla el guardado persistente, para conservar el progreso entre sesiones. La programación conecta estos sistemas con la exploración, el inventario y las interacciones disponibles para el jugador.
+
+#### Modelado de escenarios 3D
+
+Los escenarios tridimensionales son el espacio donde se desarrolla la exploración. Su presentación puede mostrar cómo se distribuyen las zonas, qué elementos orientan al jugador y cómo el entorno acompaña el tono de videojuego de miedo.
+
+La navegación por estos espacios forma parte del ritmo de Dark Files: observar el entorno, decidir por dónde avanzar y reconocer cuándo la amenaza está cerca. El vídeo permite ver esa relación en movimiento.
+
+[Vídeo](https://www.youtube.com/embed/YOxsQlzd0tY?si=xUg9_IFb-4vYgdXg)
+
+#### Inventario e interacción con el entorno
+
+El inventario permite recoger y gestionar objetos durante la partida. La interacción con el entorno da uso a esos elementos y vincula la exploración con la progresión del jugador.
+
+Junto con el guardado persistente y la IA enemiga, estos sistemas forman el núcleo jugable del proyecto. La combinación de búsqueda, gestión de recursos y persecución sostiene la experiencia de miedo.
+
+[Ver el personaje 3D de Lorena](https://guillermo-manso.vercel.app/3d/personaje-3d)
+
+### [Búsqueda del Tesoro AR](https://guillermo-manso.vercel.app/desarrollo/tesoro)
+
+#### Aplicación de realidad aumentada
+
+Esta aplicación Android de realidad aumentada utiliza Unity y Vuforia para conectar marcadores físicos con objetos 3D. El jugador explora el espacio a través de la cámara del dispositivo y avanza mediante pistas y niveles.
+
+#### Realidad aumentada con Unity y Vuforia
+
+Unity y Vuforia trabajan conjuntamente para reconocer los marcadores y mostrar contenido digital en el entorno real. La aplicación está planteada para Android y combina la lógica de juego con la detección visual.
+
+La realidad aumentada convierte la cámara en la ventana principal de la experiencia. El contenido virtual aparece asociado al marcador detectado, de modo que el jugador debe observar el espacio físico y la pantalla al mismo tiempo.
+
+Pantalla de la aplicación Búsqueda del Tesoro AR
+
+[Vídeo](https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1)
+
+#### Marcadores físicos y objetos 3D
+
+Los marcadores físicos activan la aparición de objetos 3D. Este vínculo entre imagen y contenido digital es la base de la interacción y anima al jugador a buscar y escanear distintos puntos.
+
+La ficha combina una captura de la aplicación con la publicación integrada para enseñar tanto el aspecto visual como una muestra del proyecto en su contexto.
+
+#### Pistas, niveles y gestión de la partida
+
+Las pistas orientan al jugador durante la búsqueda y los niveles organizan el avance de la partida. Estos elementos convierten el escaneo de marcadores en una experiencia con objetivos y progresión.
+
+El resultado es una aplicación móvil que une realidad aumentada, objetos 3D y mecánicas de exploración. La presentación visual puede mostrar un ejemplo completo desde el escaneo hasta la aparición del contenido.
+
+## [3D](https://guillermo-manso.vercel.app/3d)
+
+### [Tanque 8×8](https://guillermo-manso.vercel.app/3d/tanque-8x8)
+
+#### Tanque 8×8: modelo 3D de vehículo
+
+Este proyecto presenta el modelado 3D de un tanque 8×8. La vista principal permite apreciar la silueta del vehículo, sus proporciones y el acabado de los materiales. La comparación con la geometría ofrece otra lectura del modelo y de sus volúmenes. En la imagen se distinguen la torreta, el cañón, las superficies del blindaje y el tren de orugas, elementos que ayudan a leer la escala y la orientación del vehículo.
+
+Render del tanque 8×8 comparado con la vista de geometría
+
+#### Modelado 3D del vehículo 8×8
+
+El vehículo se presenta mediante una composición de volúmenes que define su silueta y su aspecto robusto. La vista de geometría permite observar la estructura del modelo junto al render final.
+
+La denominación 8×8 identifica el proyecto y organiza esta ficha dentro de la selección de modelado 3D. Las vistas disponibles ayudan a recorrer el vehículo desde el conjunto hasta sus partes más reconocibles.
+
+#### Detalles y presentación del modelo
+
+El render final destaca el blindaje, las superficies y los elementos visibles del vehículo. Una vista próxima permite observar mejor los cambios de forma y el tratamiento de los materiales.
+
+La comparación entre render y geometría reúne el resultado y la construcción visual en un mismo bloque. Para ampliar esta presentación, se puede añadir un giro 360° del modelo y capturas desde otros ángulos. También se pueden recorrer las distintas zonas del casco y la torreta para apreciar cómo se relacionan los volúmenes principales con los detalles secundarios. Un conjunto de vistas adicionales permitiría completar la lectura del modelo.
+
+### [Lorena](https://guillermo-manso.vercel.app/3d/personaje-3d)
+
+#### Lorena: personaje femenino 3D
+
+Lorena es un personaje femenino modelado en 3D. Esta página presenta el render del personaje y una vista de su geometría para mostrar tanto su apariencia como la construcción del modelo. El render se acompaña con la vista de geometría, de modo que la ficha no se limita al resultado final y también deja ver la forma general de la malla.
+
+Render del personaje Lorena comparado con la vista de geometría
+
+#### Diseño del personaje femenino
+
+El diseño de Lorena se aprecia en la silueta, el rostro, el cabello y el vestuario. La vista final permite recorrer estos rasgos y entender cómo se combinan para construir la identidad visual del personaje.
+
+Los primeros planos ayudan a observar detalles de la cara y de las superficies, mientras que una vista más amplia permite valorar las proporciones del conjunto. La imagen disponible muestra el personaje en una pose expresiva.
+
+#### Modelado y presentación 3D
+
+La comparación entre el render y la geometría ofrece dos formas complementarias de leer el modelo: el resultado visual final y la estructura que lo compone.
+
+La ficha se centra en presentar el personaje y su diseño de forma clara. Un giro del modelo o vistas frontal, lateral y trasera podrían ampliar la galería cuando estén disponibles. La comparación ayuda a observar la silueta del rostro y el cabello en el render y a relacionarlos con la estructura del modelo. Si se incorporan más capturas, pueden completar esta presentación con vistas de cuerpo entero y ángulos laterales.
+
+### [Textura de piedra procedural](https://guillermo-manso.vercel.app/3d/textura-procedural)
+
+#### Textura de piedra procedural para videojuegos
+
+Textura procedural de piedra creada para videojuegos. El material presenta una superficie rocosa con variación de formas, relieve y acabado, aplicada sobre un objeto 3D para apreciar su lectura en volumen.
+
+Textura procedural de piedra aplicada sobre un objeto 3D
+
+#### Textura procedural de piedra realista
+
+La textura construye una superficie de piedra con piezas de distintos tamaños y cambios visibles en el relieve. El render cercano permite observar cómo la iluminación marca las aristas y las zonas más profundas.
+
+El objetivo de la presentación es mostrar el material en una escala donde sus detalles sean legibles. La aplicación sobre una forma redondeada ayuda a apreciar cómo se distribuye la textura alrededor de un volumen.
+
+#### Variantes del material
+
+El proyecto contempla variantes de acabado para utilizar el material en distintos contextos visuales. La comparación permite revisar los recursos disponibles y distinguir los cambios que aporta cada versión.
+
+Cuando se añadan más variantes, conviene presentarlas juntas con el mismo encuadre e iluminación. Así se podrá comparar el relieve y la apariencia del material sin que cambie la escala de referencia.
+
+#### Aplicación de la textura en superficies 3D
+
+La textura se muestra aplicada sobre una superficie 3D para enseñar cómo se perciben sus detalles en un objeto y no solo como una imagen plana. Esta vista resulta útil para valorar el material en una escena de videojuego.
+
+Un vídeo corto del objeto girando permitiría completar la galería y enseñar el material desde distintos ángulos. También se pueden añadir muestras adicionales si forman parte del proyecto.
+
+## Contacto
+
+[Formulario de contacto](https://guillermo-manso.vercel.app/contacto)
+
+- <https://www.artstation.com/guillermomanso5>
+
+- <https://www.linkedin.com/in/guillermo-manso-cantalapiedra>
+
+- <https://www.instagram.com/manso.guillermo>
+
+- <https://www.youtube.com/channel/UCl9R0qXxcKyz3w8Flvbj9FA>
+
+- <https://www.facebook.com/profile.php?id=100007453244890>

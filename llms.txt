@@ -1,0 +1,41 @@
+# Guillermo Manso Cantalapiedra
+
+> Desarrollador Unity y modelador 3D. Unity, C#, Desarrollo de videojuegos, Realidad aumentada, Modelado 3D, Texturizado procedural.
+
+[Portfolio](https://guillermo-manso.vercel.app/)
+
+## [Desarrollo](https://guillermo-manso.vercel.app/desarrollo)
+
+- [Bugged!](https://guillermo-manso.vercel.app/desarrollo/bugged) — Juego multijugador desarrollado con Unity: lobbies, matchmaking y partidas sincronizadas.
+
+- [Tripp](https://guillermo-manso.vercel.app/desarrollo/tripp) — Diseño de niveles y progresión 3D con sistema de combate, recompensas y guardado.
+
+- [Dark Files](https://guillermo-manso.vercel.app/desarrollo/darkfiles) — Exploración 3D con IA enemiga, inventario, interacción con el entorno y guardado de datos.
+
+- [Búsqueda del Tesoro AR](https://guillermo-manso.vercel.app/desarrollo/tesoro) — App móvil Android con realidad aumentada usando Vuforia en Unity.
+
+## [3D](https://guillermo-manso.vercel.app/3d)
+
+- [Tanque 8×8](https://guillermo-manso.vercel.app/3d/tanque-8x8) — Modelado 3D de un tanque 8×8 con atención a la silueta, los detalles y los materiales.
+
+- [Lorena](https://guillermo-manso.vercel.app/3d/personaje-3d) — Personaje femenino 3D presentado mediante su render y la geometría del modelo.
+
+- [Textura de piedra procedural](https://guillermo-manso.vercel.app/3d/textura-procedural) — Textura procedural de piedra realista para videojuegos, aplicada sobre una superficie 3D.
+
+## Contacto
+
+[Formulario de contacto](https://guillermo-manso.vercel.app/contacto)
+
+- <https://www.artstation.com/guillermomanso5>
+
+- <https://www.linkedin.com/in/guillermo-manso-cantalapiedra>
+
+- <https://www.instagram.com/manso.guillermo>
+
+- <https://www.youtube.com/channel/UCl9R0qXxcKyz3w8Flvbj9FA>
+
+- <https://www.facebook.com/profile.php?id=100007453244890>
+
+## Optional
+
+- [Contenido ampliado](https://guillermo-manso.vercel.app/llms-full.txt)

@@ -1269,3 +1269,14 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
   .planet-stage{width:min(100%,480px);justify-self:center}
   .planet-controls{margin-top:-26px}
 }
+
+/* Navegación y contenido estático cuando el navegador no ejecuta scripts. */
+@media (scripting: none) {
+  body.page-home #intro { display:none }
+  body.page-home :is(.header,.trap-btn) { opacity:1; transform:none }
+  #site-header-slot nav { position:relative; z-index:12; padding:16px; background:var(--navy); color:var(--offwhite); text-align:center }
+  #site-header-slot nav a { color:inherit }
+  body.page-home :is(#dev-featured,[id="3d-featured"]) { display:block; min-height:0; height:auto }
+  .project-list > section, .featured-section ul { color:var(--navy) }
+  .project-list > section a, .featured-section ul a { color:var(--deep) }
+}

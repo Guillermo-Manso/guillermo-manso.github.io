@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://guillermo-manso.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/desarrollo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/3d</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/contacto</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/desarrollo/bugged</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/desarrollo/tripp</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/desarrollo/darkfiles</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/desarrollo/tesoro</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/3d/tanque-8x8</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/3d/personaje-3d</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://guillermo-manso.vercel.app/3d/textura-procedural</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://guillermo-manso.vercel.app/</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/contacto</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/desarrollo</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/3d</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/desarrollo/bugged</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/desarrollo/tripp</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/desarrollo/darkfiles</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/desarrollo/tesoro</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/3d/tanque-8x8</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/3d/personaje-3d</loc></url>
+  <url><loc>https://guillermo-manso.vercel.app/3d/textura-procedural</loc></url>
 </urlset>
