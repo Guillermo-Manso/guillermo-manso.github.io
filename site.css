@@ -1225,9 +1225,22 @@ a:hover, a:hover * { text-decoration: none; }
 .planet-pin:focus-visible{outline:3px solid white;outline-offset:3px}
 .planet-selection{min-width:0}
 body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614;transform:none}
-.planet-controls{display:flex;justify-content:center;gap:12px}
-.planet-controls button{border:1px solid #2182bf55;border-radius:50%;background:transparent;color:var(--deep);width:42px;height:42px;font-size:18px;cursor:pointer}
-.planet-controls button:hover{background:var(--deep);color:white}
+.planet-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.planet-controls button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:transparent;color:var(--deep);cursor:pointer;transition:background-color .18s,color .18s,transform .18s}
+.planet-controls svg{width:26px;height:26px;fill:currentColor;pointer-events:none}
+.planet-controls .planet-toggle{width:52px;height:52px;color:var(--offwhite)}
+.planet-toggle svg{width:100%;height:100%}
+.planet-facet{fill:var(--deep);transition:fill .18s}
+.planet-toggle:not(.is-paused) .planet-play,.planet-toggle.is-paused .planet-pause{display:none}
+.planet-controls button:not(.planet-toggle):hover{background:rgba(33,130,191,.1);color:var(--navy)}
+.planet-toggle:hover .planet-facet{fill:var(--blue)}
+.planet-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .planet-controls button:first-child:hover{transform:translateX(-3px)}
+  .planet-controls button:last-child:hover{transform:translateX(3px)}
+  .planet-controls .planet-toggle:hover{transform:scale(1.06)}
+  .planet-controls button:active{scale:.94}
+}}
 @media(max-width:760px){
   .project-planet{grid-template-columns:100%;row-gap:46px}
   .planet-stage{width:min(100%,480px);justify-self:center}

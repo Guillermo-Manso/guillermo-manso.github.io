@@ -432,10 +432,21 @@ function initProjectPlanet(items,makeCard){
     </div>
     <svg class="planet-wire" aria-hidden="true"><path/><circle r="5"/><circle r="5"/></svg>
     <div class="planet-selection" aria-live="polite"></div>
-    <div class="planet-controls">
-      <button aria-label="Proyecto anterior">←</button>
-      <button></button>
-      <button aria-label="Proyecto siguiente">→</button>
+    <div class="planet-controls" role="group" aria-label="Controles del planeta">
+      <button type="button" aria-label="Proyecto anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 3 12l8 8h4l-6.5-6.5H21v-3H8.5L15 4Z"/></svg>
+      </button>
+      <button type="button" class="planet-toggle" aria-label="Pausar giro">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="var(--navy)" d="M24 1 45 13v22L24 47 3 35V13Z"/>
+          <path class="planet-facet" d="M3 13 24 1l21 12-21 12Z"/>
+          <path class="planet-pause" d="M16 15h5v18h-5zm11 0h5v18h-5z"/>
+          <path class="planet-play" d="M18 14v20l16-10Z"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Proyecto siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(180 12 12)" d="M11 4 3 12l8 8h4l-6.5-6.5H21v-3H8.5L15 4Z"/></svg>
+      </button>
     </div>`;
   const stage=root.querySelector('.planet-stage'),ctx=stage.querySelector('canvas').getContext('2d');
   const wire=root.querySelector('svg'),panel=root.querySelector('.planet-selection');
@@ -466,7 +477,7 @@ function initProjectPlanet(items,makeCard){
     if(!reduced.matches)cards[i].animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280});
   }
   function controls(){
-    pause.textContent=paused?'▶':'Ⅱ';
+    pause.classList.toggle('is-paused',paused);
     pause.setAttribute('aria-label',paused?'Reanudar giro':'Pausar giro');
   }
   function choose(i){
