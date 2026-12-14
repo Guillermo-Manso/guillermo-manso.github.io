@@ -1063,10 +1063,10 @@ body.page-three-detail .project-detail-page{max-width:1080px;min-height:100vh;pa
   display:inline-flex;align-items:center;box-sizing:border-box;
   width:110px;height:44px;padding-left:26px;margin-bottom:20px;
   background:url("assets/images/volver.svg") left center/110px 32px no-repeat;
-  font:600 15px/1 "Segoe UI",Arial,sans-serif;color:#005186;
+  font-size:15px;font-weight:600;line-height:1;color:var(--deep);
   transition:background-position .2s ease,color .2s ease;
 }
-.project-detail-back:is(:hover,:focus-visible){background-position:-3px center;color:#091f36}
+.project-detail-back:is(:hover,:focus-visible){background-position:-3px center;color:var(--navy)}
 
 body.page-three-detail .project-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px 38px;align-items:start}
 body.page-three-detail .project-detail-title{grid-column:1/-1;margin:0}
@@ -1219,7 +1219,7 @@ body.page-development #projects-grid .project-category__cards > .dev-project-con
 .project-category__heading{position:relative;z-index:20;margin:42px 0 0}
 .project-category__intro{position:relative;z-index:20;max-width:82ch;margin:12px 0 24px;color:#34485a;font-size:1rem;line-height:1.85}
 .project-category__intro strong{color:#091F36;font-weight:750}
-.project-category__intro a{color:#005186;font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}
+.project-category__intro a{color:var(--deep);font-weight:650}
 .project-page-intro{max-width:78ch;margin:-12px 0 36px;color:#34485a;font-size:1.05rem;line-height:1.85}
 .project-page-intro strong{color:#091F36;font-weight:750}
 body.page-development .project-list--grouped .project-category__cards > .dev-project-container{margin-bottom:0}
@@ -1231,8 +1231,8 @@ body.page-three .project-list--grouped .portfolio-project{margin-bottom:18px}
 body.page-home .featured-section{color:var(--site-ink)}
 body.page-three .three-hero__copy{color:var(--offwhite)}
 
-/* Estado general de los enlaces: el hover no subraya el texto. */
-a:hover, a:hover * { text-decoration: none; }
+/* Enlaces sin subrayado en todos los estados. */
+a, a * { text-decoration: none; }
 
 /* Selector de proyectos de desarrollo */
 .project-planet{display:grid;position:relative;grid-template-columns:53% 43%;justify-content:space-between;align-items:center;row-gap:20px;isolation:isolate}
