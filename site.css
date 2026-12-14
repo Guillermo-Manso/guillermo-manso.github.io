@@ -686,11 +686,7 @@ body.page-contact .form-field textarea:hover { border-color: rgba(112,184,227,.4
 body.page-contact .form-field input:focus,
 body.page-contact .form-field textarea:focus { border-color: #55A8DB; outline: none; background: rgba(4,18,31,.82); box-shadow: 0 0 0 3px rgba(33,130,191,.16),0 8px 24px rgba(0,0,0,.12); }
 body.page-contact .form-field textarea { min-height: 166px; resize: vertical; }
-body.page-contact .contact-submit { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; justify-self: start; gap: 16px; margin-top: 3px; padding: 12px 19px; border: 1px solid rgba(94,178,226,.75); border-radius: 8px; background: linear-gradient(135deg,#2182BF,#176797); box-shadow: 0 8px 22px rgba(0,91,148,.22); color: #fff; font: 700 .88rem Inter,sans-serif; cursor: pointer; transition: transform .2s,box-shadow .2s,filter .2s; }
-body.page-contact .contact-submit svg { width: 19px; height: 19px; transition: transform .2s; }
-body.page-contact .contact-submit:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.09); box-shadow: 0 12px 28px rgba(0,112,177,.34); }
-body.page-contact .contact-submit:not(:disabled):hover svg { transform: translateX(3px); }
-body.page-contact .contact-submit:focus-visible { outline: 3px solid rgba(112,184,227,.5); outline-offset: 3px; }
+.contact-submit{border:0;cursor:pointer;justify-self:start;margin-top:3px;appearance:none}
 body.page-contact .contact-submit:disabled { cursor: wait; opacity: .75; }
 body.page-contact .contact-status { grid-column: 1 / -1; min-height: 1.3em; margin: -8px 0 -13px; color: #C4D3DE; font-size: .88rem; line-height: 1.5; }
 body.page-contact .contact-status.is-success { color: #8DE0B1; }
@@ -1062,7 +1058,7 @@ body.page-three .portfolio-project__carousel.is-sliding .carousel-incoming{left:
 body.page-three .portfolio-project__carousel .carousel-behind:focus-visible{outline:3px solid #2182BF;outline-offset:-3px}
 body.page-three .portfolio-project__carousel.has-one-image .carousel-current{left:16%;width:68%}
 body.page-three-detail .project-detail-page{max-width:1080px;min-height:100vh;padding-bottom:90px}
-body.page-three-detail .project-detail-back{display:inline-block;margin-bottom:26px;color:#005186;font-size:.9rem;font-weight:600;text-decoration:none}
+.project-detail-back{margin-bottom:26px}
 
 body.page-three-detail .project-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px 38px;align-items:start}
 body.page-three-detail .project-detail-title{grid-column:1/-1;margin:0}
@@ -1074,7 +1070,7 @@ body.page-three-detail .project-detail-tags{grid-column:2;margin:0;color:#527084
 body.page-three-detail .project-detail-content .portfolio-project__link{grid-column:2;margin-top:0}
 @media(max-width:700px){body.page-three-detail .project-detail-content{grid-template-columns:1fr;gap:16px}body.page-three-detail .project-detail-title,body.page-three-detail .project-detail-seo,body.page-three-detail .project-detail-image,body.page-three-detail .project-detail-description,body.page-three-detail .project-detail-tags,body.page-three-detail .project-detail-content .portfolio-project__link{grid-column:1;grid-row:auto}body.page-three-detail .project-detail-image img{max-height:440px}}
 body.page-development-detail .project-detail-page{max-width:1120px;min-height:100vh;padding-bottom:90px}
-body.page-development-detail .project-detail-back{display:inline-block;margin-bottom:26px;color:#005186;font-size:.9rem;font-weight:600;text-decoration:none}
+
 body.page-development-detail .project-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px 38px;align-items:start}
 body.page-development-detail .project-detail-content>.project-detail-title{grid-column:1/-1;margin:0}
 body.page-development-detail .project-detail-content>.project-detail-seo{grid-column:1/-1;margin:0 0 12px;color:#005186;font:600 1.1rem/1.4 Inter,sans-serif}
