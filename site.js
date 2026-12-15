@@ -671,23 +671,26 @@ function mesh(){
  const w=scene.clientWidth,h=scene.clientHeight;
  if(!w||!h)return;
  const [yaw,pitch]=[[-33,25],[-45,35.264],[0,90]][st.angle].map(v=>v*radians);
- const cx=Math.cos(pitch),sx=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
- const ax=st.pitch*radians,ay=st.yaw*radians;
- const ca=Math.cos(ax),sa=Math.sin(ax),cb=Math.cos(ay),sb=Math.sin(ay);
- // Las tres vistas comparten coordenadas de pantalla. La tarjeta arranca paralela a la cámara.
- function rotate(x,y,z){
-   const u=cy*x+sy*z,d=cy*z-sy*x,v=cx*y+sx*d,t=cx*d-sx*y;
-   const depth=cb*t-sb*u;
-   return [cb*u+sb*t,ca*v-sa*depth,sa*v+ca*depth];
+ // La órbita se calcula sobre el eje vertical del mundo para mantener el horizonte nivelado.
+ function camera(azimuth,elevation){
+   const cx=Math.cos(elevation),sx=Math.sin(elevation),cy=Math.cos(azimuth),sy=Math.sin(azimuth);
+   return (x,y,z)=>{
+     const depth=cy*z-sy*x;
+     return [cy*x+sy*z,cx*y+sx*depth,cx*depth-sx*y];
+   };
  }
+ const base=camera(yaw,pitch);
+ const gain=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.15;
+ const rotate=camera(yaw+st.yaw*radians*gain,pitch-st.pitch*radians*gain);
  card.style.transform=`perspective(${Math.max(950,w*1.5)}px) rotateX(${st.pitch}deg) rotateY(${st.yaw}deg)`;
  g.setAttribute('viewBox',`0 0 ${w} ${h}`);
  const perspective=st.angle===0?.215:0;
- const point=(x,z)=>{
-   const [u,v,d]=rotate(x,0,z),k=1-perspective*d;
+ const point=(x,z,view=rotate)=>{
+   const [u,v,d]=view(x,0,z),k=1-perspective*d;
    return [u/k,v/k];
  };
- const corners=[point(-1,-1),point(-1,1),point(1,-1),point(1,1)];
+ // Encuadre fijo de la vista inicial. El arrastre no cambia el zoom ni el centro.
+ const corners=[point(-1,-1,base),point(-1,1,base),point(1,-1,base),point(1,1,base)];
  const bounds=[0,1].map(i=>corners.map(p=>p[i]));
  const mins=bounds.map(a=>Math.min(...a)),spans=bounds.map((a,i)=>Math.max(...a)-mins[i]);
  const scale=Math.min(.97*w/spans[0],.92*h/spans[1]);
