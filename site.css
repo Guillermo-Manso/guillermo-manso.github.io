@@ -75,7 +75,7 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
   /* Layer 1: the room image — always present, fully rendered */
   body.page-home #bg-image{
     position: fixed; inset: 0; z-index: 0;
-    background: url('assets/images/home/banner.jpg.webp') center/cover no-repeat;
+    background: url('assets/images/banner-2400.webp') center/cover no-repeat;
   }
 
   /* Layer 2: navy overlay at 70% — covers the image */
@@ -139,7 +139,7 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
 
   /* Las dos mitades comparten el resplandor y quedan fuera de la máscara. */
   body.page-home .intro-img{
-    background:center/contain no-repeat url("/assets/images/logo-white.png");
+    background:center/contain no-repeat url("/assets/images/logo-white.webp");
     position: absolute;
     top: 50%; left: 50%;
     width: 380px; height: 380px;

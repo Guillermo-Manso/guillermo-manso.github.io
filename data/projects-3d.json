@@ -6,7 +6,7 @@
       "category": "Modelado 3D de vehículo",
       "desc": "Modelado 3D de un tanque 8×8 con atención a la silueta, los detalles y los materiales.",
       "caption": "Vehículo 3D",
-      "image": "assets/images/projects/tripp.jpg",
+      "image": "assets/images/tanque-8x8.webp",
       "tags": [
         "Tanque 8×8",
         "Vehículo 3D",
@@ -17,8 +17,8 @@
       "longDescription": "Proyecto de modelado 3D de un tanque 8×8. La presentación muestra la silueta del vehículo, sus proporciones, los detalles visibles y el acabado de sus materiales, junto a una vista de la geometría.",
       "robotText": "",
       "carouselImages": [
-        "assets/images/projects/tripp.jpg",
-        "assets/images/projects/hero-left-behind.png"
+        "assets/images/tanque-8x8.webp",
+        "assets/images/tanque-8x8-geometria.webp"
       ],
       "ctaLabel": "Explora el tanque 8×8",
       "detailPage": "/3d/tanque-8x8",
@@ -37,8 +37,8 @@
             "position": 50,
             "type": "image-compare",
             "alignment": "center",
-            "backSrc": "assets/images/projects/hero-left-behind.png",
-            "frontSrc": "assets/images/projects/tripp.jpg"
+            "backSrc": "assets/images/tanque-8x8-geometria.webp",
+            "frontSrc": "assets/images/tanque-8x8.webp"
           },
           {
             "text": "Modelado 3D del vehículo 8×8",
@@ -84,7 +84,7 @@
       "category": "Personaje 3D",
       "desc": "Personaje femenino 3D presentado mediante su render y la geometría del modelo.",
       "caption": "Personaje 3D",
-      "image": "assets/images/projects/darkfiles.jpg",
+      "image": "assets/images/lorena-galeria.webp",
       "tags": [
         "Personaje 3D",
         "Personaje femenino",
@@ -95,8 +95,8 @@
       "longDescription": "Lorena es un personaje femenino modelado en 3D. La página presenta su diseño visual mediante el render final y una vista de la geometría del modelo.",
       "robotText": "",
       "carouselImages": [
-        "assets/images/projects/darkfiles.jpg",
-        "assets/images/projects/hero-center-behind.png"
+        "assets/images/lorena-galeria.webp",
+        "assets/images/lorena-geometria.webp"
       ],
       "ctaLabel": "Conoce a Lorena",
       "detailPage": "/3d/personaje-3d",
@@ -115,8 +115,8 @@
             "position": 50,
             "type": "image-compare",
             "alignment": "center",
-            "backSrc": "assets/images/projects/hero-center-behind.png",
-            "frontSrc": "assets/images/projects/darkfiles.png"
+            "backSrc": "assets/images/lorena-geometria.webp",
+            "frontSrc": "assets/images/lorena-render.webp"
           },
           {
             "text": "Diseño del personaje femenino",
@@ -164,7 +164,7 @@
       "category": "Texturizado procedural",
       "desc": "Textura procedural de piedra realista para videojuegos, aplicada sobre una superficie 3D.",
       "caption": "",
-      "image": "assets/images/projects/hero-right.jpg",
+      "image": "assets/images/piedra.webp",
       "heroRevealImage": "",
       "tags": [
         "Textura procedural",
@@ -174,8 +174,8 @@
       "link": "",
       "robotText": "",
       "carouselImages": [
-        "assets/images/projects/hero-right.jpg",
-        "assets/images/projects/hero-right-behind.jpg"
+        "assets/images/piedra.webp",
+        "assets/images/piedra-musgo.webp"
       ],
       "ctaLabel": "Compara las texturas",
       "detailPage": "/3d/textura-procedural",
@@ -194,8 +194,8 @@
             "position": 50,
             "type": "image-compare",
             "alignment": "center",
-            "backSrc": "assets/images/projects/hero-right-behind.jpg",
-            "frontSrc": "assets/images/projects/hero-right.jpg"
+            "backSrc": "assets/images/piedra-musgo.webp",
+            "frontSrc": "assets/images/piedra.webp"
           },
           {
             "text": "Textura procedural de piedra realista",
@@ -249,11 +249,11 @@
     }
   ],
   "hero": {
-    "leftImage": "assets/images/projects/tripp.jpg",
-    "centerImage": "assets/images/projects/darkfiles.png",
-    "rightImage": "assets/images/projects/hero-right.jpg",
-    "leftBehindImage": "assets/images/projects/hero-left-behind.png",
-    "centerBehindImage": "assets/images/projects/hero-center-behind.png",
-    "rightBehindImage": "assets/images/projects/hero-right-behind.jpg"
+    "leftImage": "assets/images/tanque-8x8.webp",
+    "centerImage": "assets/images/lorena-render.webp",
+    "rightImage": "assets/images/piedra.webp",
+    "leftBehindImage": "assets/images/tanque-8x8-geometria.webp",
+    "centerBehindImage": "assets/images/lorena-geometria.webp",
+    "rightBehindImage": "assets/images/piedra-musgo.webp"
   }
 }

@@ -54,30 +54,42 @@ function initContact(){
   });
 }
 
-// Portada: reutilizar la misma miniatura en el planeta y las tarjetas.
-const homePreviews = new Set(['darkfiles.jpg','hero-right.jpg','multijugador.png','tesoro.png','tripp.jpg']);
-function loadHomeImage(img,path,fallback){
-  const original='/'+path.replace(/^\/+/, '');
-  const file=original.split('/').pop();
-  img.decoding='async';
-  img.onerror=fallback;
-  if(original==='/assets/images/projects/'+file && homePreviews.has(file)){
-    img.onerror=()=>{img.onerror=fallback;img.src=original};
-    img.src='/assets/images/home/'+file+'.webp';
-  }else projectImage(img,path,fallback);
-}
-
-// Copias WebP de los proyectos. Las rutas del editor siguen apuntando a los originales.
-function projectImage(img,path,fallback=null){
+// Resoluciones disponibles en la carpeta común. El resto de imágenes usa el WebP principal.
+const projectVariants={
+  "assets/images/lorena-galeria.webp": {
+    "960": "assets/images/lorena-galeria-960.webp",
+    "1440": "assets/images/lorena-galeria-1440.webp"
+  },
+  "assets/images/piedra.webp": {
+    "960": "assets/images/piedra-960.webp",
+    "1440": "assets/images/piedra-1440.webp"
+  },
+  "assets/images/multijugador.webp": {
+    "960": "assets/images/multijugador-960.webp",
+    "1440": "assets/images/multijugador-1440.webp"
+  },
+  "assets/images/tanque-8x8.webp": {
+    "960": "assets/images/tanque-8x8-960.webp",
+    "1440": "assets/images/tanque-8x8-1440.webp"
+  },
+  "assets/images/lorena-render.webp": {
+    "1440": "assets/images/lorena-render-1440.webp"
+  },
+  "assets/images/tanque-8x8-geometria.webp": {
+    "1440": "assets/images/tanque-8x8-geometria-1440.webp"
+  },
+  "assets/images/piedra-musgo.webp": {
+    "1440": "assets/images/piedra-musgo-1440.webp"
+  }
+};
+function loadHomeImage(img,path,fallback){projectImage(img,path,fallback,960)}
+function projectImage(img,path,fallback=null,size=1440){
   if(!path)return;
-  const original='/'+String(path).replace(/^\/+/, '');
-  const file=original.split('/').pop();
+  const key=String(path).replace(/^\/+/,''),original='/'+key;
+  const preview=projectVariants[key]?.[size];
   img.decoding='async';
-  img.onerror=fallback;
-  if(original==='/assets/images/projects/'+file && /\.(?:png|jpe?g)$/i.test(file)){
-    img.onerror=()=>{img.onerror=fallback;img.src=original};
-    img.src='/assets/images/optimized/'+file+'.webp';
-  }else img.src=original;
+  img.onerror=preview?()=>{img.onerror=fallback;img.src=original}:fallback;
+  img.src=preview?'/'+preview:original;
 }
 
 function initHome(){

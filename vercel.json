@@ -10,5 +10,202 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/assets/images/banner.jpg",
+      "destination": "/assets/images/banner.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/favicon-gm.png",
+      "destination": "/assets/images/favicon-gm.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/logo-transparent.png",
+      "destination": "/assets/images/logo-transparent.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/logo-white.png",
+      "destination": "/assets/images/logo-white.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/contact/IconoArtstation.png",
+      "destination": "/assets/images/icono-artstation.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/contact/IconoFacebook.png",
+      "destination": "/assets/images/icono-facebook.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/contact/IconoInstragram.png",
+      "destination": "/assets/images/icono-instagram.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/contact/IconoLinkedin.png",
+      "destination": "/assets/images/icono-linkedin.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/contact/IconoYoutube.png",
+      "destination": "/assets/images/icono-youtube.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/bugged-1795539462178-1.jpg",
+      "destination": "/assets/images/bugged.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/darkfiles.jpg",
+      "destination": "/assets/images/lorena-galeria.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/darkfiles.png",
+      "destination": "/assets/images/lorena-render.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/hero-center-behind.png",
+      "destination": "/assets/images/lorena-geometria.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/hero-left-behind.png",
+      "destination": "/assets/images/tanque-8x8-geometria.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/hero-right-behind.jpg",
+      "destination": "/assets/images/piedra-musgo.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/hero-right.jpg",
+      "destination": "/assets/images/piedra.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/multijugador.png",
+      "destination": "/assets/images/multijugador.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/tesoro.png",
+      "destination": "/assets/images/tesoro.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/projects/tripp.jpg",
+      "destination": "/assets/images/tanque-8x8.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/home/banner.jpg.webp",
+      "destination": "/assets/images/banner-2400.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/home/darkfiles.jpg.webp",
+      "destination": "/assets/images/lorena-galeria-960.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/home/hero-right.jpg.webp",
+      "destination": "/assets/images/piedra-960.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/home/multijugador.png.webp",
+      "destination": "/assets/images/multijugador-960.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/home/tesoro.png.webp",
+      "destination": "/assets/images/tesoro.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/home/tripp.jpg.webp",
+      "destination": "/assets/images/tanque-8x8-960.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/darkfiles.jpg.webp",
+      "destination": "/assets/images/lorena-galeria-1440.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/darkfiles.png.webp",
+      "destination": "/assets/images/lorena-render-1440.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/hero-center-behind.png.webp",
+      "destination": "/assets/images/lorena-geometria.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/hero-left-behind.png.webp",
+      "destination": "/assets/images/tanque-8x8-geometria-1440.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/hero-right-behind.jpg.webp",
+      "destination": "/assets/images/piedra-musgo-1440.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/hero-right.jpg.webp",
+      "destination": "/assets/images/piedra-1440.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/IconoArtstation.png.webp",
+      "destination": "/assets/images/icono-artstation-192.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/IconoFacebook.png.webp",
+      "destination": "/assets/images/icono-facebook-192.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/IconoInstragram.png.webp",
+      "destination": "/assets/images/icono-instagram-192.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/IconoLinkedin.png.webp",
+      "destination": "/assets/images/icono-linkedin-192.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/IconoYoutube.png.webp",
+      "destination": "/assets/images/icono-youtube-192.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/multijugador.png.webp",
+      "destination": "/assets/images/multijugador-1440.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/tesoro.png.webp",
+      "destination": "/assets/images/tesoro.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/optimized/tripp.jpg.webp",
+      "destination": "/assets/images/tanque-8x8-1440.webp",
+      "permanent": true
+    }
   ]
 }

@@ -6,7 +6,7 @@
       "desc": "Juego multijugador desarrollado con Unity: lobbies, matchmaking y partidas sincronizadas.",
       "bubble": "Implementa lobbies, matchmaking y sincronización en tiempo real con Netcode for GameObjects. Sistema de combate validado en servidor para evitar trampas. Modelado en Maya y Substance Painter.",
       "bubble_title": "Bugged!",
-      "image": "assets/images/projects/multijugador.png",
+      "image": "assets/images/multijugador.webp",
       "emoji": "🌐",
       "color": "c1",
       "seoTitle": "Videojuego online multijugador",
@@ -33,7 +33,7 @@
             "alt": "Escena del juego multijugador Bugged!",
             "type": "image",
             "alignment": "center",
-            "src": "assets/images/projects/multijugador.png"
+            "src": "assets/images/multijugador.webp"
           },
           {
             "text": "Juego multijugador: lobbies y matchmaking",
@@ -89,7 +89,7 @@
       "desc": "Diseño de niveles y progresión 3D con sistema de combate, recompensas y guardado.",
       "bubble": "Diseño manual de niveles con curva de dificultad progresiva. Combate con feedback háptico, recompensas por objetivos y guardado entre sesiones. Props íntegramente modelados en Maya.",
       "bubble_title": "Tripp",
-      "image": "assets/images/projects/tripp.jpg",
+      "image": "assets/images/tanque-8x8.webp",
       "emoji": "🏔️",
       "color": "c4",
       "seoTitle": "Videojuego shooter de aventura",
@@ -180,7 +180,7 @@
       "desc": "Exploración 3D con IA enemiga, inventario, interacción con el entorno y guardado de datos.",
       "bubble": "IA enemiga con máquinas de estados: patrulla, persecución y ataque. Sistema de inventario, interacción con el entorno y guardado persistente entre sesiones.",
       "bubble_title": "Dark Files",
-      "image": "assets/images/projects/darkfiles.jpg",
+      "image": "assets/images/lorena-galeria.webp",
       "emoji": "👾",
       "color": "c5",
       "seoTitle": "Videojuego de miedo",
@@ -267,7 +267,7 @@
       "desc": "App móvil Android con realidad aumentada usando Vuforia en Unity.",
       "bubble": "Marcadores físicos escaneables con Vuforia revelan objetos 3D en el mundo real. Gestión de partida, sistema de pistas y progresión de niveles. Publicada en Android.",
       "bubble_title": "Búsqueda del Tesoro",
-      "image": "assets/images/projects/tesoro.png",
+      "image": "assets/images/tesoro.webp",
       "emoji": "📱",
       "color": "c3",
       "seoTitle": "Aplicación de realidad aumentada",
@@ -304,7 +304,7 @@
             "alt": "Pantalla de la aplicación Búsqueda del Tesoro AR",
             "type": "image",
             "alignment": "center",
-            "src": "assets/images/projects/tesoro.png"
+            "src": "assets/images/tesoro.webp"
           },
           {
             "type": "html",
