@@ -190,17 +190,25 @@ document.addEventListener('mouseleave', () => {
 /* ══ INTRO ══ */
 window.addEventListener('load', () => {
   const intro = document.getElementById('intro');
-  const halfL = document.getElementById('halfLeft');
-  const halfR = document.getElementById('halfRight');
-
+  if(!intro)return;
+  const showUI=()=>document.body.classList.add('ui-visible');
+  let fallback;
+  function finish(){
+    clearTimeout(fallback);
+    intro.remove();
+    showUI();
+    document.body.style.overflow = '';
+    document.querySelectorAll('.trap-btn').forEach(b=>b.classList.add('ready'));
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
   const curtains=intro.querySelectorAll('.intro-curtain');
-  // Paint once per side. The compositor moves the particles with their curtain.
   for(const canvas of curtains){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const density=Math.min(window.devicePixelRatio||1,2);
     canvas.width=Math.round(w*density);
     canvas.height=Math.round(h*density);
     const ctx=canvas.getContext('2d');
+    if(!ctx)continue;
     ctx.scale(density,density);
     ctx.fillStyle='#a1dcff';
     const count=Math.min(1200,Math.max(110,w*h/2200));
@@ -213,26 +221,14 @@ window.addEventListener('load', () => {
     }
   }
 
-  // Phase 1: hold 650ms, then split
-  setTimeout(() => {
-    curtains.forEach(canvas=>canvas.classList.add('split'));
-    halfL.classList.add('split');
-    halfR.classList.add('split');
-  }, 650);
-
-  // Phase 2: show UI
-  setTimeout(() => {
-    document.body.classList.add('ui-visible');
-  }, 950);
-
-  // Phase 3: clean up
-  setTimeout(() => {
-    intro.style.display = 'none';
-    curtains.forEach(canvas=>canvas.remove());
-    document.body.style.overflow = '';
-    document.querySelectorAll('.trap-btn').forEach(b => b.classList.add('ready'));
-  }, 1600);
-});
+  setTimeout(()=>{
+    intro.addEventListener('animationend',finish,{once:true});
+    intro.addEventListener('animationcancel',finish,{once:true});
+    fallback=setTimeout(finish,950);
+    intro.classList.add('reveal');
+    setTimeout(showUI,300);
+  },650);
+},{once:true});
 
 /* ══ MODAL ══ */
 let cur = null;

@@ -137,9 +137,7 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     filter: drop-shadow(0 0 44px rgba(33,130,191,.95));
   }
 
-  /* Each half: a zero-background wrapper that clips via overflow:hidden */
-  /* Two plain <img> centered, each clipped to its half via clip-path.
-     No wrappers, no overflow:hidden boxes — same system as the header logo. */
+  /* El logo permanece centrado durante el barrido. */
   body.page-home .intro-img{
     background:center/contain no-repeat url("/assets/images/logo-white.png");
     position: absolute;
@@ -148,29 +146,27 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     object-fit: contain;
     display: block;
   }
-  /* Left img: left edge at screen centre, show LEFT half of logo = clip right 50% */
-  body.page-home .intro-img--left{
-    transform: translate(-50%, -50%);
-    clip-path: inset(0 50% 0 0);
+  body.page-home .intro-img { transform:translate(-50%,-50%) }
+  /* Dos máscaras simétricas. Solo cambia su posición, nunca la de las partículas. */
+  body.page-home #intro.reveal {
+    --wipe:linear-gradient(to right,#000 25%,transparent 32%),
+           linear-gradient(to left,#000 25%,transparent 32%);
+    -webkit-mask:var(--wipe);
+    mask:var(--wipe);
+    -webkit-mask-size:200% 100%;
+    mask-size:200% 100%;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    animation:home-reveal .72s cubic-bezier(.6,0,.35,1) both;
   }
-  /* Right img: right edge at screen centre, show RIGHT half of logo = clip left 50% */
-  body.page-home .intro-img--right{
-    transform: translate(-50%, -50%);
-    clip-path: inset(0 0 0 50%);
+  @keyframes home-reveal {
+    from { -webkit-mask-position:0 0,100% 0; mask-position:0 0,100% 0 }
+    to { -webkit-mask-position:65% 0,35% 0; mask-position:65% 0,35% 0 }
   }
-
-  /* Animate: each img flies to its side — transform includes the centring offset */
-  .intro-curtain--left.split, body.page-home .intro-img--left.split{ animation: page-home-splitL .72s cubic-bezier(.6,0,.35,1) forwards; }
-  .intro-curtain--right.split, body.page-home .intro-img--right.split{ animation: page-home-splitR .72s cubic-bezier(.6,0,.35,1) forwards; }
-  @keyframes page-home-splitL {
-    from { transform: translate(-50%, -50%); }
-    to   { transform: translate(calc(-50% - 140vw), -50%); }
+  @supports not ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))) {
+    body.page-home #intro.reveal { animation-name:home-fade }
   }
-  @keyframes page-home-splitR {
-    from { transform: translate(-50%, -50%); }
-    to   { transform: translate(calc(-50% + 140vw), -50%); }
-  }
-
+  @keyframes home-fade { to { opacity:0 } }
 
   /* ══ MAIN UI ══ */
   body.page-home .wrapper{
@@ -1238,7 +1234,13 @@ a, a * { text-decoration: none; }
 .project-planet{display:grid;position:relative;grid-template-columns:53% 43%;justify-content:space-between;align-items:center;row-gap:20px;isolation:isolate}
 .planet-stage{position:relative;aspect-ratio:1;touch-action:pinch-zoom;user-select:none;cursor:grab}
 .planet-stage:active{cursor:grabbing}
-.planet-stage canvas{opacity:.92;border-radius:50%;box-shadow:0 0 14px 2px rgba(33,130,191,.32)}
+.planet-stage::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 14px 2px rgba(33,130,191,.32);pointer-events:none}
+.planet-stage canvas{
+  opacity:.92;border-radius:50%;
+  --rim:radial-gradient(circle closest-side,#000 97%,transparent 100%);
+  -webkit-mask-image:var(--rim);
+  mask-image:var(--rim);
+}
 .planet-stage canvas,.planet-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .planet-wire{z-index:2;fill:none;stroke:var(--blue);stroke-width:2}
 .planet-wire circle{fill:var(--deep);stroke:var(--offwhite)}
