@@ -159,9 +159,17 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     to { transform:translate(calc(-50% + var(--offset)),-50%) }
   }
   /* Dos máscaras simétricas. Solo cambia su posición, nunca la de las partículas. */
-  body.page-home #intro .intro-curtains {
-    --wipe:linear-gradient(to right,#000 18%,transparent 32%),
-           linear-gradient(to left,#000 18%,transparent 32%);
+  @property --curtain-width {
+    syntax:"<percentage>";
+    inherits:false;
+    initial-value:0%;
+  }
+  body.page-home #intro.reveal .intro-curtains {
+    /* Al empezar, los dos lados opacos se solapan un píxel. */
+    --feather:min(7%,var(--curtain-width));
+    --stops:#000 calc(25% + 1px - var(--feather)),transparent calc(25% + 1px + var(--feather));
+    --wipe:linear-gradient(to right,var(--stops)),
+           linear-gradient(to left,var(--stops));
     -webkit-mask:var(--wipe);
     mask:var(--wipe);
     -webkit-mask-size:200% 100%;
@@ -170,13 +178,11 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     mask-repeat:no-repeat;
     -webkit-mask-position:0 0,100% 0;
     mask-position:0 0,100% 0;
-  }
-  body.page-home #intro.reveal .intro-curtains {
     animation:home-reveal var(--opening);
   }
   @keyframes home-reveal {
-    from { -webkit-mask-position:0 0,100% 0; mask-position:0 0,100% 0 }
-    to { -webkit-mask-position:calc(-1 * var(--travel)) 0,calc(100% + var(--travel)) 0; mask-position:calc(-1 * var(--travel)) 0,calc(100% + var(--travel)) 0 }
+    from { --curtain-width:0%; -webkit-mask-position:0 0,100% 0; mask-position:0 0,100% 0 }
+    to { --curtain-width:32%; -webkit-mask-position:calc(-1 * var(--travel)) 0,calc(100% + var(--travel)) 0; mask-position:calc(-1 * var(--travel)) 0,calc(100% + var(--travel)) 0 }
   }
   @supports not ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))) {
     body.page-home #intro.reveal .intro-curtains { animation-name:home-fade }
