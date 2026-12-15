@@ -81,7 +81,7 @@ function projectImage(img,path,fallback=null){
 }
 
 function initHome(){
-const hero=document.querySelector('.wrapper');let headerTick=false;function updateScrollHeader(){if(!hero)return;document.body.classList.toggle('has-left-hero',hero.getBoundingClientRect().bottom<=0);headerTick=false}window.addEventListener('scroll',()=>{if(!headerTick){headerTick=true;requestAnimationFrame(updateScrollHeader)}},{passive:true});window.addEventListener('resize',updateScrollHeader);updateScrollHeader();document.querySelectorAll('.hero-scroll-cue').forEach(cue=>cue.addEventListener('click',event=>{const target=document.getElementById('first-featured-project')||document.getElementById('dev-featured-title');if(!target)return;event.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));(async()=>{const card=(item,kind)=>{const c=document.createElement('article');c.className='featured-card';const href=item.detailPage||('/'+(kind==='dev'?'desarrollo':'3d')+'/'+String(item.key||'proyecto').toLowerCase().replace(/[^a-z0-9_-]+/g,'-'));const imageLink=document.createElement('a');imageLink.className='featured-image-link';imageLink.href=href;const f=document.createElement('div');f.className='featured-image';if(item.image){const img=document.createElement('img');img.alt=item.name||'Proyecto';img.loading='lazy';loadHomeImage(img,item.image,()=>{img.remove();const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)});f.append(img)}else{const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)}imageLink.append(f);const b=document.createElement('div');b.className='featured-body';const titleLink=document.createElement('a');titleLink.className='featured-title-link';titleLink.href=href;const title=document.createElement('h3');title.className='featured-name';const homeHeadings={dev:{bugged:'Bugged!: juego multijugador',tripp:'Tripp: videojuego de aventuras',darkfiles:'Dark Files: videojuego de miedo',tesoro:'Aplicación de realidad aumentada'},'3d':{darkfiles:'Lorena: Personaje femenino 3D',tripp:'Tanque 8×8: modelo 3D de vehículo','piedra prodedural':'Textura de piedra procedural'}};title.textContent=item.homeHeading||homeHeadings[kind]?.[item.key]||item.name||'Proyecto';titleLink.append(title);const desc=document.createElement('p');desc.className='featured-copy';desc.textContent=item.desc||'';b.append(titleLink,desc);c.append(imageLink,b);return c};try{const [a,b,c]=await Promise.all([fetch('/data/projects.json'),fetch('/data/projects-3d.json'),fetch('/data/site-content.json')]);if(!a.ok||!b.ok)throw Error('No se pudieron cargar los proyectos destacados.');const [dev,three]=await Promise.all([a.json(),b.json()]);const siteContent=c.ok?await c.json():{},home=siteContent.home||{};if(home.devTitle)document.getElementById('dev-featured-title').textContent=home.devTitle;if(home.devDescription)document.querySelector('[aria-labelledby="dev-featured-title"] .featured-description').textContent=home.devDescription;if(home.threeTitle)document.getElementById('three-featured-title').textContent=home.threeTitle;if(home.threeDescription)document.querySelector('[aria-labelledby="three-featured-title"] .featured-description').textContent=home.threeDescription;initProjectPlanet((dev.dev||[]).slice(0,4),card);document.getElementById('3d-featured').replaceChildren();(three['3d']||[]).slice(0,4).sort((a,b)=>['darkfiles','tripp','piedra prodedural'].indexOf(a.key)-['darkfiles','tripp','piedra prodedural'].indexOf(b.key)).forEach(p=>document.getElementById('3d-featured').append(card(p,'3d')))}catch(e){console.error('Error al mostrar proyectos destacados:',e)}})();
+const hero=document.querySelector('.wrapper');let headerTick=false;function updateScrollHeader(){if(!hero)return;document.body.classList.toggle('has-left-hero',hero.getBoundingClientRect().bottom<=0);headerTick=false}window.addEventListener('scroll',()=>{if(!headerTick){headerTick=true;requestAnimationFrame(updateScrollHeader)}},{passive:true});window.addEventListener('resize',updateScrollHeader);updateScrollHeader();document.querySelectorAll('.hero-scroll-cue').forEach(cue=>cue.addEventListener('click',event=>{const target=document.getElementById('first-featured-project')||document.getElementById('dev-featured-title');if(!target)return;event.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));(async()=>{const card=(item,kind)=>{const c=document.createElement('article');c.className='featured-card';const href=item.detailPage||('/'+(kind==='dev'?'desarrollo':'3d')+'/'+String(item.key||'proyecto').toLowerCase().replace(/[^a-z0-9_-]+/g,'-'));const imageLink=document.createElement('a');imageLink.className='featured-image-link';imageLink.href=href;const f=document.createElement('div');f.className='featured-image';if(item.image){const img=document.createElement('img');img.alt=item.name||'Proyecto';img.loading='lazy';loadHomeImage(img,item.image,()=>{img.remove();const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)});f.append(img)}else{const x=document.createElement('span');x.className='featured-image-fallback';x.textContent=(item.emoji||item.name||kind).slice(0,2);f.append(x)}imageLink.append(f);const b=document.createElement('div');b.className='featured-body';const titleLink=document.createElement('a');titleLink.className='featured-title-link';titleLink.href=href;const title=document.createElement('h3');title.className='featured-name';const homeHeadings={dev:{bugged:'Bugged!: juego multijugador',tripp:'Tripp: videojuego de aventuras',darkfiles:'Dark Files: videojuego de miedo',tesoro:'Aplicación de realidad aumentada'},'3d':{darkfiles:'Lorena: Personaje femenino 3D',tripp:'Tanque 8×8: modelo 3D de vehículo','piedra prodedural':'Textura de piedra procedural'}};title.textContent=item.homeHeading||homeHeadings[kind]?.[item.key]||item.name||'Proyecto';titleLink.append(title);const desc=document.createElement('p');desc.className='featured-copy';desc.textContent=item.desc||'';b.append(titleLink,desc);c.append(imageLink,b);return c};try{const [a,b,c]=await Promise.all([fetch('/data/projects.json'),fetch('/data/projects-3d.json'),fetch('/data/site-content.json')]);if(!a.ok||!b.ok)throw Error('No se pudieron cargar los proyectos destacados.');const [dev,three]=await Promise.all([a.json(),b.json()]);const siteContent=c.ok?await c.json():{},home=siteContent.home||{};if(home.devTitle)document.getElementById('dev-featured-title').textContent=home.devTitle;if(home.devDescription)document.querySelector('[aria-labelledby="dev-featured-title"] .featured-description').textContent=home.devDescription;if(home.threeTitle)document.getElementById('three-featured-title').textContent=home.threeTitle;if(home.threeDescription)document.querySelector('[aria-labelledby="three-featured-title"] .featured-description').textContent=home.threeDescription;initProjectPlanet((dev.dev||[]).slice(0,4),card);initHomeViewport(three['3d']||[]);}catch(e){console.error('Error al mostrar proyectos destacados:',e)}})();
 const pCanvas = document.getElementById('particles');
 const pCtx = pCanvas.getContext('2d');
 let PW, PH, pts = [];
@@ -607,4 +607,139 @@ function initProjectPlanet(items,makeCard){
   select(0);controls();
   new ResizeObserver(draw).observe(root);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(root);
+}
+
+/* Visor de proyectos 3D de inicio. El comparador de la ficha es la fuente principal. */
+function initHomeViewport(items){
+ const root=document.getElementById('3d-featured');
+ if(!root||!items.length)return;
+ const $=selector=>root.querySelector(selector);
+ function comparison(blocks){
+   for(const b of blocks||[]){
+     if(b.type==='image-compare' && b.frontSrc)return b;
+     const child=comparison(b.children||b.columns?.flatMap(col=>col.blocks||[]));
+     if(child)return child;
+   }
+ }
+ const data=items.map(item=>{
+   const pair=comparison(item.pageContent?.blocks);
+   const material=/procedural|texturizado/i.test(item.category||'');
+   const pics=pair?[pair.frontSrc,pair.backSrc]:[item.carouselImages?.[0]||item.image,item.carouselImages?.[1]];
+   return {...item,pics,material,secondary:item.detailPage==='/3d/textura-procedural'?'Con musgo':pair&&!material?'Geometría':'Otra vista'};
+ });
+ root.innerHTML=`<div class="app">
+<div class="body"><aside><div class="tabs"><button>Outliner</button><button>Tool Settings</button><button>Component Editor</button></div><div id="tree"><div class="menus"></div><label class="search"><span id="lens"></span><input type="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto"></label>
+<button class="folder" aria-expanded="true"><span id="chev">▾</span><span id="folder"></span>Proyectos 3D</button><div id="rows"></div><p id="empty" hidden>Sin resultados</p></div><div id="settings" hidden></div></aside>
+<div class="view"><div class="bar"></div><div class="shelf"></div><div class="scene">
+<svg id="grid" viewBox="0 0 940 500" preserveAspectRatio="none"></svg>
+<div class="views"><button id="render" class="active"></button><button id="alt"></button></div>
+<svg class="orientation" width="66" height="67" viewBox="0 0 66 67"><g stroke="#283541"><path fill="#aab4bf" d="M4 17L31 5l30 11-27 13Z"/><path fill="#83919e" d="M4 17l30 12v32L4 47Z"/><path fill="#627282" d="M34 29l27-13v31L34 61Z"/></g><g font-family="Arial" font-weight="bold" font-size="8" text-anchor="middle" fill="#192b3a"><text transform="translate(33,20) skewX(-25)">TOP</text><text transform="translate(19 42) skewY(22)">FRONT</text><text transform="translate(48 42) skewY(-27)">RIGHT</text></g></svg>
+<div class="card"><a class="art"><img loading="lazy" alt=""></a><div class="copy"><div class="tag"></div><h3><a></a></h3><p></p><a class="featured-all"></a></div></div>
+<svg class="axis" width="65" height="66" viewBox="0 0 65 66"><g fill="none" stroke-width="2.5"><path d="M24 42V12" stroke="#88dc68"/><path d="M24 42l28 8" stroke="#ff847f"/><path d="M24 42L7 55" stroke="#60b6ff"/></g><g font-family="Arial" font-size="11" font-weight="bold"><text x="20" y="10" fill="#88dc68">Y</text><text x="54" y="55" fill="#ff847f">X</text><text x="1" y="65" fill="#60b6ff">Z</text></g></svg><span class="persp">persp</span>
+</div></div></div>
+<div class="status" aria-live="polite"><span class="dot"></span><b id="selected"></b><span>·</span><span id="status"></span><div class="spacer"></div><span class="pagenum" id="page"></span></div></div>`;
+ const cube='M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10',ball='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2Q2 12 12 22Q22 12 12 2M2 12Q12 17 22 12M2 12Q12 7 22 12',grid='M2 2H22V22H2ZM9 2V22M15 2V22M2 9H22M2 15H22';
+function icon(d,w=17){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'}
+$('#folder').innerHTML='<svg width="17" height="16"><path fill="#dbb773" d="M0 2h7l2 2h8v10H0Z"/><path fill="#f3d695" d="M0 6h17v8H0Z"/></svg>';
+$('#lens').innerHTML=icon('M16 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M14 14l7 7',15);let current=0;function choose(i,back=false){current=i;let a=data[i];root.querySelectorAll('.row').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+$('h3 a').textContent=a.name;$('.tag').textContent=a.category||a.seoTitle||'Proyecto 3D';$('.copy p').textContent=a.desc;$('.featured-all').textContent=a.ctaLabel||'Ver proyecto';
+ for(const anchor of root.querySelectorAll('.card a')){
+   if(/^\/3d\/[a-z0-9_-]+$/i.test(a.detailPage))anchor.href=a.detailPage;
+   else anchor.removeAttribute('href');
+ }
+ $('.featured-all').hidden=!$('.featured-all').hasAttribute('href');
+ $('#alt').hidden=!a.pics[1];
+$('#render').innerHTML=icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M5 12q2-6 7-7',15)+'Render';$('#alt').innerHTML=icon(data[i].material?ball:cube,15)+(a.secondary);
+$('#render').classList.toggle('active',!back);$('#alt').classList.toggle('active',back);const img=$('img'),src=a.pics[Number(back)];
+ img.removeAttribute('src');img.hidden=!src;
+ if(src)projectImage(img,src,()=>{img.hidden=true});
+ $('#render').setAttribute('aria-pressed',!back);
+ $('#alt').setAttribute('aria-pressed',back);$('img').alt=a.name+' · '+(back?$('#alt'):$('#render')).textContent;
+$('#selected').textContent=a.name;$('#status').textContent=back?$('#alt').textContent:'Render';$('#page').textContent=String(i+1).padStart(2,'0')+' / '+String(data.length).padStart(2,'0')}
+data.forEach((a,i)=>{let b=document.createElement('button');b.className='row';b.innerHTML=icon(data[i].material?ball:cube);b.append(a.name);b.onclick=()=>choose(i);$('#rows').append(b)});choose(0);
+$('#render').onclick=()=>choose(current);$('#alt').onclick=()=>choose(current,true);$('.folder').onclick=()=>{let h=$('#rows').hidden=!$('#rows').hidden;$('#chev').textContent=h?'▸':'▾';$('.folder').setAttribute('aria-expanded',!h)};
+function controls(){
+const scene=$('.scene'),app=$('.app'),g=$('#grid');
+let tab=0;
+const defaults={angle:0,palette:0,light:1,grid:true,axis:true,cube:true,label:true,frame:true,details:20,plain:false,wide:false,shelf:true};
+let st={...defaults,compact:false,icons:true,flat:false,sort:false,filter:0};
+function mesh(){
+ const w=scene.clientWidth,h=scene.clientHeight;
+ g.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const n=st.details,r=Math.min(w*.49,h*(st.angle===2?.46:.97)),depth=st.angle===0?.27:0,tilt=st.angle===2?1:.48;
+ const project=(x,z)=>{
+ let u=st.angle===2?x:(x-z)/2,v=st.angle===2?z:(x+z)/2,k=1-depth*v;
+ return [w/2+r*u/k,h/2+r*tilt*(v/k-depth/(1-depth**2))].join(' ')
+ };
+ let s='';
+ for(let i=-n;i<=n;i++){
+ const a=i/n;
+ s+=`<path stroke-width="${i===0?1.7:i%5===0?1:.7}" d="M${project(a,-1)}L${project(a,1)}M${project(-1,a)}L${project(1,a)}"/>`
+ }
+ g.innerHTML=`<g stroke="${st.light===0?'#8899a6':'#111b24'}" opacity="${st.light===0?.4:.52}">${s}</g>`;
+}
+new ResizeObserver(mesh).observe(scene);
+const options={},toggle=(id,label)=>options[id]=[label,()=>st[id],()=>st[id]=!st[id]],choice=(id,key,val,label)=>options[id]=[label,()=>st[key]===val,()=>st[key]=val],action=(id,label,fn)=>options[id]=[label,()=>false,fn];
+for(const [k,v] of Object.entries({grid:'Cuadrícula',axis:'Ejes XYZ',cube:'Cubo de orientación',label:'Nombre de vista',frame:'Marco de selección',plain:'Vista limpia',wide:'Ocultar panel izquierdo',shelf:'Barra de herramientas',compact:'Filas compactas',icons:'Iconos de proyecto',flat:'Lista sin carpeta',sort:'Orden alfabético'}))toggle(k,v);
+for(const [k,labels] of Object.entries({angle:['Perspectiva','Isométrica','Superior'],palette:['Gris Maya','Azul profundo','Grafito','Arena'],light:['Tenue','Normal','Intensa'],filter:['Todos los proyectos','Solo modelos','Solo materiales']}))labels.forEach((v,i)=>choice(k+i,k,i,v));
+[10,20,30].forEach(n=>choice('d'+n,'details',n,`${n*2} × ${n*2} celdas`));
+action('reset','Restablecer entorno',()=>Object.assign(st,defaults));
+action('clear','Limpiar búsqueda',()=>{$('input').value='';st.filter=0});
+action('expand','Expandir carpeta',()=>{st.flat=false;if($('#rows').hidden)$('.folder').click()});
+action('collapse','Contraer carpeta',()=>{st.flat=false;if(!$('#rows').hidden)$('.folder').click()});
+action('help','Cómo usar el visor',()=>setTab(3));
+const panelMenus={View:'angle0 angle1 angle2 reset',Shading:'palette0 palette1 palette2 palette3',Lighting:'light0 light1 light2',Show:'grid axis cube label frame',Renderer:'d10 d20 d30 plain',Panels:'wide shelf reset'};
+const outMenus={Display:'compact sort flat icons expand collapse',Show:'filter0 filter1 filter2 clear',Help:'help'};
+const popup=document.createElement('div');popup.className='pop';popup.hidden=true;root.append(popup);
+let open=null;
+function close(){if(open){open.classList.remove('on');open.setAttribute('aria-expanded','false')}popup.hidden=true;open=null}
+function button(label,fn){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b}
+function items(host,keys){
+ for(const k of keys.split(' ')){const [name,test,run]=options[k];const b=button(name,()=>{const owner=open;close();run();update();if(owner)owner.focus()});let check=document.createElement('i');check.textContent=test()?'✓':'';b.prepend(check);host.append(b)}
+}
+function menus(sel,entries){
+for(const [name,keys] of Object.entries(entries)){
+const b=button(name,()=>{const prev=open;close();if(prev===b)return;open=b;b.classList.add('on');b.setAttribute('aria-expanded','true');popup.replaceChildren();items(popup,keys);popup.hidden=false;const r=b.getBoundingClientRect();popup.style.left=Math.min(innerWidth-216,r.left)+'px';popup.style.top=(r.bottom+popup.offsetHeight>innerHeight?Math.max(4,r.top-popup.offsetHeight):r.bottom)+'px';popup.firstChild.focus({preventScroll:true})});
+b.setAttribute('aria-expanded','false');$(sel).append(b)
+}}
+menus('.menus',outMenus);menus('.bar',panelMenus);
+document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)&&e.target!==open)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open?.focus();close()}if(open&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let b=document.activeElement;(e.key==='ArrowDown'?b.nextElementSibling||popup.firstChild:b.previousElementSibling||popup.lastChild).focus()}});
+window.addEventListener('scroll',close);window.addEventListener('resize',close);
+const glyphs={angle0:'M2 12l10-7 10 7-10 7Z M12 5v14 M2 12h20',angle1:cube,angle2:grid,grid,axis:'M8 3v13l13 4M8 16l-6 5',cube,label:'M4 6V3h16v3M12 3v18M8 21h8',frame:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',light0:'M18 18A10 10 0 0 1 7 3a10 10 0 1 0 11 15Z',light1:'M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v3M1 12h3M20 12h3M12 20v3',light2:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3M1 12h3M20 12h3M12 20v3M4 4l2 2M18 6l2-2M4 20l2-2M18 18l2 2',plain:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',wide:'M2 4H22V20H2ZM9 4V20',reset:'M4 10a9 9 0 1 1 2 9M3 5v6h6'};
+for(const k of 'angle0 angle1 angle2 | grid axis cube label frame | palette0 palette1 palette2 palette3 | light0 light1 light2 | plain wide reset'.split(' ')){
+if(k==='|'){$('.shelf').insertAdjacentHTML('beforeend','<div class="sep"></div>');continue}
+let [name,test,run]=options[k],b=button('',()=>{run();update()});b.dataset.key=k;b.title=name;b.setAttribute('aria-label',name);b.innerHTML=glyphs[k]?icon(glyphs[k],16):`<svg width="16" height="16"><circle cx="8" cy="8" r="6" stroke="#ddd" fill="${['#747474','#23507c','#292a30','#bda989'][+k.slice(-1)]}"/></svg>`;$('.shelf').append(b)
+}
+const rows=[...root.querySelectorAll('.row')];
+function filter(){
+const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const q=normal($('input').value.trim());
+let count=0;
+rows.forEach((b,i)=>{const material=data[i].material;b.hidden=!normal(b.textContent).includes(q)||(st.filter===1&&material)||(st.filter===2&&!material);if(!b.hidden)count++});
+$('#empty').hidden=count>0;
+}
+$('input').oninput=()=>{if($('#rows').hidden)$('.folder').click();filter()};
+function setTab(i){
+tab=i;$('#tree').hidden=!!i;const s=$('#settings');s.hidden=!i;s.replaceChildren();
+root.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));
+if(i===1){s.innerHTML='<b>Vista y densidad de la cuadrícula</b>';items(s,'angle0 angle1 angle2 d10 d20 d30 reset')}
+if(i===2){s.innerHTML='<b>Elementos del visor</b>';items(s,'grid axis cube label frame shelf')}
+if(i===3){s.innerHTML='<b>Cómo usar el visor</b><p>Elige un proyecto en el Outliner. Cambia el render por su geometría o compara los acabados del material.</p><p>Los menús de la derecha modifican el entorno. En View puedes restaurarlo. Pulsa Esc para cerrar un menú.</p>';s.append(button('← Volver al Outliner',()=>setTab(0)))}
+}
+root.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>setTab(i));
+function update(){
+for(const k of ['wide','flat','compact'])app.classList.toggle(k,st[k]);
+app.classList.toggle('noIcons',!st.icons);
+scene.classList.toggle('clean',st.plain);scene.classList.toggle('noSelection',!st.frame);
+for(const [k,sel]of Object.entries({axis:'.axis',grid:'#grid',label:'.persp',cube:'.orientation',shelf:'.shelf'}))$(sel).style.display=st[k]?'':'none';
+$('.persp').textContent=['persp','iso','top'][st.angle];
+scene.style.background=`hsl(${['0 0%','211 31%','225 8%','36 17%'][st.palette]} ${[36,31,23,48][st.palette]+[-10,0,15][st.light]}%)`;
+root.querySelectorAll('[data-key]').forEach(b=>{let on=options[b.dataset.key][1]();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+if(st.flat&&$('#rows').hidden)$('.folder').click();
+$('#rows').append(...(st.sort?[...rows].sort((a,b)=>a.textContent.localeCompare(b.textContent,'es')):rows));filter();setTab(tab);mesh()
+}
+update()
+}
+controls();
 }
