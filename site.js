@@ -661,7 +661,7 @@ $('#render').onclick=()=>choose(current);$('#alt').onclick=()=>choose(current,tr
 function controls(){
 const scene=$('.scene'),app=$('.app'),g=$('#grid');
 let tab=0;
-const defaults={angle:0,yaw:0,pitch:0,palette:0,light:1,grid:true,axis:true,cube:true,label:true,frame:true,details:20,plain:false,wide:false,shelf:true};
+const defaults={angle:0,yaw:0,pitch:0,palette:0,light:1,grid:false,axis:true,cube:true,label:true,frame:true,details:20,plain:false,wide:false,shelf:true};
 let st={...defaults,compact:false,icons:true,flat:false,sort:false,filter:0};
 
 const card=$('.card'),cubeView=$('.orientation'),axes=$('.axis');

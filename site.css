@@ -1340,7 +1340,7 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .orientation { position: absolute; right: 22px; top: 19px; }
 .project-viewport .axis { position: absolute; bottom: 15px; left: 20px; }
 .project-viewport .persp { position: absolute; bottom: 14px; font: 12px Consolas; color: rgb(224, 229, 234); }
-.project-viewport .card { width: 74%; max-width: 694px; display: grid; grid-template-columns: 47% 53%; position: relative; background: rgb(242, 242, 242); color: rgb(9, 31, 54); box-shadow: rgba(17, 25, 34, 0.333) 0px 12px 30px; margin-top: 12px; }
+.project-viewport .card { max-width: 730px; display: grid; grid-template-columns: 47% 53%; position: relative; background: rgb(242, 242, 242); color: rgb(9, 31, 54); box-shadow: rgba(17, 25, 34, 0.333) 0px 12px 30px; margin-top: 12px; }
 .project-viewport .card::before {
   content:""; position:absolute; inset:-8px; pointer-events:none;
   --corner:linear-gradient(#88e4fa 0 0);
@@ -1409,7 +1409,7 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .folder, .project-viewport .row { height: 30px; font-size: 13px; }
 .project-viewport .row::before { top: -15px; height: 30px; }
 .project-viewport .scene { background: rgb(91, 91, 91); }
-.project-viewport .card { width: 72%; margin: 0px; }
+.project-viewport .card { width: 79%; margin: 0px; }
 .project-viewport .copy { padding: 23px; }
 .project-viewport .copy p { font-size: 14px; }
 .project-viewport .orientation { opacity: 0.85; top: 17px; right: 17px; }
@@ -1430,13 +1430,13 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .app.flat .row { padding-left: 12px; }
 .project-viewport .app.wide .body { grid-template-columns: 1fr; }
 .project-viewport .app.wide aside { display: none; }
-.project-viewport .app.wide .card { max-width: 670px; }
+
 .project-viewport button:focus-visible { outline: rgb(146, 219, 255) solid 2px; outline-offset: -2px; }
 .project-viewport .app [hidden] { display: none !important; }
 .project-viewport .scene .orientation, .project-viewport .scene .axis, .project-viewport .scene .persp { pointer-events: none; }
 @media (max-width: 1000px) {
 .project-viewport .body { grid-template-columns: 248px 1fr; }
-.project-viewport .card { width: 86%; }
+.project-viewport .card { width: 89%; }
 .project-viewport .tabs button { font-size: 10px; }
 .project-viewport .copy { padding: 14px; }
 .project-viewport .copy .cta { max-width: 100%; }
@@ -1454,7 +1454,7 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .tabs button { font-size: 12px; }
 .project-viewport .app .bar { overflow: auto; }
 .project-viewport .app .bar button { font-size: 11px; }
-.project-viewport .app .card { width: 84%; }
+.project-viewport .app .card { width: 89%; }
 .project-viewport .orientation { width: 38px; right: 6px; }
 .project-viewport .views { left: 6px; }
 .project-viewport .views button { padding: 5px 7px; }
