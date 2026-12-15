@@ -222,8 +222,8 @@ window.addEventListener('load', () => {
   }
 
   setTimeout(()=>{
-    intro.addEventListener('animationend',finish,{once:true});
-    intro.addEventListener('animationcancel',finish,{once:true});
+    intro.querySelector('.intro-curtains').addEventListener('animationend',finish,{once:true});
+    intro.querySelector('.intro-curtains').addEventListener('animationcancel',finish,{once:true});
     fallback=setTimeout(finish,950);
     intro.classList.add('reveal');
     setTimeout(showUI,300);
