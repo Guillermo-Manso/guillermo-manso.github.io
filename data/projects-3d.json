@@ -38,7 +38,9 @@
             "type": "image-compare",
             "alignment": "center",
             "backSrc": "assets/images/tanque-8x8-geometria.webp",
-            "frontSrc": "assets/images/tanque-8x8.webp"
+            "frontSrc": "assets/images/tanque-8x8.webp",
+            "frontAlt": "Modelo 3D del tanque 8×8 con acabado verde, visto en perspectiva en un entorno boscoso",
+            "backAlt": "Malla poligonal del tanque 8×8 en vista de tres cuartos sobre fondo gris"
           },
           {
             "text": "Modelado 3D del vehículo 8×8",
@@ -76,7 +78,8 @@
       "metaDescription": "Proyecto de modelado y texturizado 3D de un tanque 8×8. Observa el diseño general, sus detalles y el acabado del modelo.",
       "pageCategoryId": "three-projects-heading",
       "homeHeading": "Tanque 8×8: modelo 3D de vehículo",
-      "listingHeading": "Vehículo 8x8"
+      "listingHeading": "Vehículo 8x8",
+      "imageAlt": "Modelo 3D del tanque 8×8 con acabado verde, visto en perspectiva en un entorno boscoso"
     },
     {
       "key": "darkfiles",
@@ -116,7 +119,9 @@
             "type": "image-compare",
             "alignment": "center",
             "backSrc": "assets/images/lorena-geometria.webp",
-            "frontSrc": "assets/images/lorena-render.webp"
+            "frontSrc": "assets/images/lorena-render.webp",
+            "frontAlt": "Primer plano de Lorena, personaje femenino 3D con ojos blancos y manchas en la piel",
+            "backAlt": "Malla poligonal del rostro, el pelo y los hombros de Lorena"
           },
           {
             "text": "Diseño del personaje femenino",
@@ -154,7 +159,8 @@
       "metaDescription": "Presentación de un personaje femenino modelado en 3D, con imágenes del resultado y detalles de su diseño visual.",
       "pageCategoryId": "three-projects-heading",
       "homeHeading": "Lorena: Personaje femenino 3D",
-      "listingHeading": "Personaje femenino 3D"
+      "listingHeading": "Personaje femenino 3D",
+      "imageAlt": "Lorena, personaje femenino 3D de cabello negro y ojos blancos, vista de medio cuerpo"
     },
     {
       "key": "piedra prodedural",
@@ -195,7 +201,9 @@
             "type": "image-compare",
             "alignment": "center",
             "backSrc": "assets/images/piedra-musgo.webp",
-            "frontSrc": "assets/images/piedra.webp"
+            "frontSrc": "assets/images/piedra.webp",
+            "frontAlt": "Textura procedural de piedra gris aplicada a una esfera con relieve de adoquines",
+            "backAlt": "Textura de piedra con musgo verde entre los adoquines de la esfera 3D"
           },
           {
             "text": "Textura procedural de piedra realista",
@@ -245,7 +253,8 @@
       "metaDescription": "Textura procedural de piedra creada para videojuegos, con variantes de acabado y detalles realistas para distintos usos en escena.",
       "pageCategoryId": "three-group-texturing",
       "homeHeading": "Textura de piedra procedural",
-      "listingHeading": "Textura procedural de piedra"
+      "listingHeading": "Textura procedural de piedra",
+      "imageAlt": "Textura procedural de piedra gris aplicada a una esfera con relieve de adoquines"
     }
   ],
   "hero": {

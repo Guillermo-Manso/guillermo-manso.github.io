@@ -12,7 +12,7 @@
 
 Bugged! es un juego multijugador desarrollado con Unity. El proyecto combina lobbies, matchmaking y combate sincronizado para reunir a los jugadores en partidas online. Su desarrollo abarca tanto la conexión entre participantes como las reglas que mantienen coherente la partida mientras está en curso.
 
-Escena del juego multijugador Bugged!
+Cartel de «Se busca» con una criatura de Bugged!, juego multijugador desarrollado en Unity
 
 #### Juego multijugador: lobbies y matchmaking
 
@@ -102,7 +102,7 @@ Unity y Vuforia trabajan conjuntamente para reconocer los marcadores y mostrar c
 
 La realidad aumentada convierte la cámara en la ventana principal de la experiencia. El contenido virtual aparece asociado al marcador detectado, de modo que el jugador debe observar el espacio físico y la pantalla al mismo tiempo.
 
-Pantalla de la aplicación Búsqueda del Tesoro AR
+Tarjeta con cinco peces de Búsqueda del Tesoro AR, aplicación de realidad aumentada
 
 [Vídeo](https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7415017004341972992?compact=1)
 
@@ -126,7 +126,9 @@ El resultado es una aplicación móvil que une realidad aumentada, objetos 3D y 
 
 Este proyecto presenta el modelado 3D de un tanque 8×8. La vista principal permite apreciar la silueta del vehículo, sus proporciones y el acabado de los materiales. La comparación con la geometría ofrece otra lectura del modelo y de sus volúmenes. En la imagen se distinguen la torreta, el cañón, las superficies del blindaje y el tren de orugas, elementos que ayudan a leer la escala y la orientación del vehículo.
 
-Render del tanque 8×8 comparado con la vista de geometría
+Modelo 3D del tanque 8×8 con acabado verde, visto en perspectiva en un entorno boscoso
+
+Malla poligonal del tanque 8×8 en vista de tres cuartos sobre fondo gris
 
 #### Modelado 3D del vehículo 8×8
 
@@ -146,7 +148,9 @@ La comparación entre render y geometría reúne el resultado y la construcción
 
 Lorena es un personaje femenino modelado en 3D. Esta página presenta el render del personaje y una vista de su geometría para mostrar tanto su apariencia como la construcción del modelo. El render se acompaña con la vista de geometría, de modo que la ficha no se limita al resultado final y también deja ver la forma general de la malla.
 
-Render del personaje Lorena comparado con la vista de geometría
+Primer plano de Lorena, personaje femenino 3D con ojos blancos y manchas en la piel
+
+Malla poligonal del rostro, el pelo y los hombros de Lorena
 
 #### Diseño del personaje femenino
 
@@ -166,7 +170,9 @@ La ficha se centra en presentar el personaje y su diseño de forma clara. Un gir
 
 Textura procedural de piedra creada para videojuegos. El material presenta una superficie rocosa con variación de formas, relieve y acabado, aplicada sobre un objeto 3D para apreciar su lectura en volumen.
 
-Textura procedural de piedra aplicada sobre un objeto 3D
+Textura procedural de piedra gris aplicada a una esfera con relieve de adoquines
+
+Textura de piedra con musgo verde entre los adoquines de la esfera 3D
 
 #### Textura procedural de piedra realista
 
