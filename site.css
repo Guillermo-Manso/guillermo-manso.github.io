@@ -1341,17 +1341,23 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .axis { position: absolute; bottom: 15px; left: 20px; }
 .project-viewport .persp { position: absolute; bottom: 14px; font: 12px Consolas; color: rgb(224, 229, 234); }
 .project-viewport .card { width: 74%; max-width: 694px; display: grid; grid-template-columns: 47% 53%; position: relative; background: rgb(242, 242, 242); color: rgb(9, 31, 54); box-shadow: rgba(17, 25, 34, 0.333) 0px 12px 30px; margin-top: 12px; }
-.project-viewport .card::before { content: ""; pointer-events: none; position: absolute; inset: -8px; --c: linear-gradient(#88e4fa 0 0); background-image: ; background-position-x: ; background-position-y: ; background-attachment: ; background-origin: ; background-clip: ; background-color: ; background-size: 18px 2px, 18px 2px, 18px 2px, 18px 2px, 2px 18px, 2px 18px, 2px 18px, 2px 18px; background-repeat: no-repeat; }
+.project-viewport .card::before {
+  content:""; position:absolute; inset:-8px; pointer-events:none;
+  --corner:linear-gradient(#88e4fa 0 0);
+  background:
+    var(--corner) top left, var(--corner) top right,
+    var(--corner) bottom left, var(--corner) bottom right,
+    var(--corner) top left, var(--corner) top right,
+    var(--corner) bottom left, var(--corner) bottom right;
+  background-size:18px 2px,18px 2px,18px 2px,18px 2px,2px 18px,2px 18px,2px 18px,2px 18px;
+  background-repeat:no-repeat;
+}
 .project-viewport img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; align-self: center; background: rgb(51, 51, 51); }
 .project-viewport .copy { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
 .project-viewport .tag { font-size: 11px; letter-spacing: 1.5px; font-weight: 700; color: rgb(0, 81, 134); text-transform: uppercase; }
 
 .project-viewport .copy p { font-size: 15px; line-height: 1.55; color: rgb(52, 72, 90); margin: 13px 0px 23px; }
 .project-viewport .copy .cta { height: 42px; width: 218px; }
-.project-viewport .status { gap: 10px; background: rgb(48, 53, 58); padding: 0px 14px; border-top: 2px solid rgb(30, 35, 41); height: 35px; font-size: 12px; color: rgb(185, 195, 203); }
-.project-viewport .dot { background: rgb(118, 216, 173); border-radius: 50%; width: 7px; height: 7px; }
-.project-viewport .status b { color: rgb(243, 245, 247); font-weight: 500; }
-.project-viewport .pagenum { font: 12px Consolas; letter-spacing: 1px; }
 .project-viewport .grid-off #grid { display: none; }
 .project-viewport .bar button { padding: 5px; }
 .project-viewport .bar button[aria-pressed="true"] { color: rgb(142, 223, 255); background: rgb(40, 94, 133); }
@@ -1377,7 +1383,6 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .row { height: 32px; }
 .project-viewport .row::before { display: none; }
 .project-viewport .copy .cta { max-width: 100%; margin: 0px; }
-.project-viewport .status { font-size: 11px; }
 }
 @media (max-width: 590px) {
 .project-viewport .card { display: block; width: 78%; }
@@ -1407,7 +1412,6 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .card { width: 72%; margin: 0px; }
 .project-viewport .copy { padding: 23px; }
 .project-viewport .copy p { font-size: 14px; }
-.project-viewport .status { background: rgb(61, 61, 61); }
 .project-viewport .orientation { opacity: 0.85; top: 17px; right: 17px; }
 .project-viewport .views { top: 14px; left: 14px; background: rgba(40, 40, 40, 0.6); }
 .project-viewport .views .active { background: rgb(72, 108, 128); }
@@ -1457,7 +1461,7 @@ body.page-home .planet-selection .featured-card{box-shadow:0 12px 30px #091f3614
 .project-viewport .axis { left: 7px; }
 }
 .project-viewport .app {font:13px "Segoe UI",sans-serif}
-.project-viewport .bar,.project-viewport .row,.project-viewport .folder,.project-viewport .status,.project-viewport .views,.project-viewport .search,.project-viewport .app .shelf {display:flex;align-items:center}
+.project-viewport .bar,.project-viewport .row,.project-viewport .folder,.project-viewport .views,.project-viewport .search,.project-viewport .app .shelf {display:flex;align-items:center}
 .project-viewport .app .bar,.project-viewport .app .shelf{font-size:12px}
 .project-viewport .card .art{display:block;align-self:center}
 .project-viewport .art img{aspect-ratio:auto;height:auto}
@@ -1468,7 +1472,10 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 .project-viewport .row{height:auto;min-height:30px}
 .project-viewport aside{overflow:auto}
 .project-viewport .view {min-height:0}
-.project-viewport .scene{overflow:auto}
+.project-viewport .scene{overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y pinch-zoom}
+.project-viewport .scene.orbiting,.project-viewport .scene.orbiting *{cursor:grabbing}
+.project-viewport .scene img{-webkit-user-drag:none}
+.project-viewport .scene :is(.orientation,.axis,.views,.persp){z-index:2}
 .project-viewport .card{min-width:0}
 .project-viewport .copy{min-width:0;overflow-wrap:anywhere}
 @media(min-width:821px){.project-viewport .body{grid-template-rows:minmax(0,1fr)}}

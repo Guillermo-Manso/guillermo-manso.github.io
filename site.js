@@ -633,11 +633,11 @@ function initHomeViewport(items){
 <div class="view"><div class="bar"></div><div class="shelf"></div><div class="scene">
 <svg id="grid" viewBox="0 0 940 500" preserveAspectRatio="none"></svg>
 <div class="views"><button id="render" class="active"></button><button id="alt"></button></div>
-<svg class="orientation" width="66" height="67" viewBox="0 0 66 67"><g stroke="#283541"><path fill="#aab4bf" d="M4 17L31 5l30 11-27 13Z"/><path fill="#83919e" d="M4 17l30 12v32L4 47Z"/><path fill="#627282" d="M34 29l27-13v31L34 61Z"/></g><g font-family="Arial" font-weight="bold" font-size="8" text-anchor="middle" fill="#192b3a"><text transform="translate(33,20) skewX(-25)">TOP</text><text transform="translate(19 42) skewY(22)">FRONT</text><text transform="translate(48 42) skewY(-27)">RIGHT</text></g></svg>
-<div class="card"><a class="art"><img loading="lazy" alt=""></a><div class="copy"><div class="tag"></div><h3><a></a></h3><p></p><a class="featured-all"></a></div></div>
-<svg class="axis" width="65" height="66" viewBox="0 0 65 66"><g fill="none" stroke-width="2.5"><path d="M24 42V12" stroke="#88dc68"/><path d="M24 42l28 8" stroke="#ff847f"/><path d="M24 42L7 55" stroke="#60b6ff"/></g><g font-family="Arial" font-size="11" font-weight="bold"><text x="20" y="10" fill="#88dc68">Y</text><text x="54" y="55" fill="#ff847f">X</text><text x="1" y="65" fill="#60b6ff">Z</text></g></svg><span class="persp">persp</span>
+<svg class="orientation" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"></svg>
+<div class="card" aria-live="polite"><a class="art"><img loading="lazy" alt=""></a><div class="copy"><div class="tag"></div><h3><a></a></h3><p></p><a class="featured-all"></a></div></div>
+<svg class="axis" width="65" height="65" viewBox="0 0 72 72" aria-hidden="true"></svg><span class="persp">persp</span>
 </div></div></div>
-<div class="status" aria-live="polite"><span class="dot"></span><b id="selected"></b><span>·</span><span id="status"></span><div class="spacer"></div><span class="pagenum" id="page"></span></div></div>`;
+</div>`;
  const cube='M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10',ball='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2Q2 12 12 22Q22 12 12 2M2 12Q12 17 22 12M2 12Q12 7 22 12',grid='M2 2H22V22H2ZM9 2V22M15 2V22M2 9H22M2 15H22';
 function icon(d,w=17){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'}
 $('#folder').innerHTML='<svg width="17" height="16"><path fill="#dbb773" d="M0 2h7l2 2h8v10H0Z"/><path fill="#f3d695" d="M0 6h17v8H0Z"/></svg>';
@@ -655,31 +655,101 @@ $('#render').classList.toggle('active',!back);$('#alt').classList.toggle('active
  if(src)projectImage(img,src,()=>{img.hidden=true});
  $('#render').setAttribute('aria-pressed',!back);
  $('#alt').setAttribute('aria-pressed',back);$('img').alt=a.name+' · '+(back?$('#alt'):$('#render')).textContent;
-$('#selected').textContent=a.name;$('#status').textContent=back?$('#alt').textContent:'Render';$('#page').textContent=String(i+1).padStart(2,'0')+' / '+String(data.length).padStart(2,'0')}
+}
 data.forEach((a,i)=>{let b=document.createElement('button');b.className='row';b.innerHTML=icon(data[i].material?ball:cube);b.append(a.name);b.onclick=()=>choose(i);$('#rows').append(b)});choose(0);
 $('#render').onclick=()=>choose(current);$('#alt').onclick=()=>choose(current,true);$('.folder').onclick=()=>{let h=$('#rows').hidden=!$('#rows').hidden;$('#chev').textContent=h?'▸':'▾';$('.folder').setAttribute('aria-expanded',!h)};
 function controls(){
 const scene=$('.scene'),app=$('.app'),g=$('#grid');
 let tab=0;
-const defaults={angle:0,palette:0,light:1,grid:true,axis:true,cube:true,label:true,frame:true,details:20,plain:false,wide:false,shelf:true};
+const defaults={angle:0,yaw:0,pitch:0,palette:0,light:1,grid:true,axis:true,cube:true,label:true,frame:true,details:20,plain:false,wide:false,shelf:true};
 let st={...defaults,compact:false,icons:true,flat:false,sort:false,filter:0};
+
+const card=$('.card'),cubeView=$('.orientation'),axes=$('.axis');
+const radians=Math.PI/180;
+let drag=null,frame=0,blockClick=false;
 function mesh(){
  const w=scene.clientWidth,h=scene.clientHeight;
- g.setAttribute('viewBox',`0 0 ${w} ${h}`);
- const n=st.details,r=Math.min(w*.49,h*(st.angle===2?.46:.97)),depth=st.angle===0?.27:0,tilt=st.angle===2?1:.48;
- const project=(x,z)=>{
- let u=st.angle===2?x:(x-z)/2,v=st.angle===2?z:(x+z)/2,k=1-depth*v;
- return [w/2+r*u/k,h/2+r*tilt*(v/k-depth/(1-depth**2))].join(' ')
- };
- let s='';
- for(let i=-n;i<=n;i++){
- const a=i/n;
- s+=`<path stroke-width="${i===0?1.7:i%5===0?1:.7}" d="M${project(a,-1)}L${project(a,1)}M${project(-1,a)}L${project(1,a)}"/>`
+ if(!w||!h)return;
+ const [yaw,pitch]=[[-33,25],[-45,35.264],[0,90]][st.angle].map(v=>v*radians);
+ const cx=Math.cos(pitch),sx=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
+ const ax=st.pitch*radians,ay=st.yaw*radians;
+ const ca=Math.cos(ax),sa=Math.sin(ax),cb=Math.cos(ay),sb=Math.sin(ay);
+ // Las tres vistas comparten coordenadas de pantalla. La tarjeta arranca paralela a la cámara.
+ function rotate(x,y,z){
+   const u=cy*x+sy*z,d=cy*z-sy*x,v=cx*y+sx*d,t=cx*d-sx*y;
+   const depth=cb*t-sb*u;
+   return [cb*u+sb*t,ca*v-sa*depth,sa*v+ca*depth];
  }
- g.innerHTML=`<g stroke="${st.light===0?'#8899a6':'#111b24'}" opacity="${st.light===0?.4:.52}">${s}</g>`;
+ card.style.transform=`perspective(${Math.max(950,w*1.5)}px) rotateX(${st.pitch}deg) rotateY(${st.yaw}deg)`;
+ g.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const perspective=st.angle===0?.215:0;
+ const point=(x,z)=>{
+   const [u,v,d]=rotate(x,0,z),k=1-perspective*d;
+   return [u/k,v/k];
+ };
+ const corners=[point(-1,-1),point(-1,1),point(1,-1),point(1,1)];
+ const bounds=[0,1].map(i=>corners.map(p=>p[i]));
+ const mins=bounds.map(a=>Math.min(...a)),spans=bounds.map((a,i)=>Math.max(...a)-mins[i]);
+ const scale=Math.min(.97*w/spans[0],.92*h/spans[1]);
+ const project=(x,z)=>point(x,z).map((v,i)=>((i?h:w)/2+(v-mins[i]-spans[i]/2)*scale).toFixed(2)).join(' ');
+ let lines='';
+ for(let i=-st.details;i<=st.details;i++){
+   const a=i/st.details;
+   lines+=`<path stroke-width="${i===0?1.7:i%5===0?1:.7}" d="M${project(a,-1)}L${project(a,1)}M${project(-1,a)}L${project(1,a)}"/>`;
+ }
+ g.innerHTML=`<g stroke="${st.light===0?'#8899a6':'#111b24'}" opacity="${st.light===0?.4:.52}">${lines}</g>`;
+ const X=rotate(1,0,0),Y=rotate(0,1,0),Z=rotate(0,0,1),neg=a=>a.map(v=>-v);
+ const faces=[
+  ['FRONT',Z,X,Y,'#a5b3bf'],['BACK',neg(Z),neg(X),Y,'#8797a6'],
+  ['RIGHT',X,neg(Z),Y,'#8294a5'],['LEFT',neg(X),Z,Y,'#8294a5'],
+  ['TOP',neg(Y),X,Z,'#d0dbe4'],['BOTTOM',Y,X,neg(Z),'#a4b2be']
+ ];
+ cubeView.innerHTML=faces.filter(([,n])=>n[2]>.0001).map(([name,n,u,v,color])=>{
+   const matrix=[u[0],u[1],v[0],v[1],36+20*n[0],36+20*n[1]].join(' ');
+   return `<g transform="matrix(${matrix})"><rect x="-20" y="-20" width="40" height="40" fill="${color}" stroke="#283541" vector-effect="non-scaling-stroke"/><text y="3" font-family="Arial" font-weight="bold" text-anchor="middle" font-size="9" fill="#192b3a">${name}</text></g>`;
+ }).join('');
+ axes.innerHTML=[X,neg(Y),Z].map(([x,y],i)=>{
+   const color=['#ff847f','#88dc68','#60b6ff'][i];
+   return Math.hypot(x,y)<.22?'':`<path stroke="${color}" stroke-width="2.5" d="M36 36l${24*x} ${24*y}"/><text x="${36+31*x}" y="${40+31*y}" fill="${color}" font-size="11" font-weight="bold" text-anchor="middle">${'XYZ'[i]}</text>`;
+ }).join('');
 }
-new ResizeObserver(mesh).observe(scene);
-const options={},toggle=(id,label)=>options[id]=[label,()=>st[id],()=>st[id]=!st[id]],choice=(id,key,val,label)=>options[id]=[label,()=>st[key]===val,()=>st[key]=val],action=(id,label,fn)=>options[id]=[label,()=>false,fn];
+function redraw(){
+ if(!frame)frame=requestAnimationFrame(()=>{frame=0;mesh()});
+}
+scene.addEventListener('dragstart',e=>e.preventDefault());
+scene.addEventListener('pointerdown',e=>{
+ blockClick=false;
+ if(!e.isPrimary||e.button!==0||e.target.closest('button,.views'))return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:st.yaw,pitch:st.pitch};
+});
+scene.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId||!(e.buttons&1))return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!blockClick){
+   if(Math.hypot(dx,dy)<6)return;
+   scene.setPointerCapture(e.pointerId);
+   scene.classList.add('orbiting');
+   blockClick=true;
+ }
+ const limit=(v,n)=>Math.max(-n,Math.min(n,v));
+ const small=scene.clientWidth<600;
+ st.yaw=limit(drag.yaw+dx*.13,small?11:20);
+ st.pitch=limit(drag.pitch-dy*.11,small?8:13);
+ redraw();
+});
+function endDrag(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ drag=null;
+ scene.classList.remove('orbiting');
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(type,endDrag);
+scene.addEventListener('click',e=>{
+ if(blockClick&&e.detail>0){e.preventDefault();e.stopImmediatePropagation()}
+ blockClick=false;
+},true);
+new ResizeObserver(redraw).observe(scene);
+
+const options={},toggle=(id,label)=>options[id]=[label,()=>st[id],()=>st[id]=!st[id]],choice=(id,key,val,label)=>options[id]=[label,()=>st[key]===val,()=>{st[key]=val;if(key==="angle")st.yaw=st.pitch=0}],action=(id,label,fn)=>options[id]=[label,()=>false,fn];
 for(const [k,v] of Object.entries({grid:'Cuadrícula',axis:'Ejes XYZ',cube:'Cubo de orientación',label:'Nombre de vista',frame:'Marco de selección',plain:'Vista limpia',wide:'Ocultar panel izquierdo',shelf:'Barra de herramientas',compact:'Filas compactas',icons:'Iconos de proyecto',flat:'Lista sin carpeta',sort:'Orden alfabético'}))toggle(k,v);
 for(const [k,labels] of Object.entries({angle:['Perspectiva','Isométrica','Superior'],palette:['Gris Maya','Azul profundo','Grafito','Arena'],light:['Tenue','Normal','Intensa'],filter:['Todos los proyectos','Solo modelos','Solo materiales']}))labels.forEach((v,i)=>choice(k+i,k,i,v));
 [10,20,30].forEach(n=>choice('d'+n,'details',n,`${n*2} × ${n*2} celdas`));
@@ -725,7 +795,7 @@ tab=i;$('#tree').hidden=!!i;const s=$('#settings');s.hidden=!i;s.replaceChildren
 root.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));
 if(i===1){s.innerHTML='<b>Vista y densidad de la cuadrícula</b>';items(s,'angle0 angle1 angle2 d10 d20 d30 reset')}
 if(i===2){s.innerHTML='<b>Elementos del visor</b>';items(s,'grid axis cube label frame shelf')}
-if(i===3){s.innerHTML='<b>Cómo usar el visor</b><p>Elige un proyecto en el Outliner. Cambia el render por su geometría o compara los acabados del material.</p><p>Los menús de la derecha modifican el entorno. En View puedes restaurarlo. Pulsa Esc para cerrar un menú.</p>';s.append(button('← Volver al Outliner',()=>setTab(0)))}
+if(i===3){s.innerHTML='<b>Cómo usar el visor</b><p>Elige un proyecto en el Outliner. Cambia el render por su geometría o compara los acabados del material.</p><p>Arrastra en el visor para girar la tarjeta. Elige una vista para centrarla de nuevo. En View puedes restaurarlo. Pulsa Esc para cerrar un menú.</p>';s.append(button('← Volver al Outliner',()=>setTab(0)))}
 }
 root.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>setTab(i));
 function update(){
