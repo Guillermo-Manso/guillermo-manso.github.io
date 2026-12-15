@@ -147,28 +147,36 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
     display: block;
   }
   body.page-home .intro-img { transform:translate(-50%,-50%) }
-  .intro-img--left { clip-path:inset(0 50% 0 0); --travel:-140vw }
-  .intro-img--right { clip-path:inset(0 0 0 50%); --travel:140vw }
-  #intro.reveal .intro-img { animation:logo-split .72s cubic-bezier(.6,0,.35,1) both }
+  #intro {
+    --opening: .72s cubic-bezier(.6,0,.35,1) both;
+    --travel:calc(65vw + 4px);
+  }
+  .intro-img--left { clip-path:inset(0 50% 0 0); --offset:calc(-1 * var(--travel)) }
+  .intro-img--right { clip-path:inset(0 0 0 50%); --offset:var(--travel) }
+  #intro.reveal .intro-img { animation:logo-split var(--opening) }
   @keyframes logo-split {
     from { transform:translate(-50%,-50%) }
-    to { transform:translate(calc(-50% + var(--travel)),-50%) }
+    to { transform:translate(calc(-50% + var(--offset)),-50%) }
   }
   /* Dos máscaras simétricas. Solo cambia su posición, nunca la de las partículas. */
-  body.page-home #intro.reveal .intro-curtains {
-    --wipe:linear-gradient(to right,#000 25%,transparent 32%),
-           linear-gradient(to left,#000 25%,transparent 32%);
+  body.page-home #intro .intro-curtains {
+    --wipe:linear-gradient(to right,#000 18%,transparent 32%),
+           linear-gradient(to left,#000 18%,transparent 32%);
     -webkit-mask:var(--wipe);
     mask:var(--wipe);
     -webkit-mask-size:200% 100%;
     mask-size:200% 100%;
     -webkit-mask-repeat:no-repeat;
     mask-repeat:no-repeat;
-    animation:home-reveal .72s cubic-bezier(.6,0,.35,1) both;
+    -webkit-mask-position:0 0,100% 0;
+    mask-position:0 0,100% 0;
+  }
+  body.page-home #intro.reveal .intro-curtains {
+    animation:home-reveal var(--opening);
   }
   @keyframes home-reveal {
     from { -webkit-mask-position:0 0,100% 0; mask-position:0 0,100% 0 }
-    to { -webkit-mask-position:65% 0,35% 0; mask-position:65% 0,35% 0 }
+    to { -webkit-mask-position:calc(-1 * var(--travel)) 0,calc(100% + var(--travel)) 0; mask-position:calc(-1 * var(--travel)) 0,calc(100% + var(--travel)) 0 }
   }
   @supports not ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))) {
     body.page-home #intro.reveal .intro-curtains { animation-name:home-fade }
@@ -1241,12 +1249,6 @@ a, a * { text-decoration: none; }
 .project-planet{display:grid;position:relative;grid-template-columns:53% 43%;justify-content:space-between;align-items:center;row-gap:20px;isolation:isolate}
 .planet-stage{position:relative;aspect-ratio:1;touch-action:pinch-zoom;user-select:none;cursor:grab}
 .planet-stage:active{cursor:grabbing}
-.planet-stage::before{
-  content:"";position:absolute;inset:-18px;pointer-events:none;
-  background:radial-gradient(circle closest-side,
-    transparent calc(96% - 18px),rgba(9,31,54,.46) calc(98% - 18px),
-    rgba(33,130,191,.24) calc(100% - 18px),transparent 100%);
-}
 .planet-stage canvas{
   opacity:.92;border-radius:50%;
   --rim:radial-gradient(circle closest-side,#000 97%,transparent 100%);
