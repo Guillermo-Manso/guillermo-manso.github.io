@@ -1588,7 +1588,7 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 .site-footer__brand img {object-fit:contain;flex:none}
 .site-footer__brand small {display:block;margin-top:6px;font:400 14px/1.5 Inter,sans-serif;color:#bcd4e5}
 .site-footer__social {display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.site-footer__social a {border:1px solid transparent;display:grid;place-items:center;width:40px;height:40px;background:var(--offwhite);border-radius:8px}
+.site-footer__social a {border:1px solid transparent;display:grid;place-items:center;width:40px;height:40px;background:transparent;border-radius:8px}
 .site-footer__social img {display:block;width:26px;height:26px;object-fit:contain}
 
 .site-footer__brand:hover img {filter:drop-shadow(0 0 8px var(--blue))}
