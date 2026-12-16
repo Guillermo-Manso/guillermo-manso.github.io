@@ -14,11 +14,6 @@
       nav.append(item);
     }
     footer.querySelector('time').textContent=new Date().getFullYear();
-    footer.querySelector('button').onclick=()=>{
-      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      const first=document.querySelector('.wrapper a[href]')||slot.querySelector('a');
-      first?.focus({preventScroll:true});
-    };
     // Las dos familias de líneas comparten vértices para formar una superficie continua.
     const mesh=footer.querySelector('svg');
     const path=document.createElementNS(mesh.namespaceURI,'path');
