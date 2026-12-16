@@ -650,15 +650,17 @@ function initHomeViewport(items){
      if(child)return child;
    }
  }
- const data=items.map(item=>{
+ const projects=items.map(item=>{
    const pair=comparison(item.pageContent?.blocks);
    const material=/procedural|texturizado/i.test(item.category||'');
    const pics=pair?[pair.frontSrc,pair.backSrc]:[item.carouselImages?.[0]||item.image,item.carouselImages?.[1]];
    return {...item,pics,material,secondary:item.detailPage==='/3d/textura-procedural'?'Con musgo':pair&&!material?'Geometría':'Otra vista'};
  });
+ const texture=projects.find(a=>a.detailPage==='/3d/textura-procedural'&&a.pics.every(Boolean)&&projects.length>1);
+ const data=projects.filter(a=>a!==texture);
  root.innerHTML=`<div class="app">
 <div class="body"><aside><div class="tabs"><button>Outliner</button><button>Tool Settings</button><button>Component Editor</button></div><div id="tree"><div class="menus"></div><label class="search"><span id="lens"></span><input type="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto"></label>
-<button class="folder" aria-expanded="true"><span id="chev">▾</span><span id="folder"></span>Proyectos 3D</button><div id="rows"></div><p id="empty" hidden>Sin resultados</p></div><div id="settings" hidden></div></aside>
+<button class="folder" aria-expanded="true"><span id="chev">▾</span><span id="folder"></span>Modelado</button><div id="rows"></div><p id="empty" hidden>Sin resultados</p></div><div id="settings" hidden></div></aside>
 <div class="view"><div class="bar"></div><div class="shelf"></div><div class="scene">
 <svg id="grid" viewBox="0 0 940 500" preserveAspectRatio="none"></svg>
 <div class="views"><button id="render" class="active"></button><button id="alt"></button></div>
@@ -819,6 +821,11 @@ const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const q=normal($('input').value.trim());
 let count=0;
 rows.forEach((b,i)=>{const material=data[i].material;b.hidden=!normal(b.textContent).includes(q)||(st.filter===1&&material)||(st.filter===2&&!material);if(!b.hidden)count++});
+const folder=$('#textureFolder');
+if(folder){
+ folder.hidden=st.filter===1||!normal('Texturizado '+texture.name).includes(q);
+ if(!folder.hidden)count++;
+}
 $('#empty').hidden=count>0;
 }
 $('input').oninput=()=>{if($('#rows').hidden)$('.folder').click();filter()};
@@ -843,6 +850,40 @@ $('#rows').append(...(st.sort?[...rows].sort((a,b)=>a.textContent.localeCompare(
 }
 update()
 }
+function painter(){
+const go=document.createElement('button'), f=$('#folder').innerHTML
+go.id='textureFolder';go.className='folder';go.innerHTML='▸ '+f+' Texturizado';$('#rows').after(go)
+const panel=document.createElement('div');panel.id='paint';panel.hidden=true;$('.app').after(panel)
+panel.innerHTML=`<div class="topP"><strong>Pt</strong> Substance 3D Painter <span> / </span> Piedra procedural <button id="resetP">↺ Restablecer</button></div>
+<div class="leftP"><b>Texture Set List</b><button id="backP">▸ ${f} Modelado</button><button id="openP" aria-expanded="true">▾ ${f} Texturizado</button><div id="stoneP">${icon(ball)} Piedra procedural</div><b>Layers</b><button id="eyeP">${icon('M1 12Q12 -4 23 12Q12 28 1 12M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0')}<img> Musgo <output></output></button><div class="baseP">${icon('M6 10V7a6 6 0 0 1 12 0v3M4 10H20V22H4Z')}<img> Piedra base</div></div>
+<div class="stageP"><div class="barP"><button id="splitP">${icon('M2 3H22V21H2ZM12 1V23')} Comparar</button><select aria-label="Canal"><option>Material</option><option>Escala de grises</option><option>Color suave</option></select></div><div class="orbP"><img alt="Piedra procedural"><img alt="Capa de musgo"></div><a href="/3d/textura-procedural">Ver proyecto ↗</a></div>
+<div class="rightP"><div class="tabsP"><button>Properties</button><button>Texture Set Settings</button></div><section><b>Fill · Musgo</b></section><section hidden><b>Viewport</b></section></div>
+`
+const q=s=>panel.querySelector(s),imgs=panel.querySelectorAll('img')
+imgs.forEach((img,i)=>{img.alt=['','',texture.name,texture.name+' con musgo'][i];projectImage(img,texture.pics[[1,0,0,1][i]],null,i<2?480:960)})
+q('select').setAttribute('aria-label','Vista simulada')
+q('#eyeP').setAttribute('aria-label','Mostrar capa de musgo')
+const tabs=panel.querySelectorAll('.tabsP button'),sections=panel.querySelectorAll('section')
+tabs.forEach((t,i)=>t.onclick=()=>tabs.forEach((u,j)=>{u.classList.toggle('selP',i===j);sections[j].hidden=i!==j}))
+const inputs=['Opacidad','Luminosidad','Contraste','Saturación','Zoom','Fondo'].map((name,i)=>{
+let l=document.createElement('label');l.innerHTML=name+`<output></output><input type="range" min="${[0,50,50,0,60,10][i]}" max="${[100,160,160,200,125,85][i]}" value="${[100,100,100,100,100,15][i]}">`;sections[+(i>=4)].append(l);let r=l.lastChild;r.oninput=draw;return r})
+let visible=true,split=false
+function draw(){
+let [a,b,c,d,z,h]=inputs.map(r=>{r.previousSibling.value=r.value+'%';return +r.value})
+q('#eyeP output').value=(visible?a:0)+'%';q('#eyeP svg').style.opacity=visible?1:.25;q('#eyeP').setAttribute('aria-pressed',visible)
+imgs[3].style.opacity=visible?a/100:0;imgs[3].style.clipPath=split?'inset(0 0 0 50%)':'none'
+q('#splitP').classList.toggle('selP',split)
+q('.orbP').style.transform=`scale(${z/100})`;q('.stageP').style.background=`radial-gradient(circle,hsl(0 0% ${h+10}%),hsl(0 0% ${h-4}%))`
+q('.orbP').style.filter=`brightness(${b}%) contrast(${c}%) saturate(${d}%) ${['','grayscale(1)','contrast(.75) brightness(1.2)'][q('select').selectedIndex]}`
+}
+q('select').onchange=draw;q('#eyeP').onclick=()=>{visible=!visible;draw()};q('#splitP').onclick=()=>{split=!split;draw()}
+q('#openP').onclick=e=>{let v=q('#stoneP').hidden=!q('#stoneP').hidden;e.currentTarget.setAttribute('aria-expanded',!v);e.currentTarget.firstChild.data=v?'▸ ':'▾ '}
+q('#resetP').onclick=()=>{visible=true;split=false;inputs.forEach(r=>r.value=r.defaultValue);q('select').selectedIndex=0;tabs[0].click();draw()}
+q('#resetP').click()
+go.onclick=()=>{$('.app').hidden=true;panel.hidden=false;q('#backP').focus({preventScroll:true})}
+q('#backP').onclick=()=>{panel.hidden=true;$('.app').hidden=false;go.focus({preventScroll:true})}
+}
+if(texture)painter();
 controls();
 }
 
