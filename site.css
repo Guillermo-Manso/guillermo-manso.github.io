@@ -1587,6 +1587,10 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 .site-footer__brand {gap:14px;color:inherit;font:700 clamp(20px,1.8vw,26px)/1.2 var(--heading-font)}
 .site-footer__brand img {object-fit:contain;flex:none}
 .site-footer__brand small {display:block;margin-top:6px;font:400 14px/1.5 Inter,sans-serif;color:#bcd4e5}
+.site-footer__social {display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.site-footer__social a {display:grid;place-items:center;width:40px;height:40px;background:var(--offwhite);border-radius:8px}
+.site-footer__social img {display:block;width:26px;height:26px;object-fit:contain}
+.site-footer__social a:is(:hover,:focus-visible) {outline:2px solid #72b8e3;outline-offset:3px}
 .site-footer__brand:hover img {filter:drop-shadow(0 0 8px var(--blue))}
 .site-footer .footer-label {
   display:flex;color:var(--offwhite);font:600 12px/1.4 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;
