@@ -262,7 +262,20 @@ h6{font-size:var(--heading-h6);font-weight:600;line-height:1.4;letter-spacing:0}
   body.page-home .trap-btn--center{ width: clamp(155px,20vw,240px); height: clamp(155px,19vw,225px); }
 
   body.page-home .trap-btn svg{ width: 100%; height: 100%; overflow: visible; display: block; }
-  body.page-home .trap-face-main{ transition: filter .11s ease; }
+  @media(prefers-reduced-motion:no-preference){
+  body.page-home.ui-visible .trap-btn:not(:hover):not(:focus-visible)::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(112deg,transparent 36%,#399fed24 46%,#bdeaff52 50%,#399fed24 54%,transparent 64%) 140% 0/300% 100% no-repeat;
+    animation:hero-shine 3s ease-in-out infinite;
+  }
+  body.page-home.ui-visible .trap-btn:nth-child(2)::after{animation-delay:.2s}
+  body.page-home.ui-visible .trap-btn:nth-child(3)::after{animation-delay:.4s}
+}
+@keyframes hero-shine{
+  0%{background-position:140% 0}
+  52%,100%{background-position:-40% 0}
+}
+body.page-home .trap-face-main{ transition: filter .11s ease; }
   body.page-home .trap-face-gloss{ opacity: .9; transition: opacity .11s ease; }
 
   body.page-home .trap-label{
@@ -1208,20 +1221,17 @@ body.page-home .corner--bl,body.page-home .corner--br{display:none}
 @keyframes down{0%,30%,68%,100%{transform:none}47%{transform:translateY(4px);filter:brightness(1.7)}}
 .hero-scroll-cue:hover{filter:brightness(1.35)}
 #route{position:fixed;z-index:60;top:50%;right:clamp(16px,3vw,64px);transform:translateY(-50%);color:#a1b7cf;--hi:#f4fbff;--a:#77d6ff;--bg:#16223a}
-#route a{height:51px;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;font:500 13px 'Segoe UI',sans-serif}
-#route small{width:18px;font:12px Consolas}
+#route{--step:clamp(82px,14svh,148px)}
+#route a{height:var(--step);display:grid;place-items:center;width:32px;color:inherit}
 #route i{width:9px;height:9px;background:var(--bg);border:1px solid currentColor;transform:rotate(45deg);transition:.25s}
 #route a:is(:hover,[aria-current]){color:var(--hi)}
 #route a:is(:hover,[aria-current]) i{background:var(--a);box-shadow:0 0 12px var(--a);border-color:var(--a)}
-#route a[aria-current] small{color:var(--a)}
-#route .track{position:absolute;left:36px;width:1px;top:25px;bottom:25px;background:#7692ad75;z-index:-1}
+#route .track{position:absolute;left:calc(50% - .5px);width:1px;inset-block:calc(var(--step) / 2);background:#7692ad75;z-index:-1;pointer-events:none}
 #route .track:before{content:'';display:block;height:var(--progress,0%);background:var(--a)}
 #route.light{--hi:#091f36;--a:#005186;--bg:#f2f2f2;color:#536879}
-@media(max-width:1600px){#route.light{right:7px}#route.light span,#route.light small{display:none}#route.light .track{left:4px}}
-@media(max-width:1150px){#route span{display:none}}
-@media(max-width:850px){#route small{display:none}#route .track{left:4px}#route{right:10px}}
+@media(max-width:1600px){#route.light{right:0}}
 @media(max-height:760px) and (min-width:601px){body.page-home .wrapper{gap:17px;padding:17px 0}.hero-scroll-cue{gap:8px}.signal svg{height:13px}body.page-home .header{gap:5px}}
-@media(max-width:600px){body.page-home .wrapper{padding:32px 12px 20px;gap:15px;justify-content:flex-start;padding-top:clamp(35px,8svh,85px)}body.page-home .featured-section{padding-top:25px}.desk{display:none}.touch{display:block}.hint-scroll{font-size:10px;letter-spacing:.15em}.hero-scroll-cue{width:min(76vw,290px);gap:10px;margin-top:auto;margin-bottom:3vh}.signal svg{height:12px}#route a{height:44px;width:26px;justify-content:center}#route,#route.light{right:0}#route .track,#route.light .track{left:12.5px;top:22px;bottom:22px}body.page-home .featured-heading{padding-right:22px}}
+@media(max-width:600px){body.page-home .wrapper{padding:32px 12px 20px;gap:15px;justify-content:flex-start;padding-top:clamp(35px,8svh,85px)}body.page-home .featured-section{padding-top:25px}.desk{display:none}.touch{display:block}.hint-scroll{font-size:10px;letter-spacing:.15em}.hero-scroll-cue{width:min(76vw,290px);gap:10px;margin-top:auto;margin-bottom:3vh}.signal svg{height:12px}#route,#route.light{right:0;--step:clamp(64px,11svh,104px)}#route a{width:24px}body.page-home .featured-heading{padding-right:22px}}
 @media(prefers-reduced-motion:reduce){.signal svg,.signal .ray{animation:none}.signal .ray{display:none}}
 body.page-home:not(.ui-visible) #route{visibility:hidden}
 #route a:focus-visible,.hero-scroll-cue:focus-visible{outline:2px solid currentColor;outline-offset:3px}
