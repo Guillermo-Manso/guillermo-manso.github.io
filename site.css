@@ -1580,7 +1580,7 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
   padding:44px 0 24px; text-align:left;
 }
 .site-footer__columns {
-  display:grid; grid-template-columns:1.65fr .7fr 1fr;
+  display:grid; grid-template-columns:1.55fr .6fr .88fr 1.4fr;
   gap:clamp(20px,3vw,48px); align-items:start; margin-bottom:30px;
 }
 .site-footer__brand {display:flex;align-items:center}
@@ -1595,12 +1595,19 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 .site-footer__location iframe {display:block;width:100%;height:158px;border:1px solid #ffffff50;border-radius:6px;background:var(--navy)}
 .site-footer ul {list-style:none;padding:0;margin:0}
 .site-footer nav a,.site-footer .footer-pending li {display:block;padding:6px 0;color:#d9e8f4;font-size:14px}
-.site-footer__location {margin-top:22px;max-width:440px}
+.site-footer__profile p {margin:20px 0 0;max-width:48ch;color:#d9e8f4;font:400 14px/1.7 Inter,sans-serif}
 .site-footer__mesh {opacity:.32}
-@media(max-width:800px){
-  .site-footer__columns {grid-template-columns: .85fr 1.15fr}
+@media(min-width:761px) and (max-width:1419px){
+  :is(.page-development,.page-three) .site-footer__columns {padding-right:90px}
+}
+@media(max-width:1080px){
+  .site-footer__columns {grid-template-columns: .7fr 1fr 1.55fr}
   .site-footer__profile {grid-column:1/-1}
-  .site-footer__location {max-width:none}
+  .site-footer__profile p {max-width:72ch}
+}
+@media(max-width:760px){
+  .site-footer__columns {grid-template-columns: .85fr 1.15fr}
+  .site-footer__location {grid-column:1/-1}
   .site-footer__location iframe {height:185px}
 }
 .site-footer__base {
