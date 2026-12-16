@@ -1537,7 +1537,7 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 #paint b{display:block;font-size:11px;text-transform:uppercase;padding:10px;background:#282828}
 #paint span{color:#aaa}
 .topP,.barP,.tabsP,.baseP,#stoneP{display:flex;align-items:center;gap:8px}
-.topP{grid-column:1/-1;padding:0 10px}.topP strong{color:#b4ff44;background:#1a2905;padding:3px}.topP button,#paint output{margin-left:auto}
+.topP{grid-column:1/-1;padding:0 10px}.topP button,#paint output{margin-left:auto}
 .leftP button{width:100%}#stoneP{background:#45586a;padding:8px 0 8px 29px;margin-bottom:44px}
 .leftP img{width:33px;height:33px}.baseP{padding:8px}#paint #eyeP{background:#424242;border-left:2px solid #59aafa}
 .stageP{position:relative;display:grid;place-items:center;overflow:hidden}
@@ -1552,3 +1552,14 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 @media(max-width:590px){#paint{display:block}.stageP{height:365px}#stoneP{margin:0}.topP{flex-wrap:wrap}.orbP{width:min(80%,275px)}}
 #paint option{background:#333;color:#fff}
 #paint img{margin:0;border-radius:0}
+
+/* Barras de programa y transición del visor */
+.project-viewport{position:relative;isolation:isolate}
+.project-viewport .topP{min-height:34px;background:#333;color:#eee;font:12px "Segoe UI",sans-serif}
+.project-viewport .topP .program-logo{width:20px;height:20px;object-fit:contain;flex:none}
+.project-viewport .topP span{color:#ccc}
+#mayaProject{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.project-viewport .program-out{position:absolute;inset:0 0 auto;pointer-events:none}
+.project-viewport .program-in{position:relative;z-index:1}
+@media(min-width:851px){#paint{grid-template-rows:34px 579px}}
+@media(max-width:590px){#paint .topP{padding-block:5px}.project-viewport .app .topP{flex-wrap:nowrap}}

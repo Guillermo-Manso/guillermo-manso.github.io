@@ -659,6 +659,7 @@ function initHomeViewport(items){
  const texture=projects.find(a=>a.detailPage==='/3d/textura-procedural'&&a.pics.every(Boolean)&&projects.length>1);
  const data=projects.filter(a=>a!==texture);
  root.innerHTML=`<div class="app">
+<div class="topP"><img class="program-logo" src="/assets/images/logo-autodesk-maya.webp" width="20" height="20" alt="Logo de Autodesk Maya" title="Autodesk Maya" decoding="async"> Autodesk Maya <span>/</span><span id="mayaProject"></span></div>
 <div class="body"><aside><div class="tabs"><button>Outliner</button><button>Tool Settings</button><button>Component Editor</button></div><div id="tree"><div class="menus"></div><label class="search"><span id="lens"></span><input type="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto"></label>
 <button class="folder" aria-expanded="true"><span id="chev">▾</span><span id="folder"></span>Modelado</button><div id="rows"></div><p id="empty" hidden>Sin resultados</p></div><div id="settings" hidden></div></aside>
 <div class="view"><div class="bar"></div><div class="shelf"></div><div class="scene">
@@ -673,6 +674,7 @@ function initHomeViewport(items){
 function icon(d,w=17){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'}
 $('#folder').innerHTML='<svg width="17" height="16"><path fill="#dbb773" d="M0 2h7l2 2h8v10H0Z"/><path fill="#f3d695" d="M0 6h17v8H0Z"/></svg>';
 $('#lens').innerHTML=icon('M16 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M14 14l7 7',15);let current=0;function choose(i,back=false){current=i;let a=data[i];root.querySelectorAll('.row').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+$('#mayaProject').textContent=a.name;
 $('h3 a').textContent=a.name;$('.tag').textContent=a.category||a.seoTitle||'Proyecto 3D';$('.copy p').textContent=a.desc;$('.featured-all').textContent=a.ctaLabel||'Ver proyecto';
  for(const anchor of root.querySelectorAll('.card a')){
    if(/^\/3d\/[a-z0-9_-]+$/i.test(a.detailPage))anchor.href=a.detailPage;
@@ -681,11 +683,11 @@ $('h3 a').textContent=a.name;$('.tag').textContent=a.category||a.seoTitle||'Proy
  $('.featured-all').hidden=!$('.featured-all').hasAttribute('href');
  $('#alt').hidden=!a.pics[1];
 $('#render').innerHTML=icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M5 12q2-6 7-7',15)+'Render';$('#alt').innerHTML=icon(data[i].material?ball:cube,15)+(a.secondary);
-$('#render').classList.toggle('active',!back);$('#alt').classList.toggle('active',back);const img=$('img'),src=a.pics[Number(back)];
+$('#render').classList.toggle('active',!back);$('#alt').classList.toggle('active',back);const img=$('.art img'),src=a.pics[Number(back)];
  img.removeAttribute('src');img.hidden=!src;
  if(src)projectImage(img,src,()=>{img.hidden=true});
  $('#render').setAttribute('aria-pressed',!back);
- $('#alt').setAttribute('aria-pressed',back);$('img').alt=projectAlt(a,src)||a.name+' · '+(back?$('#alt'):$('#render')).textContent;
+ $('#alt').setAttribute('aria-pressed',back);img.alt=projectAlt(a,src)||a.name+' · '+(back?$('#alt'):$('#render')).textContent;
 }
 data.forEach((a,i)=>{let b=document.createElement('button');b.className='row';b.innerHTML=icon(data[i].material?ball:cube);b.append(a.name);b.onclick=()=>choose(i);$('#rows').append(b)});choose(0);
 $('#render').onclick=()=>choose(current);$('#alt').onclick=()=>choose(current,true);$('.folder').onclick=()=>{let h=$('#rows').hidden=!$('#rows').hidden;$('#chev').textContent=h?'▸':'▾';$('.folder').setAttribute('aria-expanded',!h)};
@@ -854,12 +856,12 @@ function painter(){
 const go=document.createElement('button'), f=$('#folder').innerHTML
 go.id='textureFolder';go.className='folder';go.innerHTML='▸ '+f+' Texturizado';$('#rows').after(go)
 const panel=document.createElement('div');panel.id='paint';panel.hidden=true;$('.app').after(panel)
-panel.innerHTML=`<div class="topP"><strong>Pt</strong> Substance 3D Painter <span> / </span> Piedra procedural <button id="resetP">↺ Restablecer</button></div>
+panel.innerHTML=`<div class="topP"><img class="program-logo" src="/assets/images/logo-adobe-substance-3d-painter.webp" width="20" height="20" alt="Logo de Adobe Substance 3D Painter" title="Adobe Substance 3D Painter" decoding="async"> Adobe Substance 3D Painter <span> / </span> Piedra procedural <button id="resetP">↺ Restablecer</button></div>
 <div class="leftP"><b>Texture Set List</b><button id="backP">▸ ${f} Modelado</button><button id="openP" aria-expanded="true">▾ ${f} Texturizado</button><div id="stoneP">${icon(ball)} Piedra procedural</div><b>Layers</b><button id="eyeP">${icon('M1 12Q12 -4 23 12Q12 28 1 12M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0')}<img> Musgo <output></output></button><div class="baseP">${icon('M6 10V7a6 6 0 0 1 12 0v3M4 10H20V22H4Z')}<img> Piedra base</div></div>
 <div class="stageP"><div class="barP"><button id="splitP">${icon('M2 3H22V21H2ZM12 1V23')} Comparar</button><select aria-label="Canal"><option>Material</option><option>Escala de grises</option><option>Color suave</option></select></div><div class="orbP"><img alt="Piedra procedural"><img alt="Capa de musgo"></div><a href="/3d/textura-procedural">Ver proyecto ↗</a></div>
 <div class="rightP"><div class="tabsP"><button>Properties</button><button>Texture Set Settings</button></div><section><b>Fill · Musgo</b></section><section hidden><b>Viewport</b></section></div>
 `
-const q=s=>panel.querySelector(s),imgs=panel.querySelectorAll('img')
+const q=s=>panel.querySelector(s),imgs=panel.querySelectorAll('.leftP img,.orbP img')
 imgs.forEach((img,i)=>{img.alt=['','',texture.name,texture.name+' con musgo'][i];projectImage(img,texture.pics[[1,0,0,1][i]],null,i<2?480:960)})
 q('select').setAttribute('aria-label','Vista simulada')
 q('#eyeP').setAttribute('aria-label','Mostrar capa de musgo')
@@ -880,8 +882,34 @@ q('select').onchange=draw;q('#eyeP').onclick=()=>{visible=!visible;draw()};q('#s
 q('#openP').onclick=e=>{let v=q('#stoneP').hidden=!q('#stoneP').hidden;e.currentTarget.setAttribute('aria-expanded',!v);e.currentTarget.firstChild.data=v?'▸ ':'▾ '}
 q('#resetP').onclick=()=>{visible=true;split=false;inputs.forEach(r=>r.value=r.defaultValue);q('select').selectedIndex=0;tabs[0].click();draw()}
 q('#resetP').click()
-go.onclick=()=>{$('.app').hidden=true;panel.hidden=false;q('#backP').focus({preventScroll:true})}
-q('#backP').onclick=()=>{panel.hidden=true;$('.app').hidden=false;go.focus({preventScroll:true})}
+const maya=$('.app')
+let wipe
+function switchProgram(toPaint){
+ const [from,to]=toPaint?[maya,panel]:[panel,maya]
+ if(wipe){const finish=wipe.onfinish;wipe.onfinish=wipe.oncancel=null;wipe.cancel();finish()}
+ to.hidden=false
+ from.inert=true
+ const done=()=>{
+   from.hidden=true
+   from.inert=false
+   from.classList.remove('program-out')
+   to.classList.remove('program-in')
+   wipe=null
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!to.animate)done()
+ else{
+   from.classList.add('program-out')
+   to.classList.add('program-in')
+   const edges=toPaint
+     ? ['0 0, 0 0, -14% 100%, 0 100%','0 0, 114% 0, 100% 100%, 0 100%']
+     : ['114% 0, 100% 0, 100% 100%, 100% 100%','0 0, 100% 0, 100% 100%, -14% 100%']
+   wipe=to.animate(edges.map(points=>({clipPath:'polygon('+points+')'})),{duration:480,easing:'cubic-bezier(.22,.7,.25,1)'})
+   wipe.onfinish=wipe.oncancel=done
+ }
+ ;(toPaint?q('#backP'):go).focus({preventScroll:true})
+}
+go.onclick=()=>switchProgram(true)
+q('#backP').onclick=()=>switchProgram(false)
 }
 if(texture)painter();
 controls();
