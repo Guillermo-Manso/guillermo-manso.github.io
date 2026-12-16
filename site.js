@@ -7,8 +7,12 @@
     const template=slot.querySelector('#footer-template');
     if(!template)return;
     const footer=template.content.querySelector('footer');
-    const nav=footer.querySelector('nav');
-    for(const link of slot.querySelectorAll('.site-header__nav a'))nav.append(link.cloneNode(true));
+    const nav=footer.querySelector('nav ul');
+    for(const link of slot.querySelectorAll('.site-header__nav a')){
+      const item=document.createElement('li');
+      item.append(link.cloneNode(true));
+      nav.append(item);
+    }
     footer.querySelector('time').textContent=new Date().getFullYear();
     footer.querySelector('button').onclick=()=>{
       window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});

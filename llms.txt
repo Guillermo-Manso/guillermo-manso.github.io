@@ -1,6 +1,6 @@
 # Guillermo Manso Cantalapiedra
 
-> Desarrollador Unity y modelador 3D. Unity, C#, Desarrollo de videojuegos, Realidad aumentada, Modelado 3D, Texturizado procedural.
+> Desarrollador Unity y modelador 3D en Getafe. Unity, C#, Desarrollo de videojuegos, Realidad aumentada, Modelado 3D, Texturizado procedural.
 
 [Portfolio](https://guillermo-manso.vercel.app/)
 
