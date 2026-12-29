@@ -10,6 +10,13 @@ const cactusSprite = new Image();
 cactusSprite.src = '/assets/images/dino-cactus.webp';
 runSprite.src = '/assets/images/dino-run.webp';
 jumpSprite.src = '/assets/images/dino-jump.webp';
+const layers = [
+  ['fondo', .06], ['montanas', .16], ['colinas', .32], ['carretera', 1]
+].map(([name,speed]) => {
+  const image = new Image();
+  image.src = '/assets/images/dino-' + name + '.webp';
+  return {image, speed};
+});
 const mobile = matchMedia('(max-width: 650px)');
 const ground = 178;
 const sky = ctx.createLinearGradient(0,0,0,ground);
@@ -42,17 +49,9 @@ function landscape(distance) {
   for(const star of stars){
     rect(star.x*width,star.y*116,star.size,star.size,'#a5dbf5');
   }
-  for(const [speed,base,shade] of [[.06,127,'#146ba1'],[.16,150,'#0a4873'],[.32,169,'#0a3051']]){
-    for(let x=0;x<width;x+=3){
-      const offset = (x+distance*speed)*Math.PI/180;
-      const height = base + 14*Math.cos(offset) + 10*Math.sin(3*offset) + 6*Math.sin(7*offset);
-      rect(x,height,3,ground-height+1,shade);
-    }
-  }
-  rect(0,ground,width,32,'#091f36');
-  rect(0,ground,width,2,'#83cef4');
-  for(let i=0;i<36;i++){
-    rect((i*59-distance%width+width)%width,185+i%4*5,3+i%6,2,'#2182bf');
+  for(const {image,speed} of layers){
+    const offset = Math.round(distance * speed) % image.width;
+    for(let x=-offset; x<width; x+=image.width) ctx.drawImage(image,x,0);
   }
 }
 
@@ -74,6 +73,53 @@ function nextGroup(x){
   return cactusGroup(x,heights);
 }
 
+// Guardamos los tramos opacos de cada fila a la escala de dibujo.
+const profiles = new Map();
+function profile(sprite, frame, width, height){
+  const key = sprite.src + ':' + frame + ':' + height;
+  if(profiles.has(key)) return profiles.get(key);
+  const buffer = document.createElement('canvas');
+  buffer.width = width;
+  buffer.height = height;
+  const context = buffer.getContext('2d');
+  context.imageSmoothingEnabled = false;
+  const size = sprite === cactusSprite ? 24 : 32;
+  context.drawImage(sprite,frame * size,0,size,32,0,0,width,height);
+  const pixels = context.getImageData(0,0,width,height).data;
+  const rows = [];
+  for(let y=0;y<height;y++){
+    const spans = [];
+    let start = -1;
+    for(let x=0;x<=width;x++){
+      const solid = x<width && pixels[(y*width+x)*4+3]>0;
+      if(solid && start<0) start=x;
+      if(!solid && start>=0){
+        spans.push([start,x]);
+        start=-1;
+      }
+    }
+    rows.push(spans);
+  }
+  profiles.set(key,rows);
+  return rows;
+}
+
+function touches(player, group, plant){
+  const dx = Math.round(group.x+plant.offset) - player.x;
+  const dy = ground - plant.height - player.y;
+  if(dx>=64 || dx+plant.width<=0 || dy>=64 || dy+plant.height<=0) return false;
+  const body = profile(player.sprite,player.frame,64,64);
+  const cactus = profile(cactusSprite,0,plant.width,plant.height);
+  for(let y=Math.max(0,dy);y<Math.min(64,dy+plant.height);y++){
+    for(const [a,b] of body[y]){
+      for(const [c,d] of cactus[y-dy]){
+        if(a<dx+d && b>dx+c) return true;
+      }
+    }
+  }
+  return false;
+}
+
 function draw(distance, lift, obstacles, jumpProgress = null){
   landscape(distance);
   ctx.imageSmoothingEnabled = false;
@@ -86,7 +132,9 @@ function draw(distance, lift, obstacles, jumpProgress = null){
   const airborne = jumpProgress !== null;
   const sprite = airborne ? jumpSprite : runSprite;
   const frame = airborne ? Math.min(7, Math.floor(jumpProgress * 8)) : Math.floor(distance / 20) % 6;
-  ctx.drawImage(sprite, frame * 32, 0, 32, 32, x, ground - 58 - Math.round(lift), 64, 64);
+  const y = ground - 58 - Math.round(lift);
+  ctx.drawImage(sprite, frame * 32, 0, 32, 32, x, y, 64, 64);
+  return {sprite,frame,x,y};
 }
 
 let state = 'preview';
@@ -128,13 +176,9 @@ function tick(time){
     obstacles.push(nextGroup(last.x + last.width + gap));
   }
   if(obstacles[0].x + obstacles[0].width < 0) obstacles.shift();
-  draw(distance,lift,obstacles,currentJumpProgress());
+  const player = draw(distance,lift,obstacles,currentJumpProgress());
   score.textContent = Math.floor(distance/10)+' puntos';
-  const x = Math.round(canvas.width*.13);
-  const collision = obstacles.some(group => group.plants.some(plant => {
-    const left = group.x + plant.offset;
-    return left < x + 55 && left + plant.width > x + 16 && lift < plant.height - 2;
-  }));
+  const collision = obstacles.some(group => group.plants.some(plant => touches(player,group,plant)));
   if(collision){
     state = 'over';
     banner.classList.add('game-over');
@@ -167,13 +211,16 @@ function leap(){
   if(state==='running' && !lift && !velocity)velocity = jumpSpeed;
 }
 play.disabled = true;
-Promise.all([runSprite.decode(), jumpSprite.decode(), cactusSprite.decode()]).then(() => {
+Promise.all([runSprite.decode(), jumpSprite.decode(), cactusSprite.decode(), ...layers.map(layer => layer.image.decode())]).then(() => {
   play.disabled = false;
 }).catch(() => {
   play.textContent = 'Recarga para jugar';
 });
 play.addEventListener('click', start);
 jump.addEventListener('click', leap);
+banner.addEventListener('pointerdown', event => {
+  if(event.button === 0 && !event.target.closest('button')) leap();
+});
 window.addEventListener('keydown', event=>{
   if(state!=='running' || event.code!=='Space' || event.altKey || event.ctrlKey || event.metaKey)return;
   if(event.target.closest('input,textarea,select,[contenteditable]'))return;

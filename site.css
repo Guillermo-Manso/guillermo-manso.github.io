@@ -1672,6 +1672,7 @@ body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
 .dino-banner.game-over output {position:relative;inset:auto}
 .dino-banner canvas,.dino-banner.is-playing picture,.dino-banner [hidden] {display:none}
 .dino-banner.is-playing canvas {display:block}
+.dino-banner.is-playing:not(.game-over) {cursor:pointer;touch-action:pan-y}
 .dino-banner button {
   position:absolute;
   display:flex;
