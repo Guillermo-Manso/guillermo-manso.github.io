@@ -63,11 +63,20 @@
   <div class="project-list project-page" id="projects-grid"><!--catalog--><section><h2>Juegos multijugador</h2><p>Proyectos centrados en experiencias online, donde la conexión entre jugadores, la sincronización de partidas y las mecánicas cooperativas o competitivas definen la experiencia.</p><h3><a href="/desarrollo/bugged">Bugged!: juego multijugador</a></h3><p>Bugged! es un juego multijugador desarrollado con Unity Services y Netcode for GameObjects. Incluye lobbies, matchmaking, sincronización en tiempo real y combate validado en servidor. El proyecto también cuenta con recursos visuales modelados en Maya y Substance Painter.</p></section><section><h2>Videojuegos de aventuras y de miedo</h2><p>Proyectos que combinan exploración, narrativa y acción en mundos interactivos. Cada propuesta desarrolla sus propios retos, escenarios y sistemas de juego, desde la aventura hasta el suspense.</p><h3><a href="/desarrollo/tripp">Tripp: videojuego de aventuras</a></h3><p>Tripp es un videojuego de aventuras en tercera persona con ocho niveles, combate, enemigos y escenarios 3D. Incluye una curva de dificultad progresiva, feedback háptico, recompensas por objetivos y guardado entre sesiones. Sus props se modelaron en Maya.</p><h3><a href="/desarrollo/darkfiles">Dark Files: videojuego de miedo</a></h3><p>Dark Files es un videojuego de miedo y exploración 3D desarrollado con Unity. Incluye una IA enemiga con estados de patrulla, persecución y ataque, además de inventario, interacción con el entorno y guardado persistente entre sesiones.</p></section><section><h2>Desarrollo de aplicaciones móviles</h2><p>Experiencias para dispositivos móviles que exploran nuevas formas de interacción, combinando interfaces, recursos digitales y funciones adaptadas al uso en movimiento.</p><h3><a href="/desarrollo/tesoro">Aplicación de realidad aumentada</a></h3><p>Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Escanea marcadores físicos para mostrar objetos 3D y avanzar mediante pistas y niveles.</p></section><!--/catalog--></div>
 </main>
 
-<div id="robot-container" class="site-robot" aria-label="Robot animado decorativo">
-  <div class="robot-speech" id="robot-speech" hidden aria-live="polite">
-    <p id="robot-speech-text"></p>
+<aside id="project-guide" aria-label="Guía de proyectos" hidden>
+  <div class="guide-header">
+    <strong>Guía de proyectos</strong>
+    <button type="button" class="guide-close" aria-label="Cerrar guía">×</button>
   </div>
-  <div class="robot-wrap">
+  <p class="guide-hint">Pasa el cursor sobre un proyecto para leer su descripción.</p>
+  <div class="guide-copy" aria-live="polite">
+    <h2 id="guide-title"></h2>
+    <p id="guide-description"></p>
+  </div>
+</aside>
+<button id="robot-container" class="site-robot" type="button" aria-controls="project-guide" aria-expanded="false" aria-label="Abrir guía de proyectos">
+  <span class="guide-invite">Púlsame</span>
+  <span class="robot-wrap">
     <svg class="robot-svg" viewBox="0 0 80 160" fill="none" role="img" aria-label="Robot">
       <rect x="37" y="2" width="6" height="14" rx="3" fill="#2182BF"/>
       <circle class="robot-antenna-light" cx="40" cy="1" r="5" fill="#70B8E3"/>
@@ -89,7 +98,7 @@
       <rect x="20" y="130" width="16" height="18" rx="6" fill="#C7D2FE"/><rect x="44" y="130" width="16" height="18" rx="6" fill="#C7D2FE"/>
       <rect x="17" y="143" width="22" height="8" rx="4" fill="#A5B4FC"/><rect x="41" y="143" width="22" height="8" rx="4" fill="#A5B4FC"/>
     </svg>
-  </div>
-</div>
+  </span>
+</button>
 </body>
 </html>

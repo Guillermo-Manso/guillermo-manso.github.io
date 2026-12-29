@@ -375,6 +375,7 @@ async function renderProjectPage(url,key,containerId){
     grid.replaceChildren();
     const groups=getPortfolioGroups(key,siteContent),groupByProject=new Map(),groupCardHosts=new Map(),groupCounts=new Map();groups.forEach(group=>{groupByProject.set(group.id,group);(group.keys||[]).forEach(projectKey=>groupByProject.set(projectKey,group))});if(groups.length)grid.classList.add('project-list--grouped');
     groups.forEach(group=>{const groupHost=document.createElement('section');groupHost.className='project-category';const heading=document.createElement('h2');heading.id=group.id;heading.className='project-category__heading';heading.textContent=group.title;const intro=document.createElement('p');intro.className='project-category__intro';intro.textContent=group.description||group.intro||'';const cardsHost=document.createElement('div');cardsHost.className='project-category__cards';groupHost.append(heading,intro,cardsHost);groupCardHosts.set(group.id,cardsHost);grid.append(groupHost)});
+    const bindGuide = initProjectGuide();
     items.forEach((item,index)=>{
       const group=groupByProject.get(item.pageCategoryId)||groupByProject.get(item.key);let itemHost=group?groupCardHosts.get(group.id):grid
       const safeKey=String(item.key||'project').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
@@ -425,9 +426,7 @@ async function renderProjectPage(url,key,containerId){
       if(key==='dev'&&item.detailPage){const imageLink=document.createElement('a');imageLink.className='portfolio-project__image-link';imageLink.href=item.detailPage;imageLink.setAttribute('aria-label','Abrir proyecto '+(item.name||''));imageLink.append(visual);card.append(imageLink)}else card.append(visual);
       card.append(content);
       if(container){container.append(card);itemHost.append(container)}else itemHost.append(card);
-      card.addEventListener('mouseenter',()=>narrateProject(item));
-      card.addEventListener('focusin',()=>narrateProject(item));
-      card.addEventListener('mouseleave',event=>{if(!event.relatedTarget?.closest?.('.robot-speech'))stopRobotNarration()});
+      bindGuide?.(container || card,item);
     });
     if(key==='dev')initDevelopmentDeck(grid);
   }catch(error){const message=document.createElement('p');message.className='load-error';message.textContent=error.message;if(!grid.children.length)grid.replaceChildren(message);console.error(error)}
@@ -462,28 +461,72 @@ function initDevelopmentDeck(grid){
   window.addEventListener('resize',schedule);
 }
 
-let robotTypingTimer=null;
-function narrateProject(item){
-  const speech=document.getElementById('robot-speech');
-  const output=document.getElementById('robot-speech-text');
-  const robot=document.getElementById('robot-container');
-  if(!speech||!output)return;
-  const text=String(item.robotText||[item.name,item.seoTitle||item.category||item.caption,item.longDescription||item.desc,Array.isArray(item.tags)?item.tags.join(', '):'',item.link?'Ver proyecto.':''].filter(Boolean).join('. ')).trim();
-  if(!text)return;
-  if(robotTypingTimer!==null)clearTimeout(robotTypingTimer);
-  output.textContent='';speech.hidden=false;robot?.classList.add('robot-speaking');
-  const letters=Array.from(text);let index=0;
-  function writeNextLetter(){
-    if(index>=letters.length){robotTypingTimer=null;robot?.classList.remove('robot-speaking');return}
-    const letter=letters[index++];output.textContent+=letter;
-    robotTypingTimer=setTimeout(writeNextLetter,/[,.!?;:]/.test(letter)?45:10);
+function initProjectGuide(){
+  const robot = document.getElementById('robot-container');
+  const panel = document.getElementById('project-guide');
+  if(!robot || !panel) return;
+  const title = panel.querySelector('#guide-title');
+  const description = panel.querySelector('#guide-description');
+  const close = panel.querySelector('.guide-close');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const header = document.querySelector('#site-header-slot');
+  if(header){
+    const updateTop = () => {
+      const bar = header.querySelector('.site-header');
+      if(bar) panel.style.setProperty('--guide-top',bar.offsetHeight+'px');
+    };
+    new MutationObserver(updateTop).observe(header,{childList:true});
+    window.addEventListener('resize',updateTop);
+    updateTop();
   }
-  writeNextLetter();
-}
-function stopRobotNarration(){
-  if(robotTypingTimer!==null){clearTimeout(robotTypingTimer);robotTypingTimer=null}
-  document.getElementById('robot-container')?.classList.remove('robot-speaking');
-  const speech=document.getElementById('robot-speech');if(speech)speech.hidden=true;
+  if(matchMedia('(hover: none)').matches){
+    panel.querySelector('.guide-hint').textContent = 'Toca una tarjeta para leer la descripción del proyecto.';
+  }
+  let activeItem;
+  let timer;
+  function show(item){
+    if(panel.hidden || activeItem === item) return;
+    activeItem = item;
+    clearTimeout(timer);
+    title.textContent = item.name;
+    const text = (item.robotText || '').trim() || item.longDescription || item.desc || '';
+    description.textContent = '';
+    panel.querySelector('.guide-copy').scrollTop = 0;
+    robot.classList.add('robot-speaking');
+    let index = 0;
+    function write(){
+      index = reduced.matches ? text.length : index + 2;
+      description.textContent = text.slice(0,index);
+      if(index < text.length) timer = setTimeout(write,16);
+      else robot.classList.remove('robot-speaking');
+    }
+    write();
+  }
+  function toggle(open){
+    panel.hidden = !open;
+    document.body.classList.toggle('guide-open',open);
+    robot.setAttribute('aria-expanded',String(open));
+    robot.setAttribute('aria-label',open ? 'Cerrar guía de proyectos' : 'Abrir guía de proyectos');
+    if(!open){
+      clearTimeout(timer);
+      robot.classList.remove('robot-speaking');
+      activeItem = null;
+      title.textContent = description.textContent = '';
+    }
+    (open ? close : robot).focus({preventScroll:true});
+  }
+  robot.addEventListener('click',()=>toggle(panel.hidden));
+  close.addEventListener('click',()=>toggle(false));
+  document.addEventListener('keydown',event=>{
+    if(event.key === 'Escape' && !panel.hidden) toggle(false);
+  });
+  return (card,item)=>{
+    card.addEventListener('mouseenter',()=>show(item));
+    card.addEventListener('focusin',()=>show(item));
+    card.addEventListener('pointerdown',event=>{
+      if(event.pointerType !== 'mouse') show(item);
+    });
+  };
 }
 
 function initProjectPlanet(items,makeCard){

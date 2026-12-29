@@ -41,11 +41,20 @@
   <main class="page project-page three-projects">
     <section id="project-grid" class="project-list" aria-label="Proyectos 3D"><!--catalog--><section><h2>Modelado 3D</h2><p>Proyectos de creación tridimensional que abarcan modelado de personajes, vehículos y elementos de entorno. Cada pieza explora formas, proporciones y detalles pensados para construir mundos visuales coherentes.</p><h3><a href="/3d/tanque-8x8">Vehículo 8x8</a></h3><p>Proyecto de modelado 3D de un tanque 8×8. La presentación muestra la silueta del vehículo, sus proporciones, los detalles visibles y el acabado de sus materiales, junto a una vista de la geometría.</p><h3><a href="/3d/personaje-3d">Personaje femenino 3D</a></h3><p>Lorena es un personaje femenino modelado en 3D. La página presenta su diseño visual mediante el render final y una vista de la geometría del modelo.</p></section><section><h2>Texturizado procedural</h2><p>Materiales creados mediante procedimientos y parámetros ajustables para generar variaciones de superficie, relieve y acabado, manteniendo un resultado consistente y reutilizable en distintos entornos 3D.</p><h3><a href="/3d/textura-procedural">Textura procedural de piedra</a></h3><p>Textura procedural de piedra para videojuegos, con variaciones de relieve, formas y acabado. Se muestra aplicada sobre un objeto 3D para apreciar sus detalles y lectura en volumen.</p></section><!--/catalog--></section>
   </main>
-<div id="robot-container" class="site-robot" aria-label="Robot animado decorativo">
-  <div class="robot-speech" id="robot-speech" hidden aria-live="polite">
-    <p id="robot-speech-text"></p>
+<aside id="project-guide" aria-label="Guía de proyectos" hidden>
+  <div class="guide-header">
+    <strong>Guía de proyectos</strong>
+    <button type="button" class="guide-close" aria-label="Cerrar guía">×</button>
   </div>
-  <div class="robot-wrap">
+  <p class="guide-hint">Pasa el cursor sobre un proyecto para leer su descripción.</p>
+  <div class="guide-copy" aria-live="polite">
+    <h2 id="guide-title"></h2>
+    <p id="guide-description"></p>
+  </div>
+</aside>
+<button id="robot-container" class="site-robot" type="button" aria-controls="project-guide" aria-expanded="false" aria-label="Abrir guía de proyectos">
+  <span class="guide-invite">Púlsame</span>
+  <span class="robot-wrap">
     <svg class="robot-svg" viewBox="0 0 80 160" fill="none" role="img" aria-label="Robot">
       <rect x="37" y="2" width="6" height="14" rx="3" fill="#2182BF"/>
       <circle class="robot-antenna-light" cx="40" cy="1" r="5" fill="#70B8E3"/>
@@ -67,8 +76,8 @@
       <rect x="20" y="130" width="16" height="18" rx="6" fill="#C7D2FE"/><rect x="44" y="130" width="16" height="18" rx="6" fill="#C7D2FE"/>
       <rect x="17" y="143" width="22" height="8" rx="4" fill="#A5B4FC"/><rect x="41" y="143" width="22" height="8" rx="4" fill="#A5B4FC"/>
     </svg>
-  </div>
-</div>
+  </span>
+</button>
 </body>
 </html>
 
