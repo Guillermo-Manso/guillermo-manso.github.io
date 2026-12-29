@@ -689,12 +689,10 @@ body.page-development .project-img img{width:100%;height:100%;object-fit:cover}b
     body.page-three .tag{padding:5px 8px;border:1px solid rgba(33,130,191,.22);border-radius:999px;color:#B6CAD8;font-size:.67rem;letter-spacing:.04em}
     body.page-three .sample-note{margin-top:26px;color:var(--dim);font-size:.76rem;line-height:1.6}
     @media(max-width:700px){body.page-three .project-grid{grid-template-columns:1fr}body.page-three .art{min-height:190px}body.page-three .page{width:min(100% - 28px,1100px);padding-top:96px}}
-  
 
 /* ===== contacto.html ===== */
 
     body.page-contact{--dim:#93A7B8}body.page-contact{min-height:100%;background:var(--navy);color:var(--offwhite);font-family:Inter,sans-serif}body.page-contact{min-height:100vh;overflow-x:hidden}body.page-contact:before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(135deg,rgba(0,81,134,.17),transparent 55%),var(--navy)}body.page-contact #grid-layer{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;background-image:linear-gradient(rgba(33,130,191,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(33,130,191,.05) 1px,transparent 1px);background-size:60px 60px}body.page-contact .page{position:relative;z-index:2;width:min(100% - 36px,920px);margin:auto;padding:108px 0 64px}body.page-contact .eyebrow{color:var(--blue);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}body.page-contact h1{margin:8px 0 10px}body.page-contact .lead{max-width:720px;color:var(--mid);font-size:1rem;line-height:1.7;margin:0 0 22px}body.page-contact .social-icons{display:flex;align-items:center;gap:15px;margin:20px 0 34px}body.page-contact .social-icon{display:grid;place-items:center;width:64px;height:64px;border:1px solid rgba(33,130,191,.26);border-radius:12px;background:rgba(8,29,48,.75)}:is(.social-icon,.site-footer__social a){transition:transform .18s,border-color .18s,box-shadow .18s} :is(.social-icon,.site-footer__social a):is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--blue);box-shadow:0 8px 24px rgba(33,130,191,.25);outline:none}body.page-contact .social-icon img{display:block;width:46px;height:46px;object-fit:contain}body.page-contact .panel{padding:clamp(20px,4vw,34px);border:1px solid rgba(33,130,191,.24);border-radius:15px;background:linear-gradient(145deg,rgba(17,46,71,.93),rgba(8,29,48,.96));box-shadow:0 20px 55px rgba(0,0,0,.2)}body.page-contact h2{margin:0 0 17px}body.page-contact .copy p{margin:0 0 17px;color:#C7D4DE;font-size:.96rem;line-height:1.82}body.page-contact .copy p:last-child{margin-bottom:0}body.page-contact .form-panel{margin-top:22px}body.page-contact .form-note{margin:0;padding:13px 15px;border-left:3px solid var(--blue);background:rgba(33,130,191,.1);color:#C4D3DE;font-size:.84rem;line-height:1.6}@media(max-width:560px){body.page-contact .page{width:min(100% - 26px,920px);padding-top:94px}body.page-contact .social-icons{gap:9px;flex-wrap:wrap}body.page-contact .social-icon{width:55px;height:55px}body.page-contact .social-icon img{width:40px;height:40px}body.page-contact .copy p{font-size:.9rem;line-height:1.75}}
-  
 
 /* ===== Contact form ===== */
 body.page-contact .form-panel { position: relative; isolation: isolate; overflow: hidden; margin-top: 24px; padding: clamp(22px,4vw,38px); }
@@ -1629,10 +1627,21 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 /* Juego del hero de Desarrollo */
 .dino-banner {
   position:relative;
-  aspect-ratio:720 / 210;
+  --scene-height:29.167cqi;
+  container-type:inline-size;
+  display:grid;
+  grid-template-columns:1fr;
+  align-content:start;
+  min-height:clamp(440px,44vw,540px);
+  padding:clamp(32px,4vw,56px) 6% 0;
   overflow:hidden;
   border-radius:14px;
-  background:var(--navy);
+  background-color:var(--navy);
+  background-image:
+    radial-gradient(1px 1px at 21% 28%,#a5dbf5aa,transparent),
+    radial-gradient(1.5px 1.5px at 75% 65%,#a5dbf590,transparent),
+    radial-gradient(1px 1px at 38% 82%,#a5dbf580,transparent);
+  background-size:89px 93px,157px 123px,113px 139px;
   color:var(--offwhite);
   margin-bottom:clamp(28px,4vw,56px);
 }
@@ -1642,7 +1651,29 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
   height:100%;
   image-rendering:pixelated;
 }
-.dino-banner picture {display:block;height:100%}
+.dino-banner :is(picture,canvas) {
+  position:absolute;
+  inset:auto 0 0;
+  height:var(--scene-height);
+}
+.dino-banner picture {display:block}
+.dino-intro {
+  position:relative;
+  text-shadow:0 2px 12px var(--navy);
+}
+body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
+.dino-intro .project-page-intro,.dino-intro .project-page-intro strong {color:inherit}
+.dino-intro .project-page-intro {margin:0;max-width:66ch;line-height:1.55}
+.dino-banner.is-playing .dino-intro {visibility:hidden}
+.dino-banner.is-playing .dino-play {justify-self:center}
+.dino-banner .dino-play {
+  position:relative;
+  left:auto;
+  top:auto;
+  transform:none;
+  justify-self:start;
+  margin:22px 0 calc(var(--scene-height) * .85);
+}
 .dino-banner canvas,.dino-banner.is-playing picture,.dino-banner [hidden] {display:none}
 .dino-banner.is-playing canvas {display:block}
 .dino-banner button {
@@ -1660,9 +1691,10 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
   touch-action:manipulation;
   box-shadow:0 6px 24px #091f3666;
 }
+.dino-banner .dino-play[hidden] {display:flex;visibility:hidden}
 .dino-banner button:hover {background:#d9f0ff}
 .dino-banner button:focus-visible {outline:3px solid #70b8e3;outline-offset:4px}
-.dino-play {left:50%;top:43%;transform:translate(-50%,-50%);white-space:nowrap}
+.dino-play {white-space:nowrap}
 .dino-play::before {
   content:"";
   width:14px;
@@ -1674,9 +1706,11 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
 .dino-jump span {font:500 12px Inter,sans-serif;color:var(--deep)}
 .dino-banner output {position:absolute;top:6%;right:3%;font:600 16px Inter,sans-serif}
 @media(max-width:650px){
-  .dino-banner {aspect-ratio:360 / 210}
-  .dino-banner .dino-jump {top:28%;padding:10px 14px}
+  .dino-banner {--scene-height:58.333cqi;min-height:0;padding:26px 6% 0}
+  .dino-banner .dino-play {margin-bottom:calc(var(--scene-height) * .95)}
+  .dino-banner .dino-intro .project-page-intro {font-size:.95rem}
+  .dino-banner .dino-jump {padding:10px 14px}
   .dino-jump span {display:none}
   .dino-banner output {font-size:13px}
-  .dino-play {top:31%}
+  .dino-banner.is-playing .dino-jump {top:52px}
 }
