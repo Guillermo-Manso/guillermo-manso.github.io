@@ -1672,7 +1672,6 @@ body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
   gap:20px;
   margin-block:22px calc(var(--scene-height) * .85);
 }
-.dino-banner .dino-play {position:relative}
 .dino-banner.game-over output {position:relative;inset:auto}
 .dino-banner canvas,.dino-banner.is-playing picture,.dino-banner [hidden] {display:none}
 .dino-banner.is-playing canvas {display:block}
@@ -1695,13 +1694,39 @@ body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
 .dino-banner .dino-play[hidden] {display:flex;visibility:hidden}
 .dino-banner button:hover {background:#d9f0ff}
 .dino-banner button:focus-visible {outline:3px solid #70b8e3;outline-offset:4px}
-.dino-play {white-space:nowrap}
+.dino-banner .dino-play {
+  position:relative;
+  white-space:nowrap;
+  border-radius:0;
+  background:var(--offwhite);
+  color:var(--navy);
+  box-shadow:inset 0 3px #fff, inset 0 -5px #8fb7d2;
+  clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,
+    100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,
+    4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px);
+}
 .dino-play::before {
   content:"";
-  width:14px;
-  height:16px;
+  width:15px;
+  height:21px;
   background:var(--deep);
-  clip-path:polygon(0 0,100% 50%,0 100%);
+  clip-path:polygon(0 0,3px 0,3px 3px,6px 3px,6px 6px,9px 6px,9px 9px,
+    15px 9px,15px 12px,9px 12px,9px 15px,6px 15px,6px 18px,3px 18px,3px 21px,0 21px);
+}
+.dino-banner .dino-play:is(:hover,:focus-visible) {
+  background:#8de8d1;
+  box-shadow:inset 0 3px #c7fff2,inset 0 -5px #299b8d;
+}
+.dino-banner .dino-play:focus-visible {outline:none;box-shadow:inset 0 0 0 3px var(--blue),inset 0 -6px var(--deep)}
+@media(prefers-reduced-motion:no-preference) {
+  .dino-banner .dino-play {transition:transform .16s ease-out,background-color .16s}
+  .dino-banner .dino-play:hover {transform:translateY(-3px)}
+  .dino-play:hover::before {animation:dino-play-step .62s steps(2,end) infinite}
+  .dino-banner .dino-play:active {transform:translateY(2px);box-shadow:inset 0 3px var(--deep)}
+  @keyframes dino-play-step {
+    0%,100% {transform:translateX(0)}
+    50% {transform:translateX(6px)}
+  }
 }
 .dino-banner .dino-jump {right:3%;top:124px;padding:10px 16px}
 .dino-jump span {font:500 12px Inter,sans-serif;color:var(--deep)}
