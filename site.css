@@ -1637,14 +1637,11 @@ body.page-development #projects-grid {padding-top:0}
   padding:clamp(104px,9vw,132px) max(var(--site-gutter),calc((100% - var(--site-content-width)) / 2)) 0;
   overflow:hidden;
   background-color:var(--navy);
-  background-image:
-    radial-gradient(1px 1px at 21% 28%,#a5dbf5aa,transparent),
-    radial-gradient(1.5px 1.5px at 75% 65%,#a5dbf590,transparent),
-    radial-gradient(1px 1px at 38% 82%,#a5dbf580,transparent);
-  background-size:89px 93px,157px 123px,113px 139px;
   color:var(--offwhite);
   margin-bottom:clamp(28px,4vw,56px);
 }
+.dino-stars {position:absolute;inset:0 0 var(--scene-height);pointer-events:none}
+.dino-stars i {position:absolute;background:#a5dbf5;opacity:.65}
 .dino-banner :is(img,canvas) {
   display:block;
   width:100%;

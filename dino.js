@@ -6,6 +6,8 @@ const jump = banner.querySelector('.dino-jump');
 const score = banner.querySelector('output');
 const runSprite = new Image();
 const jumpSprite = new Image();
+const cactusSprite = new Image();
+cactusSprite.src = '/assets/images/dino-cactus.webp';
 runSprite.src = '/assets/images/dino-run.webp';
 jumpSprite.src = '/assets/images/dino-jump.webp';
 const mobile = matchMedia('(max-width: 650px)');
@@ -19,16 +21,26 @@ function rect(x,y,w,h,color) {
   ctx.fillRect(Math.round(x),Math.round(y),w,h);
 }
 
+const stars = Array.from({length: 120}, () => ({
+  x: Math.random(), y: Math.random(), size: Math.random() < .12 ? 2 : 1
+}));
+const upperSky = document.createElement('div');
+upperSky.className = 'dino-stars';
+upperSky.setAttribute('aria-hidden','true');
+for (const star of stars) {
+  const point = document.createElement('i');
+  point.style.left = star.x * 100 + '%';
+  point.style.top = star.y * 100 + '%';
+  point.style.width = point.style.height = star.size + 'px';
+  upperSky.append(point);
+}
+banner.prepend(upperSky);
+
 function landscape(distance) {
   const width = canvas.width;
   rect(0,0,width,210,sky);
-  for(let i=0;i<95;i++){
-    rect((i*137+31)%width,(i*71)%116,i%7===0?2:1,1,'#a5dbf5');
-  }
-  const moon = Math.round(width*.76);
-  for(let y=-23;y<=23;y++){
-    const radius = Math.round(Math.sqrt(529-y*y));
-    rect(moon-radius,49+y,radius*2,1,'#f2f2f2');
+  for(const star of stars){
+    rect(star.x*width,star.y*116,star.size,star.size,'#a5dbf5');
   }
   for(const [speed,base,shade] of [[.06,127,'#146ba1'],[.16,150,'#0a4873'],[.32,169,'#0a3051']]){
     for(let x=0;x<width;x+=3){
@@ -44,26 +56,36 @@ function landscape(distance) {
   }
 }
 
-function cactus(x,h){
-  const y = ground-h;
-  const color = '#6bd6d1';
-  rect(x+9,y,8,h,color);
-  rect(x+11,y-2,4,2,color);
-  rect(x,y+9,5,13,color);
-  rect(x,y+18,10,5,color);
-  rect(x+16,y+13,10,5,color);
-  rect(x+21,y+5,5,13,color);
-  rect(x+14,y+3,3,h-3,'#309ca8');
+function cactusGroup(x, heights){
+  let width = 0;
+  const plants = heights.map(height => {
+    const plant = {offset:width, height, width:Math.round(height * .75)};
+    width += plant.width;
+    return plant;
+  });
+  return {x, width, plants};
+}
+
+function nextGroup(x){
+  const count = 1 + Math.floor(Math.random() * 3);
+  // Los grupos más anchos usan cactus bajos para poder pasarlos de un salto.
+  const limit = [0, 52, 44, 32][count];
+  const heights = Array.from({length:count}, () => 24 + Math.floor(Math.random() * (limit - 23)));
+  return cactusGroup(x,heights);
 }
 
 function draw(distance, lift, obstacles, jumpProgress = null){
   landscape(distance);
-  for(const obstacle of obstacles) cactus(obstacle.x,obstacle.height);
+  ctx.imageSmoothingEnabled = false;
+  for(const group of obstacles){
+    for(const plant of group.plants){
+      ctx.drawImage(cactusSprite, Math.round(group.x+plant.offset), ground-plant.height, plant.width, plant.height);
+    }
+  }
   const x = Math.round(canvas.width*.13);
   const airborne = jumpProgress !== null;
   const sprite = airborne ? jumpSprite : runSprite;
   const frame = airborne ? Math.min(7, Math.floor(jumpProgress * 8)) : Math.floor(distance / 20) % 6;
-  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(sprite, frame * 32, 0, 32, 32, x, ground - 58 - Math.round(lift), 64, 64);
 }
 
@@ -71,6 +93,10 @@ let state = 'preview';
 let distance, lift, velocity, obstacles, lastTime, animation;
 const jumpSpeed = 365;
 const gravity = 820;
+const maxSpeed = 340;
+const jumpDuration = 2 * jumpSpeed / gravity;
+// Un salto completo a velocidad máxima más un margen para el siguiente impulso.
+const minimumGap = Math.ceil(maxSpeed * jumpDuration) + 52;
 function currentJumpProgress(){
   return lift > 0 ? (jumpSpeed - velocity) / (2 * jumpSpeed) : null;
 }
@@ -90,21 +116,26 @@ function pause(){
 function tick(time){
   const elapsed = Math.min((time-lastTime)/1000,.04);
   lastTime = time;
-  const step = elapsed*Math.min(340,205+distance/85);
+  const step = elapsed*Math.min(maxSpeed,205+distance/85);
   distance += step;
   velocity -= gravity*elapsed;
   lift = Math.max(0,lift+velocity*elapsed);
   if(!lift) velocity = 0;
   for(const obstacle of obstacles) obstacle.x -= step;
-  if(obstacles[0]?.x < -26) obstacles.shift();
   const last = obstacles.at(-1);
-  if(!last || last.x < canvas.width-300){
-    obstacles.push({x:canvas.width+Math.random()*90,height:26+Math.round(Math.random()*14)});
+  if(last.x + last.width < canvas.width){
+    const gap = minimumGap + Math.floor(Math.random() * 220);
+    obstacles.push(nextGroup(last.x + last.width + gap));
   }
+  if(obstacles[0].x + obstacles[0].width < 0) obstacles.shift();
   draw(distance,lift,obstacles,currentJumpProgress());
   score.textContent = Math.floor(distance/10)+' puntos';
   const x = Math.round(canvas.width*.13);
-  if(obstacles.some(o=>o.x<x+55 && o.x+24>x+16 && lift<o.height-2)){
+  const collision = obstacles.some(group => group.plants.some(plant => {
+    const left = group.x + plant.offset;
+    return left < x + 55 && left + plant.width > x + 16 && lift < plant.height - 2;
+  }));
+  if(collision){
     state = 'over';
     banner.classList.add('game-over');
     score.textContent = 'Puntuación final: '+score.textContent;
@@ -121,7 +152,7 @@ function start(){
   if(state==='running')return;
   if(state!=='paused'){
     distance = lift = velocity = 0;
-    obstacles = [{x:canvas.width*.85,height:32}];
+    obstacles = [nextGroup(canvas.width*.85)];
   }
   state = 'running';
   banner.classList.remove('game-over');
@@ -136,7 +167,7 @@ function leap(){
   if(state==='running' && !lift && !velocity)velocity = jumpSpeed;
 }
 play.disabled = true;
-Promise.all([runSprite.decode(), jumpSprite.decode()]).then(() => {
+Promise.all([runSprite.decode(), jumpSprite.decode(), cactusSprite.decode()]).then(() => {
   play.disabled = false;
 }).catch(() => {
   play.textContent = 'Recarga para jugar';
