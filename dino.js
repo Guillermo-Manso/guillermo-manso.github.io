@@ -58,7 +58,7 @@ function landscape(distance) {
 function cactusGroup(x, heights){
   let width = 0;
   const plants = heights.map(height => {
-    const plant = {offset:width, height, width:Math.round(height * .75)};
+    const plant = {offset:width, height, width:height * .75};
     width += plant.width;
     return plant;
   });
@@ -71,7 +71,12 @@ function nextGroup(x, difficulty = 0){
   // Los grupos más anchos usan cactus bajos para poder pasarlos de un salto.
   const limit = [0, 52, 44, 32][count];
   const minHeight = 24 + Math.floor((limit - 26) * difficulty);
-  const heights = Array.from({length:count}, () => minHeight + Math.floor(Math.random() * (limit - minHeight + 1)));
+  // Cada unidad conserva los 3:4 del sprite de 24 × 32.
+  const minUnits = Math.ceil(minHeight / 4);
+  const maxUnits = limit / 4;
+  const heights = Array.from({length:count}, () =>
+    4 * (minUnits + Math.floor(Math.random() * (maxUnits - minUnits + 1)))
+  );
   return cactusGroup(x,heights);
 }
 
