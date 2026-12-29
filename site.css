@@ -1683,19 +1683,13 @@ body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
   gap:12px;
   padding:12px 24px;
   border:0;
-  border-radius:6px;
-  background:var(--offwhite);
-  color:var(--navy);
   font:700 16px var(--heading-font);
   cursor:pointer;
   touch-action:manipulation;
-  box-shadow:0 6px 24px #091f3666;
 }
 .dino-banner .dino-play[hidden] {display:flex;visibility:hidden}
-.dino-banner button:hover {background:#d9f0ff}
-.dino-banner button:focus-visible {outline:3px solid #70b8e3;outline-offset:4px}
-.dino-banner .dino-play {
-  position:relative;
+.dino-banner .dino-play {position:relative}
+.dino-banner button {
   white-space:nowrap;
   border-radius:0;
   background:var(--offwhite);
@@ -1705,24 +1699,39 @@ body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
     100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,
     4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px);
 }
-.dino-play::before {
+.dino-banner button::before {
   content:"";
+
+  background:var(--deep);
+}
+.dino-play::before {
   width:15px;
   height:21px;
-  background:var(--deep);
   clip-path:polygon(0 0,3px 0,3px 3px,6px 3px,6px 6px,9px 6px,9px 9px,
     15px 9px,15px 12px,9px 12px,9px 15px,6px 15px,6px 18px,3px 18px,3px 21px,0 21px);
 }
-.dino-banner .dino-play:is(:hover,:focus-visible) {
+.dino-banner button:is(:hover,:focus-visible) {
   background:#8de8d1;
   box-shadow:inset 0 3px #c7fff2,inset 0 -5px #299b8d;
 }
-.dino-banner .dino-play:focus-visible {outline:none;box-shadow:inset 0 0 0 3px var(--blue),inset 0 -6px var(--deep)}
+.dino-banner button:focus-visible {outline:none;box-shadow:inset 0 0 0 3px var(--blue),inset 0 -6px var(--deep)}
+.dino-jump::before {
+  width:21px;
+  height:18px;
+  clip-path:polygon(9px 0,12px 0,12px 3px,15px 3px,15px 6px,18px 6px,18px 9px,21px 9px,
+    21px 12px,13px 12px,13px 18px,8px 18px,8px 12px,0 12px,0 9px,3px 9px,3px 6px,
+    6px 6px,6px 3px,9px 3px);
+}
 @media(prefers-reduced-motion:no-preference) {
-  .dino-banner .dino-play {transition:transform .16s ease-out,background-color .16s}
-  .dino-banner .dino-play:hover {transform:translateY(-3px)}
+  .dino-banner button {transition:transform .16s ease-out,background-color .16s}
+  .dino-banner button:hover {transform:translateY(-3px)}
   .dino-play:hover::before {animation:dino-play-step .62s steps(2,end) infinite}
-  .dino-banner .dino-play:active {transform:translateY(2px);box-shadow:inset 0 3px var(--deep)}
+  .dino-banner button:active {transform:translateY(2px);box-shadow:inset 0 3px var(--deep)}
+  .dino-jump:hover::before {animation:dino-jump-step .62s steps(2,end) infinite}
+  @keyframes dino-jump-step {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-6px)}
+  }
   @keyframes dino-play-step {
     0%,100% {transform:translateX(0)}
     50% {transform:translateX(6px)}
