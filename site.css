@@ -1625,3 +1625,58 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
   .site-footer__brand img{width:42px;height:42px}
   .site-footer__base{padding-right:70px}
 }
+
+/* Juego del hero de Desarrollo */
+.dino-banner {
+  position:relative;
+  aspect-ratio:720 / 210;
+  overflow:hidden;
+  border-radius:14px;
+  background:var(--navy);
+  color:var(--offwhite);
+  margin-bottom:clamp(28px,4vw,56px);
+}
+.dino-banner :is(img,canvas) {
+  display:block;
+  width:100%;
+  height:100%;
+  image-rendering:pixelated;
+}
+.dino-banner picture {display:block;height:100%}
+.dino-banner canvas,.dino-banner.is-playing picture,.dino-banner [hidden] {display:none}
+.dino-banner.is-playing canvas {display:block}
+.dino-banner button {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 24px;
+  border:0;
+  border-radius:6px;
+  background:var(--offwhite);
+  color:var(--navy);
+  font:700 16px var(--heading-font);
+  cursor:pointer;
+  touch-action:manipulation;
+  box-shadow:0 6px 24px #091f3666;
+}
+.dino-banner button:hover {background:#d9f0ff}
+.dino-banner button:focus-visible {outline:3px solid #70b8e3;outline-offset:4px}
+.dino-play {left:50%;top:43%;transform:translate(-50%,-50%);white-space:nowrap}
+.dino-play::before {
+  content:"";
+  width:14px;
+  height:16px;
+  background:var(--deep);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.dino-banner .dino-jump {right:3%;top:24%;padding:10px 16px}
+.dino-jump span {font:500 12px Inter,sans-serif;color:var(--deep)}
+.dino-banner output {position:absolute;top:6%;right:3%;font:600 16px Inter,sans-serif}
+@media(max-width:650px){
+  .dino-banner {aspect-ratio:360 / 210}
+  .dino-banner .dino-jump {top:28%;padding:10px 14px}
+  .dino-jump span {display:none}
+  .dino-banner output {font-size:13px}
+  .dino-play {top:31%}
+}

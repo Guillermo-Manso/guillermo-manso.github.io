@@ -10,6 +10,7 @@
   <meta name="description" content="Proyectos de desarrollo con Unity: juegos multijugador, de aventuras, de miedo y aplicaci&#243;n Android de realidad aumentada con Vuforia.">
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
+  <script src="/dino.js" type="module"></script>
   <link rel="icon" type="image/webp" href="/assets/images/favicon-gm.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -43,6 +44,18 @@
   <main class="page project-page">
   <h1 class="page-heading">Unity y experiencias interactivas</h1>
   <p class="project-page-intro">Desarrollo de videojuegos y experiencias interactivas con <strong>Unity</strong>: desde sistemas multijugador y aventuras hasta aplicaciones Android con realidad aumentada.</p>
+  <section class="dino-banner" aria-label="Juego de saltos del dinosaurio">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 650px)" srcset="/assets/images/dino-poster-mobile.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/dino-poster.webp">
+      <source media="(max-width: 650px)" srcset="/assets/images/dino-mobile.gif">
+      <img src="/assets/images/dino-preview.gif" alt="Un dinosaurio salta sobre cactus bajo la luna" width="720" height="210">
+    </picture>
+    <canvas height="210" aria-label="Salta los cactus con Espacio o con el botón Saltar"></canvas>
+    <output hidden aria-live="off"></output>
+    <button class="dino-play" type="button">Jugar</button>
+    <button class="dino-jump" type="button" hidden>Saltar <span>Espacio</span></button>
+  </section>
   <div class="project-list" id="projects-grid"><!--catalog--><section><h2>Juegos multijugador</h2><p>Proyectos centrados en experiencias online, donde la conexión entre jugadores, la sincronización de partidas y las mecánicas cooperativas o competitivas definen la experiencia.</p><h3><a href="/desarrollo/bugged">Bugged!: juego multijugador</a></h3><p>Bugged! es un juego multijugador desarrollado con Unity Services y Netcode for GameObjects. Incluye lobbies, matchmaking, sincronización en tiempo real y combate validado en servidor. El proyecto también cuenta con recursos visuales modelados en Maya y Substance Painter.</p></section><section><h2>Videojuegos de aventuras y de miedo</h2><p>Proyectos que combinan exploración, narrativa y acción en mundos interactivos. Cada propuesta desarrolla sus propios retos, escenarios y sistemas de juego, desde la aventura hasta el suspense.</p><h3><a href="/desarrollo/tripp">Tripp: videojuego de aventuras</a></h3><p>Tripp es un videojuego de aventuras en tercera persona con ocho niveles, combate, enemigos y escenarios 3D. Incluye una curva de dificultad progresiva, feedback háptico, recompensas por objetivos y guardado entre sesiones. Sus props se modelaron en Maya.</p><h3><a href="/desarrollo/darkfiles">Dark Files: videojuego de miedo</a></h3><p>Dark Files es un videojuego de miedo y exploración 3D desarrollado con Unity. Incluye una IA enemiga con estados de patrulla, persecución y ataque, además de inventario, interacción con el entorno y guardado persistente entre sesiones.</p></section><section><h2>Desarrollo de aplicaciones móviles</h2><p>Experiencias para dispositivos móviles que exploran nuevas formas de interacción, combinando interfaces, recursos digitales y funciones adaptadas al uso en movimiento.</p><h3><a href="/desarrollo/tesoro">Aplicación de realidad aumentada</a></h3><p>Aplicación Android de realidad aumentada desarrollada con Unity y Vuforia. Escanea marcadores físicos para mostrar objetos 3D y avanzar mediante pistas y niveles.</p></section><!--/catalog--></div>
 </main>
 
