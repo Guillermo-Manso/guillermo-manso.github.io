@@ -467,6 +467,8 @@ function initProjectGuide(){
   if(!robot || !panel) return;
   const title = panel.querySelector('#guide-title');
   const description = panel.querySelector('#guide-description');
+  const copy = panel.querySelector('.guide-copy');
+  const category = panel.querySelector('.guide-category');
   const close = panel.querySelector('.guide-close');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('#site-header-slot');
@@ -489,9 +491,12 @@ function initProjectGuide(){
     activeItem = item;
     clearTimeout(timer);
     title.textContent = item.name;
+    category.textContent = item.category || item.seoTitle || item.caption || '';
+    category.hidden = !category.textContent;
+    copy.hidden = false;
     const text = (item.robotText || '').trim() || item.longDescription || item.desc || '';
     description.textContent = '';
-    panel.querySelector('.guide-copy').scrollTop = 0;
+    copy.scrollTop = 0;
     robot.classList.add('robot-speaking');
     let index = 0;
     function write(){
@@ -511,7 +516,8 @@ function initProjectGuide(){
       clearTimeout(timer);
       robot.classList.remove('robot-speaking');
       activeItem = null;
-      title.textContent = description.textContent = '';
+      copy.hidden = true;
+      title.textContent = description.textContent = category.textContent = '';
     }
     (open ? close : robot).focus({preventScroll:true});
   }

@@ -1747,7 +1747,7 @@ body.page-development .dino-intro .page-heading {color:inherit;margin:0 0 14px}
 :is(.page-development,.page-three) {
   --guide-width:clamp(280px,24vw,365px);
   --guide-top:74px;
-  transition:padding-left .28s ease;
+  transition:padding-right .28s ease;
 }
 body:is(.page-development,.page-three) #robot-container {
   pointer-events:auto;
@@ -1775,35 +1775,45 @@ body:is(.page-development,.page-three) #robot-container {
 #robot-container:focus-visible,.guide-close:focus-visible {outline:3px solid #70b8e3;outline-offset:3px}
 #project-guide {
   position:fixed;
-  inset:var(--guide-top) auto 0 0;
+  inset:var(--guide-top) 0 0 auto;
   z-index:60;
   width:var(--guide-width);
   background:var(--navy);
   color:var(--offwhite);
-  border-right:1px solid var(--blue);
+  border-left:1px solid var(--blue);
   padding:24px;
   display:flex;
   flex-direction:column;
   gap:18px;
-  box-shadow:8px 0 24px #091f361a;
+  box-shadow:-8px 0 24px #091f361a;
   animation:guide-enter .28s ease-out;
 }
 #project-guide[hidden] {display:none}
-@keyframes guide-enter {from{transform:translateX(-100%)}}
+@keyframes guide-enter {from{transform:translateX(100%)}}
 .guide-header {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .guide-header strong {font:700 17px var(--heading-font)}
 .guide-close {border:0;background:transparent;color:inherit;font:26px Inter,sans-serif;cursor:pointer;width:36px;height:36px}
 .guide-close:hover {color:#70b8e3}
-.guide-hint {margin:0;color:#bcd4e5;line-height:1.55;font-size:14px}
+.guide-hint,.guide-summary,#guide-description {
+  margin:0;
+  padding:16px;
+  border-radius:8px;
+  background:#e4e9ee;
+  color:var(--navy);
+}
+.guide-hint {line-height:1.55;font-size:14px}
+.guide-summary {background:#ccd6df;margin-bottom:12px}
+.guide-category {margin:6px 0 0;color:var(--deep);font-size:13px;font-weight:600}
 .guide-copy {overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;scrollbar-width:thin}
-#guide-title {font-size:21px;line-height:1.3;margin:0 0 12px;color:#70b8e3}
-#guide-description {margin:0;font-size:15px;line-height:1.75;white-space:pre-line}
+#guide-title {font-size:21px;line-height:1.3;margin:0;color:var(--navy)}
+#guide-description {font-size:15px;line-height:1.75;white-space:pre-line}
 @media(min-width:901px){
-  body.guide-open {padding-left:var(--guide-width)}
+  body.guide-open {padding-right:var(--guide-width)}
+  #project-guide {padding-bottom:196px}
   body.guide-open .three-hero {padding-inline:var(--site-gutter)}
   body.guide-open .project-page {
-    width:min(var(--site-content-width),calc(100% - 132px));
-    margin-left:max(var(--site-gutter),calc((100% - var(--site-content-width)) / 2));
+    width:min(var(--site-content-width),calc(100% - 2 * var(--site-gutter)));
+    margin-inline:auto;
   }
   body.guide-open .portfolio-project {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
   body.page-development.guide-open .dev-project-container {
@@ -1817,15 +1827,18 @@ body:is(.page-development,.page-three) #robot-container {
 @media(max-width:900px){
   body.guide-open {padding-bottom:32dvh}
   body.guide-open .guide-header {position:relative}
-  #project-guide {inset:auto 0 0;width:100%;height:32dvh;padding:14px 18px;gap:8px;border-top:1px solid var(--blue)}
+  #project-guide {inset:auto 0 0 auto;width:min(100%,440px);height:32dvh;padding:14px 18px;gap:8px;border-top:1px solid var(--blue)}
   .guide-header {min-height:30px}
   .guide-hint {font-size:13px}
+  .guide-hint,.guide-summary,#guide-description {padding:10px 12px}
+  .guide-summary {margin-bottom:8px}
+  .guide-category {font-size:12px;margin-top:3px}
+  .guide-hint:has(+.guide-copy:not([hidden])) {display:none}
   .guide-copy {flex:1}
-  #guide-title {font-size:17px;margin-bottom:6px}
+  #guide-title {font-size:17px}
   #guide-description {font-size:14px;line-height:1.55}
   body:is(.page-development,.page-three).guide-open #robot-container {bottom:calc(32dvh - 65px);right:62px}
   body:is(.page-development,.page-three).guide-open #robot-container .robot-svg {width:26px}
-  .guide-hint {padding-right:60px}
   .guide-header strong {padding-right:46px;font-size:16px}
   .guide-header .guide-close {margin-left:auto}
   .guide-copy {min-height:0}

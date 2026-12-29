@@ -47,8 +47,11 @@
     <button type="button" class="guide-close" aria-label="Cerrar guía">×</button>
   </div>
   <p class="guide-hint">Pasa el cursor sobre un proyecto para leer su descripción.</p>
-  <div class="guide-copy" aria-live="polite">
-    <h2 id="guide-title"></h2>
+  <div class="guide-copy" aria-live="polite" hidden>
+    <div class="guide-summary">
+      <h2 id="guide-title"></h2>
+      <p class="guide-category"></p>
+    </div>
     <p id="guide-description"></p>
   </div>
 </aside>
