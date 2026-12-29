@@ -97,6 +97,8 @@ function tick(time){
   const x = Math.round(canvas.width*.13);
   if(obstacles.some(o=>o.x<x+55 && o.x+24>x+16 && lift<o.height-2)){
     state = 'over';
+    banner.classList.add('game-over');
+    score.textContent = 'Puntuación final: '+score.textContent;
     play.textContent = 'Volver a jugar';
     play.hidden = false;
     jump.hidden = true;
@@ -113,6 +115,7 @@ function start(){
     obstacles = [{x:canvas.width*.85,height:32}];
   }
   state = 'running';
+  banner.classList.remove('game-over');
   banner.classList.add('is-playing');
   play.hidden = true;
   jump.hidden = score.hidden = false;
