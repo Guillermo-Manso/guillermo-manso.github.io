@@ -1,12 +1,13 @@
-// Sprite de Voidcord (CC0), https://voidcordtech.itch.io/dino-spritesheet-animation
 const banner = document.querySelector('.dino-banner');
 const canvas = banner.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const play = banner.querySelector('.dino-play');
 const jump = banner.querySelector('.dino-jump');
 const score = banner.querySelector('output');
-const sprite = new Image();
-sprite.src = '/assets/images/dino-run.webp';
+const runSprite = new Image();
+const jumpSprite = new Image();
+runSprite.src = '/assets/images/dino-run.webp';
+jumpSprite.src = '/assets/images/dino-jump.webp';
 const mobile = matchMedia('(max-width: 650px)');
 const ground = 178;
 const sky = ctx.createLinearGradient(0,0,0,ground);
@@ -55,20 +56,28 @@ function cactus(x,h){
   rect(x+14,y+3,3,h-3,'#309ca8');
 }
 
-function draw(distance, lift, obstacles){
+function draw(distance, lift, obstacles, jumpProgress = null){
   landscape(distance);
   for(const obstacle of obstacles) cactus(obstacle.x,obstacle.height);
   const x = Math.round(canvas.width*.13);
-  const frame = lift>0 ? 1 : Math.floor(distance/24)%2;
-  ctx.drawImage(sprite,0,128*frame,128,128,x,ground-64-Math.round(lift),64,64);
+  const airborne = jumpProgress !== null;
+  const sprite = airborne ? jumpSprite : runSprite;
+  const frame = airborne ? Math.min(7, Math.floor(jumpProgress * 8)) : Math.floor(distance / 20) % 6;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sprite, frame * 32, 0, 32, 32, x, ground - 58 - Math.round(lift), 64, 64);
 }
 
 let state = 'preview';
 let distance, lift, velocity, obstacles, lastTime, animation;
+const jumpSpeed = 365;
+const gravity = 820;
+function currentJumpProgress(){
+  return lift > 0 ? (jumpSpeed - velocity) / (2 * jumpSpeed) : null;
+}
 function resize(){
   canvas.width = mobile.matches ? 360 : 720;
   if(state==='running') pause();
-  if(state!=='preview') draw(distance,lift,obstacles);
+  if(state!=='preview') draw(distance,lift,obstacles,currentJumpProgress());
 }
 function pause(){
   cancelAnimationFrame(animation);
@@ -83,7 +92,7 @@ function tick(time){
   lastTime = time;
   const step = elapsed*Math.min(340,205+distance/85);
   distance += step;
-  velocity -= 820*elapsed;
+  velocity -= gravity*elapsed;
   lift = Math.max(0,lift+velocity*elapsed);
   if(!lift) velocity = 0;
   for(const obstacle of obstacles) obstacle.x -= step;
@@ -92,7 +101,7 @@ function tick(time){
   if(!last || last.x < canvas.width-300){
     obstacles.push({x:canvas.width+Math.random()*90,height:26+Math.round(Math.random()*14)});
   }
-  draw(distance,lift,obstacles);
+  draw(distance,lift,obstacles,currentJumpProgress());
   score.textContent = Math.floor(distance/10)+' puntos';
   const x = Math.round(canvas.width*.13);
   if(obstacles.some(o=>o.x<x+55 && o.x+24>x+16 && lift<o.height-2)){
@@ -124,8 +133,14 @@ function start(){
   tick(lastTime);
 }
 function leap(){
-  if(state==='running' && !lift && !velocity)velocity = 365;
+  if(state==='running' && !lift && !velocity)velocity = jumpSpeed;
 }
+play.disabled = true;
+Promise.all([runSprite.decode(), jumpSprite.decode()]).then(() => {
+  play.disabled = false;
+}).catch(() => {
+  play.textContent = 'Recarga para jugar';
+});
 play.addEventListener('click', start);
 jump.addEventListener('click', leap);
 window.addEventListener('keydown', event=>{
