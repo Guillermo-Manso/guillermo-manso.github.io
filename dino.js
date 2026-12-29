@@ -65,11 +65,13 @@ function cactusGroup(x, heights){
   return {x, width, plants};
 }
 
-function nextGroup(x){
-  const count = 1 + Math.floor(Math.random() * 3);
+function nextGroup(x, difficulty = 0){
+  const roll = Math.random();
+  const count = roll < .55 - .4 * difficulty ? 1 : roll < .9 - .45 * difficulty ? 2 : 3;
   // Los grupos más anchos usan cactus bajos para poder pasarlos de un salto.
   const limit = [0, 52, 44, 32][count];
-  const heights = Array.from({length:count}, () => 24 + Math.floor(Math.random() * (limit - 23)));
+  const minHeight = 24 + Math.floor((limit - 26) * difficulty);
+  const heights = Array.from({length:count}, () => minHeight + Math.floor(Math.random() * (limit - minHeight + 1)));
   return cactusGroup(x,heights);
 }
 
@@ -141,10 +143,21 @@ let state = 'preview';
 let distance, lift, velocity, obstacles, lastTime, animation;
 const jumpSpeed = 365;
 const gravity = 820;
-const maxSpeed = 340;
+const maxSpeed = 390;
+const speedAt = travelled => Math.min(maxSpeed, 205 + travelled / 100);
 const jumpDuration = 2 * jumpSpeed / gravity;
-// Un salto completo a velocidad máxima más un margen para el siguiente impulso.
-const minimumGap = Math.ceil(maxSpeed * jumpDuration) + 52;
+// Los centros de dos grupos deben quedar separados por al menos un salto
+// completo, con margen para aterrizar y volver a pulsar.
+function appendGroup(last){
+  const difficulty = Math.min(1, distance / 20000);
+  const next = nextGroup(0, difficulty);
+  const speed = speedAt(distance + canvas.width + maxSpeed * 3);
+  const minInterval = jumpDuration + .075;
+  const extra = (1 - difficulty) * (.65 + Math.random() * 1.15) + Math.random() * .14;
+  const spacing = Math.ceil(speed * (minInterval + extra));
+  next.x = last.x + (last.width - next.width) / 2 + spacing;
+  obstacles.push(next);
+}
 function currentJumpProgress(){
   return lift > 0 ? (jumpSpeed - velocity) / (2 * jumpSpeed) : null;
 }
@@ -164,17 +177,14 @@ function pause(){
 function tick(time){
   const elapsed = Math.min((time-lastTime)/1000,.04);
   lastTime = time;
-  const step = elapsed*Math.min(maxSpeed,205+distance/85);
+  const step = elapsed*speedAt(distance);
   distance += step;
   velocity -= gravity*elapsed;
   lift = Math.max(0,lift+velocity*elapsed);
   if(!lift) velocity = 0;
   for(const obstacle of obstacles) obstacle.x -= step;
   const last = obstacles.at(-1);
-  if(last.x + last.width < canvas.width){
-    const gap = minimumGap + Math.floor(Math.random() * 220);
-    obstacles.push(nextGroup(last.x + last.width + gap));
-  }
+  if(last.x + last.width < canvas.width) appendGroup(last);
   if(obstacles[0].x + obstacles[0].width < 0) obstacles.shift();
   const player = draw(distance,lift,obstacles,currentJumpProgress());
   score.textContent = Math.floor(distance/10)+' puntos';
