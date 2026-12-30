@@ -1,8 +1,4 @@
 (() => {
-  const dataLayer=window.dataLayer=window.dataLayer||[];
-  window.gtag=window.gtag||function(){dataLayer.push(arguments)};
-  window.gtag('js',new Date());
-  ['GTM-MJTC49D4','GTM-TC8T4P2D'].forEach(containerId=>{const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id='+containerId;script.dataset.gtmContainer=containerId;document.head.appendChild(script)});
   function mountFooter(slot){
     const template=slot.querySelector('#footer-template');
     if(!template)return;
