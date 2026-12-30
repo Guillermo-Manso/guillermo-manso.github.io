@@ -130,12 +130,14 @@ function touches(player, sprite, x, yTop, width, height){
 }
 
 function rockTop(rock){
-  // Anclamos el ápice alto o el impacto bajo al centro del dinosaurio.
   const offset = rock.x + rock.width / 2 - (Math.round(canvas.width * .13) + 32);
-  const cycles = rock.high ? offset / 256 + .5 : offset / 120;
+  const cycles = offset / rock.bounceLength;
   const phase = cycles - Math.floor(cycles);
-  const height = rock.high ? 84 : 16;
-  return ground - rock.width + 2 - Math.round(4 * height * phase * (1 - phase));
+  const bounce = 4 * 42 * phase * (1 - phase);
+  // Comparten hasta el ápice del último bote. Solo entonces cambia la altura de llegada.
+  const finish = Math.max(0, Math.min(1, 1 - 2 * cycles));
+  const rise = rock.high ? 84 * finish * finish * (3 - 2 * finish) : 0;
+  return ground - rock.width + 2 - Math.round(bounce + rise);
 }
 
 function draw(distance, lift, obstacles, jumpProgress = null){
@@ -170,10 +172,10 @@ const jumpDuration = 2 * jumpSpeed / gravity;
 // completo, con margen para aterrizar y volver a pulsar.
 function appendGroup(last){
   const difficulty = Math.min(1, distance / 20000);
-  const next = !last.rock && Math.random() < .36 + .2 * difficulty
-    ? {rock:true, high:Math.random() < .5, x:0, width:32}
-    : nextGroup(0, difficulty);
   const speed = speedAt(distance + canvas.width + maxSpeed * 3);
+  const next = !last.rock && Math.random() < .36 + .2 * difficulty
+    ? {rock:true, high:Math.random() < .5, bounceLength:speed, x:0, width:32}
+    : nextGroup(0, difficulty);
   const minInterval = jumpDuration + .075;
   const extra = (1 - difficulty) * (.65 + Math.random() * 1.15) + Math.random() * .14;
   const spacing = Math.ceil(speed * (minInterval + extra));
