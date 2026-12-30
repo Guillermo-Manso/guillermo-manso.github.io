@@ -1881,7 +1881,7 @@ body.page-legal .legal-content h3{font-size:1rem;color:var(--site-ink);margin:0 
 body.page-legal .legal-content p{margin:0 0 12px}
 body.page-legal .legal-content p:last-child{margin-bottom:0}
 body.page-legal .legal-content ul{padding-left:22px;margin:12px 0}
-body.page-legal a:not(.site-header a):not(.site-footer a),body.page-contact .form-privacy a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+body.page-legal .legal-page a,body.page-contact .form-privacy a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
 body.page-legal .legal-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin:0}
 body.page-legal .legal-details dt{font-weight:600;color:var(--site-ink)}
 body.page-legal .legal-details dd{margin:0}
@@ -1889,3 +1889,28 @@ body.page-legal .legal-cases{display:grid;gap:12px;margin:0 0 12px}
 body.page-legal .legal-cases section{background:#f8fafb;border:1px solid #dfe6eb;border-radius:8px;padding:14px 18px}
 body.page-legal .legal-related{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:24px}
 @media(max-width:560px){body.page-legal .legal-details{grid-template-columns:1fr;gap:2px}body.page-legal .legal-details dd+dt{margin-top:10px}body.page-legal .legal-cases section{padding:12px}}
+
+/* Consentimiento y contenido externo: misma tipografía y paleta del portfolio. */
+.cookie-banner{position:fixed;z-index:10000;right:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,32px);width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(18px,3vw,26px);background:#091F36;color:#F2F2F2;border:1px solid rgba(112,184,227,.5);border-radius:14px;box-shadow:0 16px 55px rgba(9,31,54,.36);font:400 14px/1.6 Inter,sans-serif;overscroll-behavior:contain}
+.cookie-banner[hidden],.cookie-banner [hidden],.cookie-embed [hidden]{display:none!important}
+.cookie-banner h2{color:#fff;font-size:1.35rem;margin:0 0 8px;line-height:1.25}
+.cookie-banner h3{color:#fff;font-size:1rem;margin:0 0 10px}
+.cookie-banner p{color:#d9e8f4;margin:0 0 16px}
+.cookie-banner a{color:#9ed7f5;text-decoration:underline;text-underline-offset:3px}
+.cookie-banner__actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cookie-banner button,.cookie-embed-button{border:1px solid #70B8E3;border-radius:7px;background:#133950;color:#fff;padding:10px 8px;min-height:44px;font:600 .85rem/1.25 Inter,sans-serif;cursor:pointer;white-space:normal}
+.cookie-banner button:hover,.cookie-embed-button:hover{background:#005186;border-color:#a9d8f3}
+.cookie-banner button:focus-visible,.cookie-embed-button:focus-visible,.cookie-banner input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cookie-banner__settings{margin-top:16px;border-top:1px solid #41627a;padding-top:16px}
+.cookie-option{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #34546c;padding:10px 0;color:#fff}
+.cookie-option strong,.cookie-option small{display:block}.cookie-option small{color:#bcd4e5;line-height:1.45;margin-top:3px}
+.cookie-option input{width:20px;height:20px;flex:none;accent-color:#2182BF;cursor:pointer}
+.cookie-option__required{font-size:.72rem;color:#bcd4e5;white-space:nowrap}
+.cookie-save{margin-top:14px;width:100%}
+.cookie-embed{width:100%;max-width:100%;min-width:0}
+.cookie-embed-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;min-height:140px;aspect-ratio:var(--embed-ratio,16/9);border-radius:8px;border:1px solid rgba(33,130,191,.45);background:#091F36;color:#d9e8f4;font:400 .85rem/1.5 Inter,sans-serif}
+.cookie-embed-placeholder p{margin:0;max-width:42ch;color:inherit}
+.site-footer__location .cookie-embed-placeholder{height:158px;min-height:0;aspect-ratio:auto;padding:10px}
+.cookie-embed iframe{max-width:100%}
+@media(max-width:600px){.cookie-banner{right:12px;bottom:12px;padding:17px}.cookie-banner__actions{gap:6px}.cookie-banner button{font-size:.78rem;padding:9px 5px}.site-footer__location .cookie-embed-placeholder{height:185px}}
+@media(max-width:340px){.cookie-banner__actions{grid-template-columns:1fr}}
