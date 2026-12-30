@@ -2,11 +2,11 @@
 
 > Desarrollador Unity y modelador 3D en Getafe. Unity, C#, Desarrollo de videojuegos, Realidad aumentada, Modelado 3D, Texturizado procedural.
 
-[Portfolio](https://guillermo-manso.vercel.app/)
+[Portfolio](https://guillermomanso.es/)
 
-## [Desarrollo](https://guillermo-manso.vercel.app/desarrollo)
+## [Desarrollo](https://guillermomanso.es/desarrollo)
 
-### [Bugged!](https://guillermo-manso.vercel.app/desarrollo/bugged)
+### [Bugged!](https://guillermomanso.es/desarrollo/bugged)
 
 #### Bugged!: juego multijugador en tiempo real
 
@@ -32,7 +32,7 @@ El proyecto incorpora Netcode for GameObjects para comunicar los cambios de esta
 
 Además de la programación, Bugged! incluye recursos visuales modelados en Maya y trabajados en Substance Painter. Así, la ficha reúne los principales componentes técnicos y artísticos del videojuego multijugador.
 
-### [Tripp](https://guillermo-manso.vercel.app/desarrollo/tripp)
+### [Tripp](https://guillermomanso.es/desarrollo/tripp)
 
 #### Tripp: videojuego de aventura
 
@@ -60,9 +60,9 @@ El trabajo con materiales y texturas da acabado a los recursos y a los escenario
 
 El combate, las recompensas por objetivos y el guardado entre sesiones completan la progresión del videojuego. En conjunto, Tripp reúne diseño de niveles, modelado 3D y desarrollo de sistemas de juego.
 
-[Ver el modelo 3D del tanque 8×8](https://guillermo-manso.vercel.app/3d/tanque-8x8)
+[Ver el modelo 3D del tanque 8×8](https://guillermomanso.es/3d/tanque-8x8)
 
-### [Dark Files](https://guillermo-manso.vercel.app/desarrollo/darkfiles)
+### [Dark Files](https://guillermomanso.es/desarrollo/darkfiles)
 
 #### Dark Files: videojuego de miedo y exploración
 
@@ -88,9 +88,9 @@ El inventario permite recoger y gestionar objetos durante la partida. La interac
 
 Junto con el guardado persistente y la IA enemiga, estos sistemas forman el núcleo jugable del proyecto. La combinación de búsqueda, gestión de recursos y persecución sostiene la experiencia de miedo.
 
-[Ver el personaje 3D de Lorena](https://guillermo-manso.vercel.app/3d/personaje-3d)
+[Ver el personaje 3D de Lorena](https://guillermomanso.es/3d/personaje-3d)
 
-### [Búsqueda del Tesoro AR](https://guillermo-manso.vercel.app/desarrollo/tesoro)
+### [Búsqueda del Tesoro AR](https://guillermomanso.es/desarrollo/tesoro)
 
 #### Aplicación de realidad aumentada
 
@@ -118,9 +118,9 @@ Las pistas orientan al jugador durante la búsqueda y los niveles organizan el a
 
 El resultado es una aplicación móvil que une realidad aumentada, objetos 3D y mecánicas de exploración. La presentación visual puede mostrar un ejemplo completo desde el escaneo hasta la aparición del contenido.
 
-## [3D](https://guillermo-manso.vercel.app/3d)
+## [3D](https://guillermomanso.es/3d)
 
-### [Tanque 8×8](https://guillermo-manso.vercel.app/3d/tanque-8x8)
+### [Tanque 8×8](https://guillermomanso.es/3d/tanque-8x8)
 
 #### Tanque 8×8: modelo 3D de vehículo
 
@@ -142,7 +142,7 @@ El render final destaca el blindaje, las superficies y los elementos visibles de
 
 La comparación entre render y geometría reúne el resultado y la construcción visual en un mismo bloque. Para ampliar esta presentación, se puede añadir un giro 360° del modelo y capturas desde otros ángulos. También se pueden recorrer las distintas zonas del casco y la torreta para apreciar cómo se relacionan los volúmenes principales con los detalles secundarios. Un conjunto de vistas adicionales permitiría completar la lectura del modelo.
 
-### [Lorena](https://guillermo-manso.vercel.app/3d/personaje-3d)
+### [Lorena](https://guillermomanso.es/3d/personaje-3d)
 
 #### Lorena: personaje femenino 3D
 
@@ -164,7 +164,7 @@ La comparación entre el render y la geometría ofrece dos formas complementaria
 
 La ficha se centra en presentar el personaje y su diseño de forma clara. Un giro del modelo o vistas frontal, lateral y trasera podrían ampliar la galería cuando estén disponibles. La comparación ayuda a observar la silueta del rostro y el cabello en el render y a relacionarlos con la estructura del modelo. Si se incorporan más capturas, pueden completar esta presentación con vistas de cuerpo entero y ángulos laterales.
 
-### [Textura de piedra procedural](https://guillermo-manso.vercel.app/3d/textura-procedural)
+### [Textura de piedra procedural](https://guillermomanso.es/3d/textura-procedural)
 
 #### Textura de piedra procedural para videojuegos
 
@@ -194,7 +194,7 @@ Un vídeo corto del objeto girando permitiría completar la galería y enseñar 
 
 ## Contacto
 
-[Formulario de contacto](https://guillermo-manso.vercel.app/contacto)
+[Formulario de contacto](https://guillermomanso.es/contacto)
 
 - <https://www.artstation.com/guillermomanso5>
 
