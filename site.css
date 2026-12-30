@@ -1608,7 +1608,8 @@ body.page-home .project-viewport .copy .tag{background:none;color:var(--deep);pa
   border-top:1px solid #ffffff30;
   padding-top:14px; color:#bcd4e5; font-size:12px;
 }
-.site-footer nav a:is(:hover,:focus-visible,[aria-current]){color:#72b8e3}
+.site-footer nav a:visited{color:#d9e8f4}
+.site-footer nav a:is(:hover,:focus-visible){color:#72b8e3}
 @media(max-width:720px){
   .site-footer__mesh{width:85%;height:65%;opacity:.34}
   .site-footer__inner{padding:32px 0 24px}
@@ -1897,20 +1898,28 @@ body.page-legal .legal-related{display:flex;flex-wrap:wrap;gap:14px 24px;margin-
 .cookie-banner h3{color:#fff;font-size:1rem;margin:0 0 10px}
 .cookie-banner p{color:#d9e8f4;margin:0 0 16px}
 .cookie-banner a{color:#9ed7f5;text-decoration:underline;text-underline-offset:3px}
-.cookie-banner__actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cookie-banner__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* El aviso queda por debajo de #intro (z-index 200) hasta que se retira la cortinilla. */
+body.page-home #intro ~ .cookie-banner{z-index:199;pointer-events:none}
 .cookie-banner button,.cookie-embed-button{border:1px solid #70B8E3;border-radius:7px;background:#133950;color:#fff;padding:10px 8px;min-height:44px;font:600 .85rem/1.25 Inter,sans-serif;cursor:pointer;white-space:normal}
 .cookie-banner button:hover,.cookie-embed-button:hover{background:#005186;border-color:#a9d8f3}
 .cookie-banner button:focus-visible,.cookie-embed-button:focus-visible,.cookie-banner input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.cookie-banner__settings{margin-top:16px;border-top:1px solid #41627a;padding-top:16px}
-.cookie-option{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #34546c;padding:10px 0;color:#fff}
-.cookie-option strong,.cookie-option small{display:block}.cookie-option small{color:#bcd4e5;line-height:1.45;margin-top:3px}
-.cookie-option input{width:20px;height:20px;flex:none;accent-color:#2182BF;cursor:pointer}
-.cookie-option__required{font-size:.72rem;color:#bcd4e5;white-space:nowrap}
-.cookie-save{margin-top:14px;width:100%}
+body.page-legal #preferencias{scroll-margin-top:100px}
+.cookie-preferences{margin:18px 0 22px;padding:clamp(14px,3vw,22px);background:#f8fafb;border:1px solid #dfe6eb;border-radius:8px;scroll-margin-top:100px}
+.cookie-option{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe6eb;padding:12px 0;color:var(--site-ink)}
+.cookie-option strong,.cookie-option small{display:block}.cookie-option small{color:var(--site-text);line-height:1.45;margin-top:3px}
+.cookie-option input{width:22px;height:22px;flex:none;accent-color:#2182BF;cursor:pointer}
+.cookie-option__required{font-size:.75rem;color:var(--site-text);white-space:nowrap}
+.cookie-save{margin-top:16px;border:1px solid var(--deep);border-radius:7px;background:var(--navy);color:#fff;padding:11px 18px;font:600 .85rem/1.3 Inter,sans-serif;cursor:pointer;min-height:44px}
+.cookie-save:hover{background:var(--deep)}
+.cookie-save:focus-visible,.cookie-option input:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.cookie-settings-status{color:var(--deep);min-height:0;font-size:.85rem;margin:10px 0 0!important}
+.cookie-settings-status:empty{display:none}
+.cookie-embed-button{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .cookie-embed{width:100%;max-width:100%;min-width:0}
 .cookie-embed-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;min-height:140px;aspect-ratio:var(--embed-ratio,16/9);border-radius:8px;border:1px solid rgba(33,130,191,.45);background:#091F36;color:#d9e8f4;font:400 .85rem/1.5 Inter,sans-serif}
 .cookie-embed-placeholder p{margin:0;max-width:42ch;color:inherit}
 .site-footer__location .cookie-embed-placeholder{height:158px;min-height:0;aspect-ratio:auto;padding:10px}
 .cookie-embed iframe{max-width:100%}
 @media(max-width:600px){.cookie-banner{right:12px;bottom:12px;padding:17px}.cookie-banner__actions{gap:6px}.cookie-banner button{font-size:.78rem;padding:9px 5px}.site-footer__location .cookie-embed-placeholder{height:185px}}
-@media(max-width:340px){.cookie-banner__actions{grid-template-columns:1fr}}
+@media(max-width:340px){.cookie-banner__actions{grid-template-columns:1fr}.cookie-option__required{white-space:normal;text-align:right}}

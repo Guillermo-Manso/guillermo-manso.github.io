@@ -3,7 +3,7 @@ const siteConsent=(()=>{
   const GTM_CONTAINER_ID='';
   const key='gm-cookie-consent', version=1, maxAge=365*24*60*60*1000;
   const config=GTM_CONTAINER_ID||'analytics-disabled';
-  let choice=readChoice(), banner, settings, analyticsLoaded=false, returnFocus;
+  let choice=readChoice(), banner, settings, analyticsLoaded=false;
   function readChoice(){
     try{const item=JSON.parse(localStorage.getItem(key));if(item&&item.version===version&&item.config===config&&typeof item.analytics==='boolean'&&typeof item.external==='boolean'&&Number.isFinite(item.at)&&Date.now()-item.at>=0&&Date.now()-item.at<maxAge)return item}catch{}
     return null;
@@ -40,7 +40,7 @@ const siteConsent=(()=>{
       const placeholder=document.createElement('div');placeholder.className='cookie-embed-placeholder';
       const provider=url.hostname.includes('youtube')?'YouTube':url.hostname.includes('linkedin')?'LinkedIn':url.hostname.includes('openstreetmap')?'OpenStreetMap':'un proveedor externo';
       const label=document.createElement('p');label.textContent='Contenido de '+provider+'. Activa los contenidos externos para mostrarlo.';
-      const button=document.createElement('button');button.type='button';button.className='cookie-embed-button';button.dataset.cookieSettings='';button.textContent='Configurar cookies';
+      const button=document.createElement('a');button.className='cookie-embed-button';button.href='/politica-de-cookies#preferencias';button.textContent='Configurar cookies';
       placeholder.append(label,button);frame.replaceWith(box);box.append(placeholder,frame);
     });
     refreshEmbeds(root);
@@ -51,30 +51,29 @@ const siteConsent=(()=>{
     try{localStorage.setItem(key,JSON.stringify(choice))}catch{}
     if(!analytics)clearAnalyticsCookies();
     if(wasAnalytics&&!analytics){location.reload();return}
-    refreshEmbeds();loadAnalytics();banner.hidden=true;settings.hidden=true;
-    if(returnFocus?.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus();returnFocus=null;
+    refreshEmbeds();loadAnalytics();banner.hidden=true;syncSettings(true);
   }
-  function openSettings(trigger){
-    if(trigger&&!banner.contains(trigger))returnFocus=trigger;
-    banner.hidden=false;settings.hidden=false;
+  function syncSettings(saved=false){
+    if(!settings)return;
     settings.querySelector('[name="analytics"]').checked=Boolean(choice?.analytics);
     settings.querySelector('[name="external"]').checked=Boolean(choice?.external);
-    settings.querySelector('[name="analytics"]').focus();
+    if(saved)settings.querySelector('.cookie-settings-status').textContent='Preferencias guardadas.';
   }
+  function reveal(){if(banner)banner.inert=false;}
   function init(){
     banner=document.createElement('section');banner.className='cookie-banner';banner.hidden=Boolean(choice);banner.setAttribute('aria-labelledby','cookie-banner-title');
-    banner.innerHTML=`<div class="cookie-banner__header"><div><h2 id="cookie-banner-title">Tu privacidad</h2><p>Utilizamos tecnologías necesarias para el funcionamiento de la web. Con tu permiso, podemos medir las visitas con Google Analytics y mostrar contenido de terceros. Puedes cambiar tu elección en cualquier momento. <a href="/politica-de-cookies">Política de cookies</a>.</p></div></div><div class="cookie-banner__actions"><button type="button" data-cookie-action="reject">Rechazar todas</button><button type="button" data-cookie-action="configure">Configurar</button><button type="button" data-cookie-action="accept">Aceptar todas</button></div><div class="cookie-banner__settings" hidden><h3>Preferencias de cookies</h3><div class="cookie-option"><div><strong>Necesarias</strong><small>Funcionamiento, seguridad y guardar tu elección.</small></div><span class="cookie-option__required">Siempre activas</span></div><label class="cookie-option"><div><strong>Analítica</strong><small>Medición de visitas e interacción con Google Analytics 4, cuando esté configurado.</small></div><input type="checkbox" name="analytics"></label><label class="cookie-option"><div><strong>Contenidos externos</strong><small>Vídeos de YouTube, publicaciones de LinkedIn y mapa de OpenStreetMap.</small></div><input type="checkbox" name="external"></label><button type="button" data-cookie-action="save" class="cookie-save">Guardar preferencias</button></div>`;
-    settings=banner.querySelector('.cookie-banner__settings');
+    banner.inert=Boolean(document.getElementById('intro'));
+    banner.innerHTML=`<div class="cookie-banner__header"><div><h2 id="cookie-banner-title">Tu privacidad</h2><p>Utilizamos tecnologías necesarias para el funcionamiento de la web. Con tu permiso, podemos medir las visitas con Google Analytics y mostrar contenido de terceros. Puedes cambiar o configurar tu elección en la <a href="/politica-de-cookies#preferencias">Política de cookies</a>.</p></div></div><div class="cookie-banner__actions"><button type="button" data-cookie-action="reject">Rechazar todo</button><button type="button" data-cookie-action="accept">Aceptar todo</button></div>`;
+    settings=document.getElementById('cookie-preferences');syncSettings();
     document.body.append(banner);
     document.addEventListener('click',event=>{
-      const trigger=event.target.closest('[data-cookie-settings]');if(trigger){event.preventDefault();openSettings(trigger);return}
       const action=event.target.closest('[data-cookie-action]')?.dataset.cookieAction;if(!action)return;
-      if(action==='configure')openSettings();else if(action==='accept')save(true,true);else if(action==='reject')save(false,false);else if(action==='save')save(settings.querySelector('[name="analytics"]').checked,settings.querySelector('[name="external"]').checked);
+      if(action==='accept')save(true,true);else if(action==='reject')save(false,false);else if(action==='save'&&settings)save(settings.querySelector('[name="analytics"]').checked,settings.querySelector('[name="external"]').checked);
     });
-    window.addEventListener('storage',event=>{if(event.key!==key)return;choice=readChoice();if(!choice?.analytics){clearAnalyticsCookies();if(analyticsLoaded){location.reload();return}}banner.hidden=Boolean(choice);settings.hidden=true;refreshEmbeds();loadAnalytics()});
+    window.addEventListener('storage',event=>{if(event.key!==key)return;choice=readChoice();if(!choice?.analytics){clearAnalyticsCookies();if(analyticsLoaded){location.reload();return}}banner.hidden=Boolean(choice);syncSettings();refreshEmbeds();loadAnalytics()});
     if(!choice?.analytics)clearAnalyticsCookies();loadAnalytics();
   }
-  return {init,prepareEmbeds};
+  return {init,prepareEmbeds,reveal};
 })();
 
 (() => {
@@ -88,7 +87,8 @@ const siteConsent=(()=>{
       item.append(link.cloneNode(true));
       nav.append(item);
     }
-    footer.querySelectorAll('.footer-legal a:not([data-cookie-settings])').forEach(link=>{if(link.pathname===location.pathname.replace(/\.html$|\/$/g,''))link.setAttribute('aria-current','page')});
+    const currentPath=location.pathname.replace(/\.html$|\/$/g,'')||'/';
+    footer.querySelectorAll('.footer-legal a').forEach(link=>{if(link.getAttribute('href')===currentPath)link.setAttribute('aria-current','page')});
     footer.querySelector('time').textContent=new Date().getFullYear();
     // Las dos familias de líneas comparten vértices para formar una superficie continua.
     const mesh=footer.querySelector('svg');
@@ -332,6 +332,7 @@ window.addEventListener('load', () => {
   function finish(){
     clearTimeout(fallback);
     intro.remove();
+    siteConsent.reveal();
     showUI();
     document.body.style.overflow = '';
     document.querySelectorAll('.trap-btn').forEach(b=>b.classList.add('ready'));
