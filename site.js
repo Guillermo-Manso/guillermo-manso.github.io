@@ -9,6 +9,7 @@
       item.append(link.cloneNode(true));
       nav.append(item);
     }
+    footer.querySelectorAll('.footer-legal a').forEach(link=>{if(link.pathname===location.pathname.replace(/\.html$|\/$/g,''))link.setAttribute('aria-current','page')});
     footer.querySelector('time').textContent=new Date().getFullYear();
     // Las dos familias de líneas comparten vértices para formar una superficie continua.
     const mesh=footer.querySelector('svg');
