@@ -324,7 +324,8 @@ document.addEventListener('mouseleave', () => {
 });
 
 /* ══ INTRO ══ */
-window.addEventListener('load', () => {
+startHomeIntro();
+function startHomeIntro(){
   const intro = document.getElementById('intro');
   if(!intro)return;
   const showUI=()=>document.body.classList.add('ui-visible');
@@ -365,7 +366,7 @@ window.addEventListener('load', () => {
     intro.classList.add('reveal');
     setTimeout(showUI,300);
   },650);
-},{once:true});
+}
 
 /* ══ MODAL ══ */
 let cur = null;
