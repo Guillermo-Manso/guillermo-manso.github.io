@@ -7,6 +7,8 @@ const score = banner.querySelector('output');
 const runSprite = new Image();
 const jumpSprite = new Image();
 const cactusSprite = new Image();
+const rockSprite = new Image();
+rockSprite.src = '/assets/images/dino-rock.png';
 cactusSprite.src = '/assets/images/dino-cactus.webp';
 runSprite.src = '/assets/images/dino-run.webp';
 jumpSprite.src = '/assets/images/dino-jump.webp';
@@ -90,8 +92,8 @@ function profile(sprite, frame, width, height){
   buffer.height = height;
   const context = buffer.getContext('2d');
   context.imageSmoothingEnabled = false;
-  const size = sprite === cactusSprite ? 24 : 32;
-  context.drawImage(sprite,frame * size,0,size,32,0,0,width,height);
+  const size = sprite === rockSprite ? 16 : sprite === cactusSprite ? 24 : 32;
+  context.drawImage(sprite,frame * size,0,size,sprite.height,0,0,width,height);
   const pixels = context.getImageData(0,0,width,height).data;
   const rows = [];
   for(let y=0;y<height;y++){
@@ -111,15 +113,15 @@ function profile(sprite, frame, width, height){
   return rows;
 }
 
-function touches(player, group, plant){
-  const dx = Math.round(group.x+plant.offset) - player.x;
-  const dy = ground - plant.height - player.y;
-  if(dx>=64 || dx+plant.width<=0 || dy>=64 || dy+plant.height<=0) return false;
+function touches(player, sprite, x, yTop, width, height){
+  const dx = x - player.x;
+  const dy = yTop - player.y;
+  if(dx>=64 || dx+width<=0 || dy>=64 || dy+height<=0) return false;
   const body = profile(player.sprite,player.frame,64,64);
-  const cactus = profile(cactusSprite,0,plant.width,plant.height);
-  for(let y=Math.max(0,dy);y<Math.min(64,dy+plant.height);y++){
+  const shape = profile(sprite,0,width,height);
+  for(let y=Math.max(0,dy);y<Math.min(64,dy+height);y++){
     for(const [a,b] of body[y]){
-      for(const [c,d] of cactus[y-dy]){
+      for(const [c,d] of shape[y-dy]){
         if(a<dx+d && b>dx+c) return true;
       }
     }
@@ -127,10 +129,23 @@ function touches(player, group, plant){
   return false;
 }
 
+function rockTop(rock){
+  // Anclamos el ápice alto o el impacto bajo al centro del dinosaurio.
+  const offset = rock.x + rock.width / 2 - (Math.round(canvas.width * .13) + 32);
+  const cycles = rock.high ? offset / 256 + .5 : offset / 120;
+  const phase = cycles - Math.floor(cycles);
+  const height = rock.high ? 84 : 16;
+  return ground - rock.width + 2 - Math.round(4 * height * phase * (1 - phase));
+}
+
 function draw(distance, lift, obstacles, jumpProgress = null){
   landscape(distance);
   ctx.imageSmoothingEnabled = false;
   for(const group of obstacles){
+    if(group.rock){
+      ctx.drawImage(rockSprite, Math.round(group.x), rockTop(group), group.width, group.width);
+      continue;
+    }
     for(const plant of group.plants){
       ctx.drawImage(cactusSprite, Math.round(group.x+plant.offset), ground-plant.height, plant.width, plant.height);
     }
@@ -155,7 +170,9 @@ const jumpDuration = 2 * jumpSpeed / gravity;
 // completo, con margen para aterrizar y volver a pulsar.
 function appendGroup(last){
   const difficulty = Math.min(1, distance / 20000);
-  const next = nextGroup(0, difficulty);
+  const next = !last.rock && Math.random() < .36 + .2 * difficulty
+    ? {rock:true, high:Math.random() < .5, x:0, width:32}
+    : nextGroup(0, difficulty);
   const speed = speedAt(distance + canvas.width + maxSpeed * 3);
   const minInterval = jumpDuration + .075;
   const extra = (1 - difficulty) * (.65 + Math.random() * 1.15) + Math.random() * .14;
@@ -193,7 +210,10 @@ function tick(time){
   if(obstacles[0].x + obstacles[0].width < 0) obstacles.shift();
   const player = draw(distance,lift,obstacles,currentJumpProgress());
   score.textContent = Math.floor(distance/10)+' puntos';
-  const collision = obstacles.some(group => group.plants.some(plant => touches(player,group,plant)));
+  const collision = obstacles.some(group => group.rock
+    ? touches(player,rockSprite,Math.round(group.x),rockTop(group),group.width,group.width)
+    : group.plants.some(plant => touches(player,cactusSprite,Math.round(group.x+plant.offset),
+        ground-plant.height,plant.width,plant.height)));
   if(collision){
     state = 'over';
     banner.classList.add('game-over');
@@ -226,7 +246,7 @@ function leap(){
   if(state==='running' && !lift && !velocity)velocity = jumpSpeed;
 }
 play.disabled = true;
-Promise.all([runSprite.decode(), jumpSprite.decode(), cactusSprite.decode(), ...layers.map(layer => layer.image.decode())]).then(() => {
+Promise.all([runSprite.decode(), jumpSprite.decode(), cactusSprite.decode(), rockSprite.decode(), ...layers.map(layer => layer.image.decode())]).then(() => {
   play.disabled = false;
 }).catch(() => {
   play.textContent = 'Recarga para jugar';
