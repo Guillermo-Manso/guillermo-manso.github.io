@@ -1,6 +1,6 @@
-// Gestión del consentimiento compartida. Configurar aquí el único contenedor GTM cuando GA4 esté listo.
+// Gestión del consentimiento compartida por todas las páginas.
 const siteConsent=(()=>{
-  const GTM_CONTAINER_ID='';
+  const GTM_CONTAINER_ID='GTM-57TMGQP3';
   const key='gm-cookie-consent', version=1, maxAge=365*24*60*60*1000;
   const config=GTM_CONTAINER_ID||'analytics-disabled';
   let choice=readChoice(), banner, settings, analyticsLoaded=false;
