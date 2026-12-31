@@ -401,11 +401,18 @@ async function renderThreeHero(){
     ];
     collage.replaceChildren();
     panels.forEach((item,index)=>{
-      const panel=document.createElement('figure');panel.className=`three-collage__item three-collage__item--${index+1}`;
+      const ownsImage=(project,src)=>src && (project.image===src || project.carouselImages?.includes(src) || projectAlt(project,src));
+      const project=allItems.find(p=>ownsImage(p,item.front)) || allItems.find(p=>ownsImage(p,item.back)) || oldItems[index];
+      const panel=document.createElement(project?.detailPage?'a':'figure');
+      panel.className=`three-collage__item three-collage__item--${index+1}`;
+      if(project?.detailPage){
+        panel.href=project.detailPage;
+        panel.setAttribute('aria-label','Ver proyecto: '+project.name);
+      }
       panel.style.setProperty('--panel-index',index);
       panel.style.setProperty('--panel-center',['16.666%','50%','83.333%'][index]);
       const heroAlt=src=>config?.imageAlts?.[src]||allItems.map(p=>projectAlt(p,src)).find(Boolean);
-      const visualName=allItems.find(p=>p.image===item.front||p.carouselImages?.includes(item.front))?.name||oldItems[index]?.name||'Proyecto 3D';
+      const visualName=project?.name||'Proyecto 3D';
       const back=document.createElement('div');back.className='three-collage__back';
       if(item.back){const backImage=document.createElement('img');backImage.className='three-collage__back-image';projectImage(backImage,item.back);backImage.alt=heroAlt(item.back)||'Vista alternativa de '+visualName;backImage.fetchPriority='low';back.append(backImage)}
       else back.hidden=true

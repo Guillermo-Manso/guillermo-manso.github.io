@@ -1762,17 +1762,39 @@ body:is(.page-development,.page-three) #robot-container {
   gap:6px;
   z-index:65;
 }
-.guide-invite {
-  background:var(--navy);
-  color:var(--offwhite);
-  font:600 13px Inter,sans-serif;
-  padding:7px 12px;
-  border:1px solid #70b8e3;
-  border-radius:6px;
-  box-shadow:0 3px 12px #091f3633;
+body.page-three a.three-collage__item,
+body.page-three .three-hero__button {pointer-events:auto}
+body.page-three .three-hero__copy {pointer-events:none}
+body.page-three a.three-collage__item:focus-visible::before {
+  content:"→";
+  position:absolute;
+  z-index:3;
+  left:var(--panel-center);
+  top:25%;
+  transform:translateX(-50%);
+  background:#091f36;
+  color:white;
+  border:2px solid #70b8e3;
+  border-radius:50%;
+  padding:.4em .65em;
+  font-size:1.5rem;
 }
-#robot-container:hover .guide-invite {background:var(--deep)}
-#robot-container[aria-expanded="true"] .guide-invite {display:none}
+#robot-container[aria-expanded="false"]::before {
+  content:"";
+  position:absolute;
+  inset:auto -6% 0;
+  height:14%;
+  border:2px solid #95dfff;
+  border-radius:50%;
+  background:#123957;
+  box-shadow:0 0 0 3px #153451,0 0 16px #59c7ff;
+  pointer-events:none;
+}
+#robot-container .robot-wrap {position:relative}
+#robot-container[aria-expanded="false"]:is(:hover,:focus-visible) .robot-wrap {
+  transform:translateY(-3px) rotate(-4deg);
+  filter:drop-shadow(0 0 4px #95dfff);
+}
 #robot-container:focus-visible,.guide-close:focus-visible {outline:3px solid #70b8e3;outline-offset:3px}
 #project-guide {
   position:fixed;
